@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRTC Project Management — Agency Workspace</title>
+  <style>
+    :root {
+      --rail-bg: #0f2547;
+      --side-bg: #16325c;
+      --side-hover: #21457d;
+      --side-active: #2a5699;
+      --ink: #17243b;
+      --muted: #5f6f87;
+      --line: #e2e8f2;
+      --bg: #ffffff;
+      --bg-soft: #f5f8fd;
+      --blue: #1d5fd6;
+      --blue-dark: #1548a8;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --orange-soft: #fff4ed;
+      --red: #dc2626;
+      --green: #16a34a;
+      --amber: #ea580c;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    }
+    .hidden { display: none !important; }
+
+    /* Buttons: Blue, Orange & White */
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      border: 1px solid var(--blue);
+      border-radius: 9px;
+      padding: 9px 16px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-blue:hover { background: var(--blue-dark); }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #fff;
+      border: 1px solid var(--orange);
+      border-radius: 9px;
+      padding: 9px 16px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-orange:hover { background: var(--orange-dark); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--blue);
+      border: 1.5px solid #cbd8ef;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-outline:hover {
+      background: var(--bg-soft);
+      border-color: var(--blue);
+    }
+
+    /* Form Controls */
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f2547;
+      margin: 11px 0 5px;
+    }
+    .field-input {
+      width: 100%;
+      border: 1.5px solid #d5dfef;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+    .field-input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 95, 214, 0.12);
+    }
+
+    .access-denied-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* =======================================================================
+       PAGE 1 & PAGE 2: SIMPLE BLUE, ORANGE & WHITE GATEWAY
+       ======================================================================= */
+    .full-login-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f2547 0%, #1d5fd6 58%, #f97316 140%);
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .gateway-shell {
+      background: #ffffff;
+      border-radius: 18px;
+      width: min(460px, 100%);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(10, 25, 55, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .gateway-header {
+      background: #ffffff;
+      padding: 28px 28px 18px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .srtc-brand-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .srtc-logo-mark {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1d5fd6 0%, #1548a8 60%, #f97316 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.8px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(29, 95, 214, 0.28);
+    }
+    .gateway-auth-pane {
+      padding: 22px 26px 26px;
+      background: #ffffff;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+    .landing-choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .choice-card-btn {
+      border: 2px solid var(--line);
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 13px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .choice-card-btn.signin-active {
+      border-color: var(--blue);
+      background: #f2f6fe;
+    }
+    .choice-card-btn.signup-active {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+    }
+    .signup-type-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .signup-type-btn {
+      border: 0;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .signup-type-btn.active {
+      background: #ffffff;
+      color: var(--blue);
+      box-shadow: 0 1px 4px rgba(15, 37, 71, 0.12);
+    }
+    .srtc-key-box {
+      background: var(--orange-soft);
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    /* =======================================================================
+       WORKSPACE SHELL (BLUE, ORANGE & WHITE)
+       ======================================================================= */
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      height: 54px;
+      background: #0f2547;
+      border-bottom: 2px solid var(--orange);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .create-pill {
+      background: var(--orange);
+      border: 1px solid var(--orange);
+      color: #fff;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .create-pill:hover { background: var(--orange-dark); }
+
+    .search-bar {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border-radius: 20px;
+      padding: 6px 14px;
+      width: min(320px, 34vw);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .search-bar::placeholder { color: #cbd5e1; }
+
+    .deploy-badge {
+      background: rgba(249, 115, 22, 0.18);
+      border: 1px solid rgba(249, 115, 22, 0.5);
+      color: #ffedd5;
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .role-chip-top {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #93c5fd;
+      color: #0f2547;
+      font-weight: 800;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .workspace-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 62px 232px 1fr;
+      min-height: calc(100vh - 54px);
+    }
+
+    /* Far-left Icon Rail */
+    .icon-rail {
+      background: #0f2547;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .rail-item {
+      width: 50px;
+      padding: 7px 4px;
+      border-radius: 9px;
+      color: #cbd5e1;
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .rail-item:hover, .rail-item.active {
+      background: #1d4278;
+      color: #fff;
+    }
+    .rail-item.active {
+      box-shadow: inset 3px 0 0 var(--orange);
+    }
+    .rail-icon { font-size: 15px; }
+    .rail-bottom {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Secondary Dark-Blue Project Sidebar */
+    .project-sidebar {
+      background: #16325c;
+      color: #e2e8f0;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #1e4278;
+    }
+    .side-org-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+    }
+    .side-org-box small {
+      display: block;
+      font-size: 10px;
+      color: #fdba74;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+    .side-org-box strong {
+      font-size: 13px;
+      color: #fff;
+      display: block;
+      margin-top: 2px;
+    }
+    .side-nav-link, .proj-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #dbeafe;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 2px;
+    }
+    .side-nav-link:hover, .proj-link:hover { background: var(--side-hover); }
+    .side-nav-link.active, .proj-link.active {
+      background: #234982;
+      color: #fff;
+      font-weight: 700;
+      border-left: 3px solid var(--orange);
+    }
+    .side-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 10px 4px;
+    }
+    .side-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Main Content Pane */
+    .main-pane {
+      background: #ffffff;
+      min-width: 0;
+      overflow-y: auto;
+    }
+    .home-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 30px 50px;
+    }
+    .home-date {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .home-greet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 4px 0 20px;
+    }
+    .home-greet-row h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #0f2547;
+      letter-spacing: -0.4px;
+    }
+
+    .onboarding-banner {
+      background: linear-gradient(135deg, #f4f8ff 0%, #fff7f0 100%);
+      border: 1px solid #d5e2f7;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .onboarding-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .onboarding-step-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      flex: none;
+    }
+
+    .home-card, .generic-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(15, 37, 71, 0.04);
+    }
+    .home-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .home-subtabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .home-subtab {
+      background: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .home-subtab.active {
+      color: var(--blue);
+      border-bottom-color: var(--orange);
+    }
+    .home-task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 8px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+    }
+    .home-task-row:hover { background: var(--bg-soft); }
+    .home-task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .check-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid #94a3b8;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      color: #fff;
+      flex: none;
+    }
+    .check-circle.done {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .project-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .home-grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+    .proj-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .proj-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .proj-tile:hover { transform: translateY(-1px); }
+    .proj-tile-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .collab-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .collab-row:last-child { border-bottom: 0; }
+
+    .pill-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .stat-OnTrack { background: #dcfce7; color: #166534; }
+    .stat-AtRisk { background: #ffedd5; color: #9a3412; }
+    .stat-Blocked { background: #fee2e2; color: #991b1b; }
+    .stat-pill-red {
+      background: #fee2e2;
+      color: #b91c1c;
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Project Board Header & Tabs */
+    .proj-header {
+      padding: 18px 28px 0;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .proj-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .proj-tabs {
+      display: flex;
+      gap: 8px;
+    }
+    .proj-tab {
+      background: none;
+      border: 0;
+      border-bottom: 2.5px solid transparent;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .proj-tab.active {
+      color: var(--blue);
+      border-bottom-color: var(--orange);
+    }
+
+    /* Sectioned Table & Board */
+    .task-section-box {
+      margin: 18px 28px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .task-section-head {
+      background: var(--bg-soft);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      font-weight: 700;
+      font-size: 13px;
+      color: #0f2547;
+    }
+    .asana-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .asana-table th {
+      text-align: left;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .asana-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13px;
+    }
+    .asana-table tr:hover td { background: #f8faff; cursor: pointer; }
+
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 14px;
+      padding: 20px 28px;
+      overflow-x: auto;
+    }
+    .kanban-col {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      min-height: 360px;
+    }
+    .kanban-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(15, 37, 71, 0.05);
+    }
+    .kanban-card:hover { border-color: var(--blue); }
+
+    /* Modals & Slide-Over Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 37, 71, 0.55);
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 14px;
+      width: min(520px, 100%);
+      padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(10, 25, 55, 0.3);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 37, 71, 0.35);
+      z-index: 55;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .task-drawer {
+      width: min(460px, 100%);
+      background: #fff;
+      height: 100%;
+      padding: 22px;
+      overflow-y: auto;
+      box-shadow: -10px 0 35px rgba(15, 37, 71, 0.18);
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f2547;
+      color: #fff;
+      border-left: 4px solid var(--orange);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      z-index: 95;
+    }
+
+    @media (max-width: 900px) {
+      .workspace-body { grid-template-columns: 1fr; }
+      .icon-rail, .project-sidebar { display: none; }
+      .home-grid-2, .onboarding-steps-grid, .proj-tiles { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =========================================================================
+     PAGE 1: SIMPLE SIGN IN & SIGN UP GATEWAY (BLUE, ORANGE & WHITE)
+     PAGE 2: DEDICATED SIGN UP DETAILS VIEW
+     ========================================================================= -->
+<div id="fullLoginScreen" class="full-login-overlay">
+  <div class="gateway-shell">
+    <div class="gateway-header">
+      <div class="srtc-brand-logo">
+        <div class="srtc-logo-mark">SRTC</div>
+        <div>
+          <strong style="font-size:20px;color:#0f2547;display:block;letter-spacing:-0.4px">SRTC Project Management</strong>
+          <span style="font-size:12.5px;color:var(--muted)">E-Commerce Agency Workspace</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gateway-auth-pane">
+      <!-- FIRST PAGE: ONLY SIGN IN AND SIGN UP -->
+      <div id="gatewayLandingPage">
+        <div class="landing-choice-grid">
+          <button type="button" class="choice-card-btn signin-active" onclick="showGatewayLanding()">
+            <strong style="display:block;font-size:14px;color:var(--blue)">Sign In</strong>
+            <span style="font-size:11.5px;color:var(--muted)">Existing team login</span>
+          </button>
+          <button type="button" class="choice-card-btn" onclick="openSignUpDetailsPage('org')">
+            <strong style="display:block;font-size:14px;color:var(--orange)">Sign Up →</strong>
+            <span style="font-size:11.5px;color:var(--muted)">New Org or Employee</span>
+          </button>
+        </div>
+
+        <div id="fullAccessDeniedBox" class="access-denied-banner hidden"></div>
+
+        <form onsubmit="submitLoginPin(event, true)">
+          <label class="field-label" style="margin-top:0">Organization</label>
+          <select id="fullOrgSelect" class="field-input" onchange="onGatewayOrgChange(this.value)"></select>
+
+          <label class="field-label">Login ID</label>
+          <input id="fullLoginIdInput" type="text" class="field-input" style="font-weight:600" placeholder="safi.admin" required />
+
+          <label class="field-label">PIN / Password</label>
+          <input id="fullPinInput" type="password" maxlength="16" class="field-input" style="letter-spacing:2px;font-weight:700" placeholder="••••" required />
+
+          <button type="submit" class="btn-blue" style="width:100%;margin-top:16px;padding:11px 16px;font-size:14px">
+            Sign In
+          </button>
+        </form>
+
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);text-align:center">
+          <span style="font-size:12.5px;color:var(--muted)">Don't have an account yet? </span>
+          <button type="button" onclick="openSignUpDetailsPage('org')" style="background:none;border:0;color:var(--orange);font-weight:700;font-size:12.5px;cursor:pointer;text-decoration:underline">
+            Sign Up here →
+          </button>
+        </div>
+
+        <div style="margin-top:14px">
+          <div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:6px">Quick Select Registered Login:</div>
+          <div id="fullLoginCards"></div>
+        </div>
+      </div>
+
+      <!-- NEXT PAGE: SIGN UP WITH DETAILS (ORGANIZATION OR EMPLOYEE) -->
+      <div id="gatewaySignUpPage" class="hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <button type="button" class="btn-outline" style="padding:5px 10px;font-size:12px" onclick="showGatewayLanding()">
+            ← Back to Sign In
+          </button>
+          <span style="font-size:12px;font-weight:700;color:var(--orange)">Create Account</span>
+        </div>
+
+        <div class="signup-type-switch">
+          <button type="button" id="signUpRoleOrgBtn" class="signup-type-btn active" onclick="switchSignUpDetailType('org')">
+            1. Register Organization
+          </button>
+          <button type="button" id="signUpRoleEmpBtn" class="signup-type-btn" onclick="switchSignUpDetailType('emp')">
+            2. Employee Sign-Up
+          </button>
+        </div>
+
+        <!-- SIGN UP DETAILS A: ORGANIZATION WITH SRTC COMPANY KEY -->
+        <div id="signUpOrgDetailsForm">
+          <div id="newOrgErrorBox" class="access-denied-banner hidden"></div>
+          <form onsubmit="handleRegisterOrganization(event)">
+            <div class="srtc-key-box" style="margin-bottom:10px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                <strong style="font-size:12px;color:var(--orange-dark)">🔑 SRTC Company Access Key *</strong>
+                <button type="button" class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="document.getElementById('orgSrtcKey').value='SRTC-CORP-2026'">Fill SRTC Key</button>
+              </div>
+            <div style="display:grid;grid-template-columns:1fr 135px;gap:10px">
+              <div>
+                <label class="field-label">Organization Name *</label>
+                <input id="orgRegName" class="field-input" required placeholder="Apex Commerce" oninput="autoSuggestOrgCode(this.value)" />
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin:11px 0 5px">
+                  <label class="field-label" style="margin:0">Org Code *</label>
+                  <button type="button" onclick="generateRandomOrgCode()" style="background:none;border:0;color:var(--blue);font-size:11px;font-weight:700;cursor:pointer;padding:0">Auto</button>
+                </div>
+                <input id="orgRegCode" class="field-input" style="text-transform:uppercase;font-weight:700" required placeholder="APEX-01" />
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div>
+                <label class="field-label">Admin Full Name *</label>
+                <input id="orgAdminName" class="field-input" required placeholder="Vikram Nair" />
+              </div>
+              <div>
+                <label class="field-label">Admin Email *</label>
+                <input id="orgAdminEmail" type="email" class="field-input" required placeholder="admin@apex.com" />
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div>
+                <label class="field-label">Admin Login ID *</label>
+                <input id="orgAdminLoginId" class="field-input" required placeholder="vikram.admin" />
+              </div>
+              <div>
+                <label class="field-label">Create PIN / Password *</label>
+                <input id="orgAdminPin" type="password" maxlength="16" class="field-input" required placeholder="••••" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-orange" style="width:100%;margin-top:16px;padding:10px 16px;font-size:13.5px">
+              Complete Sign Up &amp; Enter →
+            </button>
+          </form>
+        </div>
+
+        <!-- SIGN UP DETAILS B: EMPLOYEE ACCOUNT REQUEST -->
+        <div id="signUpEmpDetailsForm" class="hidden">
+          <div style="background:#f2f6fe;border:1px solid #c9dafc;border-radius:9px;padding:10px 12px;margin-bottom:10px;font-size:11.5px;color:#0f2547">
+            <strong>Note:</strong> Your Employee Login ID will be activated once your Organization Admin approves your request.
+          </div>
+          <form onsubmit="handleRequestEmployeeLogin(event)">
+            <label class="field-label" style="margin-top:0">Select Organization *</label>
+            <select id="reqOrgSelect" class="field-input"></select>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div>
+                <label class="field-label">Full Name *</label>
+                <input id="reqFullName" class="field-input" required placeholder="Rohan Verma" />
+              </div>
+              <div>
+                <label class="field-label">Role / Specialty *</label>
+                <input id="reqSpecialty" class="field-input" required placeholder="Amazon Specialist" />
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div>
+                <label class="field-label">Desired Login ID *</label>
+                <input id="reqLoginId" class="field-input" required placeholder="emp.rohan" />
+              </div>
+              <div>
+                <label class="field-label">Work Email *</label>
+                <input id="reqEmail" type="email" class="field-input" required placeholder="rohan@org.com" />
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label">Create PIN / Password *</label>
+              <input id="reqPin" type="password" maxlength="16" class="field-input" required placeholder="Min 4 characters" />
+            </div>
+
+            <button type="submit" class="btn-blue" style="width:100%;margin-top:16px;padding:10px 16px;font-size:13.5px">
+              Submit Employee Sign Up
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================================
+     MAIN AUTHENTICATED WORKSPACE SHELL
+     ========================================================================= -->
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px">
+        <span style="background:var(--orange);color:#fff;padding:3px 7px;border-radius:6px;font-size:11px">SRTC</span>
+        <span id="topWorkspaceName">SRTC Project Management</span>
+      </div>
+      <button class="create-pill" onclick="openNewProjectModal()">+ New Project</button>
+    </div>
+
+    <input id="globalSearchInput" class="search-bar" placeholder="Search tasks, brands, ASINs..." oninput="handleGlobalSearch(this.value)" />
+
+    <div class="topbar-right">
+      <button id="empPreviewToggleBtn" class="deploy-badge" onclick="toggleEmployeePreviewMode()" title="Preview how this workspace looks for a regular Employee">👁 Employee View Preview</button>
+      <button class="role-chip-top" onclick="openLoginModal()" title="Switch Admin / Employee login">
+        <span id="topRoleLabel">Admin</span> ⌄
+      </button>
+      <div id="topUserAvatar" class="avatar" style="cursor:pointer" onclick="openLoginModal()" title="Switch Admin / Employee profile">sa</div>
+      <button class="role-chip-top" onclick="signOutToGateway()" title="Sign out to Login Gateway" style="border-color:rgba(249,115,22,0.5);color:#fed7aa">⏻ Sign Out</button>
+    </div>
+  </header>
+
+  <div class="workspace-body">
+    <!-- Left Icon Rail -->
+    <nav class="icon-rail">
+      <div class="rail-item active" data-rail="home" onclick="navigateTo('home')">
+        <span class="rail-icon">⌂</span>
+        <span>Home</span>
+      </div>
+      <div class="rail-item" data-rail="projects" onclick="navigateTo('projects')">
+        <span class="rail-icon">▦</span>
+        <span>Brands</span>
+      </div>
+      <div class="rail-item" data-rail="methodologies" onclick="navigateTo('methodologies')">
+        <span class="rail-icon">◈</span>
+        <span>SOPs</span>
+      </div>
+      <div id="railAccessItem" class="rail-item" data-rail="access" onclick="navigateTo('access')">
+        <span class="rail-icon">☺</span>
+        <span>Logins</span>
+      </div>
+      <div class="rail-bottom">
+        <div class="rail-item" onclick="openDataSyncModal()" title="SRTC Key & Backup">
+          <span class="rail-icon">⚙</span>
+          <span>Backup</span>
+        </div>
+        <div class="rail-item" onclick="signOutToGateway()" title="Sign Out">
+          <span class="rail-icon">⏻</span>
+          <span>Out</span>
+        </div>
+        <div id="railUserAvatar" class="avatar" style="cursor:pointer" onclick="openLoginModal()">sa</div>
+      </div>
+    </nav>
+
+    <!-- Secondary Dark-Blue Sidebar -->
+    <aside class="project-sidebar">
+      <div class="side-org-box">
+        <small id="sideOrgCodeBadge">ORG: SRTC-ORG</small>
+        <strong id="sideAgencyTitle">SRTC Ecommerce Agency</strong>
+      </div>
+
+      <div class="side-nav-link active" data-nav="home" onclick="navigateTo('home')">⌂ Home</div>
+      <div class="side-nav-link" data-nav="mytasks" onclick="navigateTo('mytasks')">✓ My Tasks</div>
+      <div class="side-nav-link" data-nav="projects" onclick="navigateTo('projects')">▦ All Brand Projects</div>
+      <div class="side-nav-link" data-nav="methodologies" onclick="navigateTo('methodologies')">◈ Methodologies &amp; SOPs</div>
+      <div id="sideAccessLink" class="side-nav-link" data-nav="access" onclick="navigateTo('access')">☺ Team Logins &amp; Keys</div>
+
+      <div class="side-divider"></div>
+      <div class="side-section-head">
+        <span>Client Brands</span>
+        <span style="cursor:pointer;color:#fff;font-size:15px" onclick="openNewProjectModal()" title="Add Brand Project">+</span>
+      </div>
+      <div id="sidebarProjectList"></div>
+
+      <div style="margin-top:auto;padding-top:12px">
+        <div class="side-divider"></div>
+        <div class="side-nav-link" onclick="openNewProjectModal()" style="font-size:12px;color:#fdba74;font-weight:700">
+          <span>+</span> <span>Add New Brand Project</span>
+        </div>
+        <div class="side-nav-link" onclick="openDataSyncModal()" style="font-size:12px">
+          <span>⇅</span> <span>Backup &amp; Settings</span>
+        </div>
+        <div class="side-nav-link" onclick="signOutToGateway()" style="font-size:12px;color:#fca5a5;font-weight:600">
+          <span>⏻</span> <span>Sign Out to Gateway</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="mainContentPane" class="main-pane"></main>
+  </div>
+</div>
+
+<!-- =========================================================================
+     SWITCH ACCOUNT MODAL (IN-WORKSPACE)
+     ========================================================================= -->
+<div id="loginModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeLoginModal()">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <strong style="font-size:16px;color:#0f2547">Switch Approved Account</strong>
+      <button class="btn-outline" style="padding:4px 10px" onclick="closeLoginModal()">✕</button>
+    </div>
+    <div id="modalAccessDeniedBox" class="access-denied-banner hidden"></div>
+    <div id="modalLoginCards"></div>
+    <form onsubmit="submitLoginPin(event, false)">
+      <label class="field-label">Login ID</label>
+      <input id="modalLoginIdInput" class="field-input" required />
+      <label class="field-label">PIN / Password</label>
+      <input id="modalPinInput" type="password" maxlength="16" class="field-input" required />
+      <div style="display:flex;justify-content:space-between;gap:10px;margin-top:14px">
+        <button type="button" class="btn-outline" onclick="closeLoginModal();signOutToGateway('signin')">Full Sign-In Page</button>
+        <button type="submit" class="btn-blue">Switch Session</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- =========================================================================
+     NEW BRAND PROJECT MODAL
+     ========================================================================= -->
+<div id="newProjectModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeNewProjectModal()">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <strong style="font-size:16px;color:#0f2547">+ Add New Client Brand Project</strong>
+      <button class="btn-outline" style="padding:4px 10px" onclick="closeNewProjectModal()">✕</button>
+    </div>
+    <form onsubmit="handleCreateProject(event)">
+      <label class="field-label" style="margin-top:0">Brand / Client Name *</label>
+      <input id="newProjName" class="field-input" required placeholder="e.g., Nova Skincare" />
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label class="field-label">Primary Marketplace *</label>
+          <select id="newProjChannel" class="field-input">
+            <option value="Amazon">Amazon</option>
+            <option value="TikTok Shop">TikTok Shop</option>
+            <option value="Temu">Temu</option>
+            <option value="Mercado Libre">Mercado Libre</option>
+            <option value="Omnichannel">Omnichannel (Multi-Platform)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">PM Methodology *</label>
+          <select id="newProjMethod" class="field-input">
+            <option value="Agile Sprint">Agile / Scrum Sprint</option>
+            <option value="Kanban Flow">Kanban Flow</option>
+            <option value="Waterfall Gate">Waterfall / Stage-Gate</option>
+            <option value="Hybrid OKR">Hybrid / OKR-Driven</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="field-label">Brand Color</label>
+      <select id="newProjColor" class="field-input">
+        <option value="#1d5fd6">Royal Blue</option>
+        <option value="#f97316">Vibrant Orange</option>
+        <option value="#0f2547">Deep Navy</option>
+        <option value="#16a34a">Emerald Green</option>
+      </select>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+        <button type="button" class="btn-outline" onclick="closeNewProjectModal()">Cancel</button>
+        <button type="submit" class="btn-orange">Create Brand Project</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- =========================================================================
+     QUICK ADD TASK MODAL
+     ========================================================================= -->
+<div id="quickTaskModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeQuickTaskModal()">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <strong style="font-size:16px;color:#0f2547">+ Create Deliverable Task</strong>
+      <button class="btn-outline" style="padding:4px 10px" onclick="closeQuickTaskModal()">✕</button>
+    </div>
+    <form onsubmit="handleCreateTask(event)">
+      <label class="field-label" style="margin-top:0">Task Title *</label>
+      <input id="qtTitle" class="field-input" required placeholder="e.g., Optimize Amazon A+ Content & Main Image" />
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label class="field-label">Client Brand Project *</label>
+          <select id="qtProject" class="field-input"></select>
+        </div>
+        <div>
+          <label class="field-label">Section / Channel</label>
+          <input id="qtSection" class="field-input" value="General" placeholder="Amazon / TikTok / Ads" />
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label class="field-label">Assign To</label>
+          <select id="qtAssignee" class="field-input"></select>
+        </div>
+        <div>
+          <label class="field-label">Priority</label>
+          <select id="qtPriority" class="field-input">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label class="field-label">Due Date</label>
+          <input id="qtDue" type="date" class="field-input" />
+        </div>
+        <div>
+          <label class="field-label">Methodology</label>
+          <select id="qtMethod" class="field-input">
+            <option value="Agile Sprint">Agile Sprint</option>
+            <option value="Kanban Flow">Kanban Flow</option>
+            <option value="Waterfall Gate">Waterfall Gate</option>
+            <option value="Hybrid OKR">Hybrid OKR</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+        <button type="button" class="btn-outline" onclick="closeQuickTaskModal()">Cancel</button>
+        <button type="submit" class="btn-blue">Add Task</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- =========================================================================
+     BACKUP / SETTINGS MODAL
+     ========================================================================= -->
+<div id="dataSyncModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeDataSyncModal()">
+  <div class="modal-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <strong style="font-size:16px;color:#0f2547">SRTC Workspace Backup &amp; Settings</strong>
+      <button class="btn-outline" style="padding:4px 10px" onclick="closeDataSyncModal()">✕</button>
+    </div>
+
+    <div class="generic-card" style="padding:12px;margin-bottom:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+        <strong style="font-size:12.5px">SRTC Company Access Key &amp; Workspace Settings</strong>
+        <span class="pill-tag stat-OnTrack">SRTC Licensed</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px">
+        Verified SRTC Key: <strong id="cfgVerifiedKey" style="font-family:monospace;color:var(--ink)">SRTC-CORP-2026</strong>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label class="field-label" style="margin-top:0">Workspace / Org Name</label>
+          <input id="cfgAgencyName" class="field-input" value="SRTC Ecommerce Agency" />
+        </div>
+        <div>
+          <label class="field-label" style="margin-top:0">My PIN (<span id="cfgPinUser">Safi</span>)</label>
+          <input id="cfgUserPin" type="password" maxlength="16" class="field-input" />
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+        <button type="button" class="btn-outline" onclick="closeDataSyncModal();signOutToGateway('org')">🏢 Register Another Org</button>
+        <button class="btn-blue" onclick="saveAgencyAndPinSettings()">Save Settings</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn-outline" onclick="exportWorkspaceJson()">⬇ Export JSON Backup</button>
+      <button class="btn-outline" style="color:var(--red);border-color:#fecaca" onclick="resetWorkspaceClean()">Reset Clean</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================================
+     SLIDE-OVER TASK DETAIL DRAWER
+     ========================================================================= -->
+<div id="taskDrawerBackdrop" class="drawer-backdrop hidden" onclick="if(event.target===this) closeTaskDrawer()">
+  <div id="taskDrawerPane" class="task-drawer"></div>
+</div>
+
+<div id="toastBanner" class="toast-banner hidden"></div>
+
+<script>
+  // =========================================================================
+  // 1. SRTC COMPANY LICENSE KEYS, ORGANIZATIONS & STRICT LOGIN MODEL
+  // =========================================================================
+  const STORAGE_KEY = 'srtc_prod_workspace_v5';
+  const SRTC_MASTER_KEY = 'SRTC-CORP-2026';
+
+  const DEFAULT_ORGS = [
+    {
+      code: 'SRTC-ORG',
+      name: 'SRTC Ecommerce Agency',
+      licenseKeyUsed: SRTC_MASTER_KEY,
+      createdAt: '2026-12-08'
+    }
+  ];
+
+  const DEFAULT_EMPLOYEES = [
+    {
+      id: 'safi',
+      loginId: 'safi.admin',
+      orgCode: 'SRTC-ORG',
+      initials: 'sa',
+      name: 'Safi',
+      fullName: 'Safi (SRTC Master Admin)',
+      email: 'safi@srtcagency.com',
+      role: 'Admin',
+      isCoAdmin: false,
+      status: 'approved',
+      defaultPin: '1111',
+      canAdmin: true,
+      avatarBg: '#93c5fd',
+      assignedProjects: 'ALL',
+      specialty: 'SRTC Company Administrator · Master Key & Approvals'
+    }
+  ];
+// ... existing code ... -->
+  function isSrtcSuperAdmin() {
+    if (employeePreviewMode) return false;
+    const user = getCurrentUser();
+    return user && user.role === 'Admin' && (user.orgCode === 'SRTC-ORG' || user.id === 'safi');
+  }
+
+  function hasAdminOrCoAdminAccess(userObj) {
+    const u = userObj || getCurrentUser();
+    if (!u) return false;
+    return u.role === 'Admin' || Boolean(u.isCoAdmin || u.canAdmin);
+  }
+
+  function toggleCoAdminAccess(empId) {
+    if (!hasAdminOrCoAdminAccess()) {
+      showToast('Access Denied: Only Admins or Co-Admins can modify Co-Admin privileges.');
+      return;
+    }
+    const emp = state.employees.find(e => e.id === empId);
+    if (!emp || emp.role === 'Admin') return;
+    emp.isCoAdmin = !emp.isCoAdmin;
+    emp.canAdmin = emp.isCoAdmin;
+    saveState();
+    renderAll();
+    showToast(
+      emp.isCoAdmin
+        ? `Granted Co-Admin Access to ${emp.name} (${emp.loginId})`
+        : `Revoked Co-Admin Access from ${emp.name} (${emp.loginId})`
+    );
+  }
+// ... existing code ... -->
+  function getCurrentUser() {
+    const baseUser = getEmployee(state.currentUserId) || getEmployees()[0];
+    if (employeePreviewMode && baseUser && baseUser.role === 'Admin') {
+      const firstBrand = (state.projects || []).find(p => p.orgCode === state.orgCode);
+      return {
+        ...baseUser,
+        name: `${baseUser.name} (Employee View)`,
+        fullName: `${baseUser.name} — Employee Preview`,
+        role: 'Employee',
+        isCoAdmin: false,
+        canAdmin: false,
+        assignedProjects: firstBrand ? [firstBrand.id] : []
+      };
+    }
+    return baseUser;
+  }
+// ... existing code ... -->
+  function renderChrome() {
+    const user = getCurrentUser();
+    const realUser = getEmployee(state.currentUserId) || getEmployees()[0];
+    const isPrivilegedAdmin = hasAdminOrCoAdminAccess(user);
+    const previewBtn = document.getElementById('empPreviewToggleBtn');
+    if (previewBtn) {
+      previewBtn.classList.toggle('hidden', realUser.role !== 'Admin');
+    }
+    const roleLabelText = user.role === 'Admin' ? 'Admin' : (user.isCoAdmin ? 'Co-Admin' : 'Employee');
+    document.getElementById('topWorkspaceName').textContent = `${state.agencyName} — SRTC`;
+    document.getElementById('topRoleLabel').textContent = `${user.name} (${roleLabelText})`;
+    document.getElementById('topUserAvatar').textContent = user.initials;
+    document.getElementById('topUserAvatar').style.background = user.avatarBg;
+    document.getElementById('railUserAvatar').textContent = user.initials;
+    document.getElementById('railUserAvatar').style.background = user.avatarBg;
+    document.getElementById('sideOrgCodeBadge').textContent = `ORG: ${state.orgCode}`;
+    document.getElementById('sideAgencyTitle').textContent = state.agencyName;
+
+    const newProjTopBtn = document.querySelector('.create-pill');
+    if (newProjTopBtn) newProjTopBtn.classList.toggle('hidden', !isPrivilegedAdmin);
+
+    const railAccess = document.getElementById('railAccessItem');
+    if (railAccess) railAccess.classList.toggle('hidden', !isPrivilegedAdmin);
+    const sideAccess = document.getElementById('sideAccessLink');
+    if (sideAccess) sideAccess.classList.toggle('hidden', !isPrivilegedAdmin);
+
+    if (state.activeView === 'access' && !isPrivilegedAdmin) {
+      state.activeView = 'home';
+    }
+
+    document.querySelectorAll('.side-nav-link[data-nav]').forEach(el => {
+      el.classList.toggle('active', el.dataset.nav === state.activeView);
+    });
+    document.querySelectorAll('.rail-item[data-rail]').forEach(el => {
+      el.classList.toggle('active', el.dataset.rail === state.activeView);
+    });
+
+    const accessibleBrands = getAccessibleProjects();
+    const listEl = document.getElementById('sidebarProjectList');
+    if (accessibleBrands.length === 0) {
+      listEl.innerHTML = `<div style="padding:8px 10px;font-size:11.5px;color:#93c5fd">${isPrivilegedAdmin ? 'No client brands yet. Click + above to add one.' : 'No brands assigned to your login yet.'}</div>`;
+    } else {
+      listEl.innerHTML = accessibleBrands.map(p => `
+        <div class="proj-link ${state.activeView === 'project_detail' && state.activeProjectId === p.id ? 'active' : ''}" onclick="openProject('${p.id}')">
+          <span style="width:10px;height:10px;border-radius:3px;background:${p.color};flex:none"></span>
+          <span style="truncate;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.name}</span>
+        </div>
+      `).join('');
+    }
+
+    const addProjSideBtn = document.getElementById('sideAddProjWrap');
+    if (addProjSideBtn) addProjSideBtn.classList.toggle('hidden', !isPrivilegedAdmin);
+  }
+// ... existing code ... -->
+          ${accessibleBrands.length === 0 ? `
+            ${hasAdminOrCoAdminAccess(user) ? `
+              <div class="onboarding-banner">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+                  <div>
+                    <strong style="font-size:15px;color:#0f2547;display:block">🚀 Get Started in 3 Simple Steps</strong>
+                    <span style="font-size:12.5px;color:var(--muted)">Your workspace is clean and ready for your real client brands:</span>
+                  </div>
+                  <span class="pill-tag stat-OnTrack">SRTC Workspace Ready</span>
+                </div>
+
+                <div class="onboarding-steps-grid">
+                  <div class="onboarding-step-card">
+                    <div>
+                      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                        <span class="step-pill">1</span>
+                        <strong style="font-size:13px">Add Your First Client Brand</strong>
+                      </div>
+                      <p style="font-size:12px;color:var(--muted);margin:0">Create a brand board for Amazon, TikTok Shop, Temu, or Mercado Libre and pick a methodology.</p>
+                    </div>
+                    <button class="btn-orange" style="width:100%" onclick="openNewProjectModal()">+ Create Brand Project</button>
+                  </div>
+
+                  <div class="onboarding-step-card">
+                    <div>
+                      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                        <span class="step-pill">2</span>
+                        <strong style="font-size:13px">Approve Team Logins</strong>
+                      </div>
+                      <p style="font-size:12px;color:var(--muted);margin:0">Create or approve Employee Login IDs and assign which client brands each employee can access.</p>
+                    </div>
+                    <button class="btn-outline" style="width:100%" onclick="navigateTo('access')">Manage Team Logins →</button>
+                  </div>
+
+                  <div class="onboarding-step-card">
+                    <div>
+                      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                        <span class="step-pill">3</span>
+                        <strong style="font-size:13px">Deploy 1-Click SOPs</strong>
+                      </div>
+                      <p style="font-size:12px;color:var(--muted);margin:0">Launch standardized playbooks for Amazon launches, TikTok Spark Ads, Temu margins, and MELI Full.</p>
+                    </div>
+                    <button class="btn-outline" style="width:100%" onclick="navigateTo('methodologies')">Browse SOP Playbooks →</button>
+                  </div>
+                </div>
+              </div>
+            ` : `
+              <div class="onboarding-banner" style="background:#f2f6fe;border-color:#c9dafc">
+                <strong style="font-size:15px;color:#0f2547;display:block">👋 Employee Workspace Ready</strong>
+                <p style="font-size:12.5px;color:var(--muted);margin:6px 0 0">
+                  Your Login ID is approved! Once your Organization Admin assigns client brand boards to your account, they will appear here and in your left sidebar.
+                </p>
+              </div>
+            `}
+          ` : ''}
+// ... existing code ... -->
