@@ -112,7 +112,7 @@
     }
 
     /* =======================================================================
-       PAGE 1 & PAGE 2: SIMPLE BLUE, ORANGE & WHITE GATEWAY
+       PAGE 1 & PAGE 2: SIMPLE SIGN IN & SIGN UP GATEWAY (BLUE, ORANGE & WHITE)
        ======================================================================= */
     .full-login-overlay {
       position: fixed;
@@ -860,6 +860,9 @@
                 <strong style="font-size:12px;color:var(--orange-dark)">🔑 SRTC Company Access Key *</strong>
                 <button type="button" class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="document.getElementById('orgSrtcKey').value='SRTC-CORP-2026'">Fill SRTC Key</button>
               </div>
+              <input id="orgSrtcKey" class="field-input" style="margin-top:6px;font-family:monospace;font-weight:700" required placeholder="Enter SRTC Key (e.g., SRTC-CORP-2026)" />
+            </div>
+
             <div style="display:grid;grid-template-columns:1fr 135px;gap:10px">
               <div>
                 <label class="field-label">Organization Name *</label>
@@ -1021,13 +1024,13 @@
       <div class="side-divider"></div>
       <div class="side-section-head">
         <span>Client Brands</span>
-        <span style="cursor:pointer;color:#fff;font-size:15px" onclick="openNewProjectModal()" title="Add Brand Project">+</span>
+        <span id="sidePlusProjBtn" style="cursor:pointer;color:#fff;font-size:15px" onclick="openNewProjectModal()" title="Add Brand Project">+</span>
       </div>
       <div id="sidebarProjectList"></div>
 
       <div style="margin-top:auto;padding-top:12px">
         <div class="side-divider"></div>
-        <div class="side-nav-link" onclick="openNewProjectModal()" style="font-size:12px;color:#fdba74;font-weight:700">
+        <div id="sideAddProjWrap" class="side-nav-link" onclick="openNewProjectModal()" style="font-size:12px;color:#fdba74;font-weight:700">
           <span>+</span> <span>Add New Brand Project</span>
         </div>
         <div class="side-nav-link" onclick="openDataSyncModal()" style="font-size:12px">
@@ -1267,7 +1270,142 @@
       specialty: 'SRTC Company Administrator · Master Key & Approvals'
     }
   ];
-// ... existing code ... -->
+
+  const METHODOLOGIES = [
+    {
+      id: 'Agile Sprint',
+      name: 'Agile / Scrum Sprints',
+      badge: '2-Week Retail Sprints',
+      summary: 'Iterative sprint cycles for Prime Day campaigns, TikTok creator drops, and rapid creative testing.',
+      steps: ['Sprint Backlog & ASIN Audit', 'Daily Standup & Creative Production', 'QA & Marketplace Launch', 'Sprint Retrospective'],
+      sopPlaybook: [
+        { title: 'Audit Hero ASINs & Conversion Rate Baseline', section: 'Sprint Planning', priority: 'High', due: 'Day 2' },
+        { title: 'Produce Main Image CTR Variants & A+ Modules', section: 'Creative Sprint', priority: 'High', due: 'Day 6' },
+        { title: 'Launch Sponsored Products & TikTok Spark Ads', section: 'Go-Live', priority: 'Medium', due: 'Day 10' }
+      ]
+    },
+    {
+      id: 'Kanban Flow',
+      name: 'Kanban Continuous Flow',
+      badge: 'WIP-Limited Queue',
+      summary: 'Continuous pull workflow with WIP limits for daily PPC bid optimization, listing tickets, and account health.',
+      steps: ['Incoming Ticket Queue', 'In Progress (WIP Max 4)', 'Client / QA Review', 'Done & Monitored'],
+      sopPlaybook: [
+        { title: 'Check Account Health, Suppressions & Buy Box Share', section: 'Daily Flow', priority: 'High', due: 'Today' },
+        { title: 'Harvest Converting Search Terms & Negate Bleeders', section: 'PPC Queue', priority: 'Medium', due: 'Tomorrow' },
+        { title: 'Verify FBA / Envio Full Stock Cover Days (>21d)', section: 'Inventory', priority: 'High', due: 'Friday' }
+      ]
+    },
+    {
+      id: 'Waterfall Gate',
+      name: 'Waterfall / Stage-Gate',
+      badge: 'Sequential Milestones',
+      summary: 'Strict gate-by-gate sign-off for new brand onboarding, GS1 UPC compliance, and cross-border expansion.',
+      steps: ['Gate 1: Compliance & GS1', 'Gate 2: Localized Catalog', 'Gate 3: Warehouse Inbound', 'Gate 4: Storefront Launch'],
+      sopPlaybook: [
+        { title: 'Gate 1: Verify GS1 Barcodes, Trademark & Hazmat SDS', section: 'Gate 1 · Compliance', priority: 'High', due: 'Week 1' },
+        { title: 'Gate 2: Complete Localized Listing Copy & Infographics', section: 'Gate 2 · Catalog', priority: 'High', due: 'Week 2' },
+        { title: 'Gate 3: Confirm FBA / WFS / Full Pallet Check-In', section: 'Gate 3 · Logistics', priority: 'Medium', due: 'Week 3' }
+      ]
+    },
+    {
+      id: 'Hybrid OKR',
+      name: 'Hybrid / OKR-Driven',
+      badge: 'Quarterly Revenue OKRs',
+      summary: 'Connects quarterly GMV, TACOS, and contribution margin Key Results directly to weekly execution tasks.',
+      steps: ['Q-Objective Definition', 'Key Result KPI Mapping', 'Weekly Execution Sprints', 'Monthly Business Review'],
+      sopPlaybook: [
+        { title: 'KR-1: Reduce Blended TACOS Below 18% on Core Catalog', section: 'Margin OKR', priority: 'High', due: 'Month 1' },
+        { title: 'KR-2: Scale Top 5 Affiliate Creators on TikTok Shop', section: 'Growth OKR', priority: 'High', due: 'Month 1' },
+        { title: 'Prepare Executive MBR Deck with Channel P&L', section: 'Reporting', priority: 'Medium', due: 'Month End' }
+      ]
+    }
+  ];
+
+  // =========================================================================
+  // 2. PERSISTENT STATE & ACCESS HELPERS
+  // =========================================================================
+  function loadInitialState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.organizations) && Array.isArray(parsed.employees)) {
+          return parsed;
+        }
+      }
+    } catch (e) {}
+
+    return {
+      isAuthenticated: false,
+      verifiedSrtcKey: SRTC_MASTER_KEY,
+      issuedLicenseKeys: [
+        {
+          key: SRTC_MASTER_KEY,
+          issuedToOrg: 'SRTC Ecommerce Agency (Master)',
+          suggestedOrgCode: 'SRTC-ORG',
+          status: 'active',
+          createdAt: '2026-12-08'
+        }
+      ],
+      orgCode: 'SRTC-ORG',
+      agencyName: 'SRTC Ecommerce Agency',
+      currentUserId: 'safi',
+      activeView: 'home',
+      activeProjectId: null,
+      projectSubTab: 'list',
+      homeTaskTab: 'upcoming',
+      searchQuery: '',
+      organizations: JSON.parse(JSON.stringify(DEFAULT_ORGS)),
+      employees: JSON.parse(JSON.stringify(DEFAULT_EMPLOYEES)),
+      projects: [],
+      tasks: []
+    };
+  }
+
+  let state = loadInitialState();
+  let employeePreviewMode = false;
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toastBanner');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(window._srtcToastTimer);
+    window._srtcToastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+  }
+
+  function getEmployees() {
+    return state.employees || DEFAULT_EMPLOYEES;
+  }
+
+  function getEmployee(id) {
+    return getEmployees().find(e => e.id === id);
+  }
+
+  function getCurrentUser() {
+    const baseUser = getEmployee(state.currentUserId) || getEmployees()[0];
+    if (employeePreviewMode && baseUser && baseUser.role === 'Admin') {
+      const firstBrand = (state.projects || []).find(p => p.orgCode === state.orgCode);
+      return {
+        ...baseUser,
+        name: `${baseUser.name} (Employee View)`,
+        fullName: `${baseUser.name} — Employee Preview`,
+        role: 'Employee',
+        isCoAdmin: false,
+        canAdmin: false,
+        assignedProjects: firstBrand ? [firstBrand.id] : []
+      };
+    }
+    return baseUser;
+  }
+
   function isSrtcSuperAdmin() {
     if (employeePreviewMode) return false;
     const user = getCurrentUser();
@@ -1278,6 +1416,30 @@
     const u = userObj || getCurrentUser();
     if (!u) return false;
     return u.role === 'Admin' || Boolean(u.isCoAdmin || u.canAdmin);
+  }
+
+  function toggleEmployeePreviewMode() {
+    const realUser = getEmployee(state.currentUserId) || getEmployees()[0];
+    if (!realUser || realUser.role !== 'Admin') {
+      showToast('Only an Organization Admin can toggle Employee View Preview.');
+      return;
+    }
+    employeePreviewMode = !employeePreviewMode;
+    const btn = document.getElementById('empPreviewToggleBtn');
+    if (btn) {
+      btn.textContent = employeePreviewMode ? '🔙 Exit Employee Preview' : '👁 Employee View Preview';
+      btn.style.background = employeePreviewMode ? '#f97316' : 'rgba(249, 115, 22, 0.18)';
+      btn.style.color = '#fff';
+    }
+    if (employeePreviewMode && state.activeView === 'access') {
+      state.activeView = 'home';
+    }
+    renderAll();
+    showToast(
+      employeePreviewMode
+        ? 'Previewing Employee View: Admin controls & Team Logins hidden.'
+        : 'Returned to Full Organization Admin View.'
+    );
   }
 
   function toggleCoAdminAccess(empId) {
@@ -1297,24 +1459,818 @@
         : `Revoked Co-Admin Access from ${emp.name} (${emp.loginId})`
     );
   }
-// ... existing code ... -->
-  function getCurrentUser() {
-    const baseUser = getEmployee(state.currentUserId) || getEmployees()[0];
-    if (employeePreviewMode && baseUser && baseUser.role === 'Admin') {
-      const firstBrand = (state.projects || []).find(p => p.orgCode === state.orgCode);
-      return {
-        ...baseUser,
-        name: `${baseUser.name} (Employee View)`,
-        fullName: `${baseUser.name} — Employee Preview`,
-        role: 'Employee',
-        isCoAdmin: false,
-        canAdmin: false,
-        assignedProjects: firstBrand ? [firstBrand.id] : []
-      };
-    }
-    return baseUser;
+
+  function getOrgProjects() {
+    return (state.projects || []).filter(p => p.orgCode === state.orgCode);
   }
-// ... existing code ... -->
+
+  function getAccessibleProjects() {
+    const user = getCurrentUser();
+    const orgProjs = getOrgProjects();
+    if (!user) return [];
+    if (user.role === 'Admin' || user.assignedProjects === 'ALL') return orgProjs;
+    const allowed = Array.isArray(user.assignedProjects) ? user.assignedProjects : [];
+    return orgProjs.filter(p => allowed.includes(p.id));
+  }
+
+  function getAccessibleTasks() {
+    const accessibleIds = new Set(getAccessibleProjects().map(p => p.id));
+    return (state.tasks || []).filter(t => t.orgCode === state.orgCode && accessibleIds.has(t.projectId));
+  }
+
+  function isValidSrtcKey(rawKey) {
+    const cleaned = (rawKey || '').trim().toUpperCase();
+    if (!cleaned) return false;
+    if (cleaned === SRTC_MASTER_KEY) return true;
+    const issued = (state.issuedLicenseKeys || []).find(k => k.key === cleaned && k.status === 'active');
+    return Boolean(issued);
+  }
+
+  // =========================================================================
+  // 3. GATEWAY NAVIGATION (PAGE 1: SIGN IN / SIGN UP -> PAGE 2: DETAILS)
+  // =========================================================================
+  function showGatewayLanding() {
+    document.getElementById('gatewayLandingPage').classList.remove('hidden');
+    document.getElementById('gatewaySignUpPage').classList.add('hidden');
+    setAccessDeniedMessage('');
+  }
+
+  function openSignUpDetailsPage(type = 'org') {
+    document.getElementById('gatewayLandingPage').classList.add('hidden');
+    document.getElementById('gatewaySignUpPage').classList.remove('hidden');
+    switchSignUpDetailType(type);
+  }
+
+  function switchSignUpDetailType(type) {
+    const isOrg = type === 'org';
+    document.getElementById('signUpRoleOrgBtn').classList.toggle('active', isOrg);
+    document.getElementById('signUpRoleEmpBtn').classList.toggle('active', !isOrg);
+    document.getElementById('signUpOrgDetailsForm').classList.toggle('hidden', !isOrg);
+    document.getElementById('signUpEmpDetailsForm').classList.toggle('hidden', isOrg);
+    const errEl = document.getElementById('newOrgErrorBox');
+    if (errEl) errEl.classList.add('hidden');
+  }
+
+  function setAccessDeniedMessage(msg) {
+    ['fullAccessDeniedBox', 'modalAccessDeniedBox'].forEach(boxId => {
+      const el = document.getElementById(boxId);
+      if (!el) return;
+      if (msg) {
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    });
+  }
+
+  function populateGatewayOrgDropdowns() {
+    const orgs = state.organizations && state.organizations.length ? state.organizations : DEFAULT_ORGS;
+    const optionsHtml = orgs.map(o => `<option value="${o.code}">${o.name} (${o.code})</option>`).join('');
+    const fullSel = document.getElementById('fullOrgSelect');
+    const reqSel = document.getElementById('reqOrgSelect');
+    if (fullSel) {
+      fullSel.innerHTML = optionsHtml;
+      fullSel.value = state.orgCode || orgs[0].code;
+    }
+    if (reqSel) {
+      reqSel.innerHTML = optionsHtml;
+      reqSel.value = state.orgCode || orgs[0].code;
+    }
+  }
+
+  function onGatewayOrgChange(orgCode) {
+    renderLoginCards(orgCode);
+    const orgUsers = getEmployees().filter(e => e.orgCode === orgCode && e.status === 'approved');
+    if (orgUsers.length > 0) {
+      document.getElementById('fullLoginIdInput').value = orgUsers[0].loginId;
+      document.getElementById('fullPinInput').value = orgUsers[0].defaultPin || '1111';
+    } else {
+      document.getElementById('fullLoginIdInput').value = '';
+      document.getElementById('fullPinInput').value = '';
+    }
+  }
+
+  function renderLoginCards(filterOrgCode) {
+    const targetOrg = filterOrgCode || (document.getElementById('fullOrgSelect')?.value) || state.orgCode || 'SRTC-ORG';
+    const orgUsers = getEmployees().filter(e => e.orgCode === targetOrg);
+
+    const buildCardHtml = (u, isFull) => {
+      const isApproved = u.status === 'approved';
+      const badgeColor = u.role === 'Admin' ? '#1d5fd6' : (u.isCoAdmin ? '#0f766e' : '#f97316');
+      const roleTag = u.role === 'Admin' ? 'Admin' : (u.isCoAdmin ? 'Co-Admin' : 'Employee');
+      const statusBadge = isApproved
+        ? `<span style="font-size:10.5px;font-weight:700;color:${badgeColor}">${roleTag}</span>`
+        : `<span style="font-size:10.5px;font-weight:700;color:#dc2626">${u.status.toUpperCase()}</span>`;
+
+      return `
+        <div onclick="selectGatewayLoginCard('${u.id}', ${isFull})"
+             style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;cursor:pointer;background:${isApproved ? '#fff' : '#fef2f2'}">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="avatar" style="width:26px;height:26px;font-size:10px;background:${u.avatarBg}">${u.initials}</span>
+            <div>
+              <strong style="font-size:12px;color:#0f2547;display:block">${u.fullName}</strong>
+              <span style="font-size:11px;color:var(--muted)">ID: ${u.loginId}</span>
+            </div>
+          </div>
+          ${statusBadge}
+        </div>
+      `;
+    };
+
+    const fullWrap = document.getElementById('fullLoginCards');
+    if (fullWrap) {
+      fullWrap.innerHTML = orgUsers.length
+        ? orgUsers.map(u => buildCardHtml(u, true)).join('')
+        : '<div style="font-size:12px;color:var(--muted)">No registered accounts for this organization yet.</div>';
+    }
+
+    const modalWrap = document.getElementById('modalLoginCards');
+    if (modalWrap) {
+      const currentOrgUsers = getEmployees().filter(e => e.orgCode === state.orgCode);
+      modalWrap.innerHTML = currentOrgUsers.map(u => buildCardHtml(u, false)).join('');
+    }
+  }
+
+  function selectGatewayLoginCard(empId, isFull) {
+    const u = getEmployee(empId);
+    if (!u) return;
+    if (u.status !== 'approved') {
+      setAccessDeniedMessage(`Access Blocked: Login ID "${u.loginId}" is currently "${u.status}". An Organization Admin must approve it first.`);
+      return;
+    }
+    setAccessDeniedMessage('');
+    if (isFull) {
+      document.getElementById('fullLoginIdInput').value = u.loginId;
+      document.getElementById('fullPinInput').value = u.defaultPin || '1111';
+    } else {
+      document.getElementById('modalLoginIdInput').value = u.loginId;
+      document.getElementById('modalPinInput').value = u.defaultPin || '1111';
+    }
+  }
+
+  function openFullLoginScreen(initialScreen = 'signin') {
+    populateGatewayOrgDropdowns();
+    const currentOrg = state.orgCode || 'SRTC-ORG';
+    renderLoginCards(currentOrg);
+    const orgUsers = getEmployees().filter(e => e.orgCode === currentOrg && e.status === 'approved');
+    if (orgUsers.length > 0) {
+      document.getElementById('fullLoginIdInput').value = orgUsers[0].loginId;
+      document.getElementById('fullPinInput').value = orgUsers[0].defaultPin || '1111';
+    }
+    document.getElementById('fullLoginScreen').classList.remove('hidden');
+    if (initialScreen === 'org' || initialScreen === 'emp') {
+      openSignUpDetailsPage(initialScreen);
+    } else {
+      showGatewayLanding();
+    }
+  }
+
+  function signOutToGateway(initialScreen = 'signin') {
+    employeePreviewMode = false;
+    state.isAuthenticated = false;
+    saveState();
+    openFullLoginScreen(initialScreen);
+    showToast('Signed out to SRTC Gateway');
+  }
+
+  function openLoginModal() {
+    setAccessDeniedMessage('');
+    renderLoginCards(state.orgCode);
+    const user = getCurrentUser();
+    document.getElementById('modalLoginIdInput').value = user ? user.loginId : '';
+    document.getElementById('modalPinInput').value = user ? (user.defaultPin || '1111') : '';
+    document.getElementById('loginModal').classList.remove('hidden');
+  }
+
+  function closeLoginModal() {
+    document.getElementById('loginModal').classList.add('hidden');
+  }
+
+  function submitLoginPin(e, isFullScreen) {
+    e.preventDefault();
+    const orgCode = isFullScreen
+      ? document.getElementById('fullOrgSelect').value
+      : state.orgCode;
+    const rawLoginId = (isFullScreen
+      ? document.getElementById('fullLoginIdInput').value
+      : document.getElementById('modalLoginIdInput').value).trim().toLowerCase();
+    const enteredPin = (isFullScreen
+      ? document.getElementById('fullPinInput').value
+      : document.getElementById('modalPinInput').value).trim();
+
+    const matched = getEmployees().find(
+      u => u.orgCode === orgCode && u.loginId.toLowerCase() === rawLoginId
+    );
+
+    if (!matched) {
+      setAccessDeniedMessage(`Access Denied: Login ID "${rawLoginId}" was not found under organization "${orgCode}".`);
+      return;
+    }
+    if (matched.status !== 'approved') {
+      setAccessDeniedMessage(`Access Blocked: Login ID "${matched.loginId}" is "${matched.status}". Please ask your Organization Admin to approve it.`);
+      return;
+    }
+    if (enteredPin !== (matched.defaultPin || '1111')) {
+      setAccessDeniedMessage('Invalid PIN / Password. Please try again.');
+      return;
+    }
+
+    const orgObj = (state.organizations || []).find(o => o.code === orgCode);
+    employeePreviewMode = false;
+    state.orgCode = orgCode;
+    state.agencyName = orgObj ? orgObj.name : state.agencyName;
+    state.currentUserId = matched.id;
+    state.isAuthenticated = true;
+    saveState();
+
+    setAccessDeniedMessage('');
+    document.getElementById('fullLoginScreen').classList.add('hidden');
+    closeLoginModal();
+    renderAll();
+    showToast(`Signed in as ${matched.fullName} (${matched.role})`);
+  }
+
+  function handleRegisterOrganization(e) {
+    e.preventDefault();
+    const errBox = document.getElementById('newOrgErrorBox');
+    errBox.classList.add('hidden');
+
+    const keyVal = document.getElementById('orgSrtcKey').value.trim().toUpperCase();
+    const orgName = document.getElementById('orgRegName').value.trim();
+    const orgCode = document.getElementById('orgRegCode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    const adminName = document.getElementById('orgAdminName').value.trim();
+    const adminEmail = document.getElementById('orgAdminEmail').value.trim();
+    const adminLoginId = document.getElementById('orgAdminLoginId').value.trim().toLowerCase();
+    const adminPin = document.getElementById('orgAdminPin').value.trim();
+
+    if (!isValidSrtcKey(keyVal)) {
+      errBox.textContent = 'Invalid SRTC Company Access Key. Only keys issued by SRTC can register a new organization.';
+      errBox.classList.remove('hidden');
+      return;
+    }
+    if ((state.organizations || []).some(o => o.code === orgCode)) {
+      errBox.textContent = `Organization Code "${orgCode}" is already registered. Choose another code.`;
+      errBox.classList.remove('hidden');
+      return;
+    }
+    if (getEmployees().some(u => u.orgCode === orgCode && u.loginId.toLowerCase() === adminLoginId)) {
+      errBox.textContent = `Login ID "${adminLoginId}" already exists in ${orgCode}.`;
+      errBox.classList.remove('hidden');
+      return;
+    }
+
+    const newOrg = {
+      code: orgCode,
+      name: orgName,
+      licenseKeyUsed: keyVal,
+      createdAt: new Date().toISOString().slice(0, 10)
+    };
+    const initials = adminName.split(' ').map(p => p[0]).join('').slice(0, 2).toLowerCase() || 'ad';
+    const newAdminId = 'admin_' + Date.now();
+    const newAdmin = {
+      id: newAdminId,
+      loginId: adminLoginId,
+      orgCode: orgCode,
+      initials: initials,
+      name: adminName.split(' ')[0],
+      fullName: `${adminName} (Admin)`,
+      email: adminEmail,
+      role: 'Admin',
+      isCoAdmin: false,
+      status: 'approved',
+      defaultPin: adminPin,
+      canAdmin: true,
+      avatarBg: '#fdba74',
+      assignedProjects: 'ALL',
+      specialty: 'Organization Administrator'
+    };
+
+    state.organizations.push(newOrg);
+    state.employees.push(newAdmin);
+    state.orgCode = orgCode;
+    state.agencyName = orgName;
+    state.currentUserId = newAdminId;
+    state.verifiedSrtcKey = keyVal;
+    state.isAuthenticated = true;
+    saveState();
+
+    document.getElementById('fullLoginScreen').classList.add('hidden');
+    renderAll();
+    showToast(`Organization "${orgName}" registered & signed in!`);
+  }
+
+  function handleRequestEmployeeLogin(e) {
+    e.preventDefault();
+    const orgCode = document.getElementById('reqOrgSelect').value;
+    const fullName = document.getElementById('reqFullName').value.trim();
+    const specialty = document.getElementById('reqSpecialty').value.trim();
+    const loginId = document.getElementById('reqLoginId').value.trim().toLowerCase();
+    const email = document.getElementById('reqEmail').value.trim();
+    const pin = document.getElementById('reqPin').value.trim();
+
+    if (getEmployees().some(u => u.orgCode === orgCode && u.loginId.toLowerCase() === loginId)) {
+      showToast(`Login ID "${loginId}" is already taken in ${orgCode}.`);
+      return;
+    }
+
+    const initials = fullName.split(' ').map(p => p[0]).join('').slice(0, 2).toLowerCase() || 'em';
+    state.employees.push({
+      id: 'emp_' + Date.now(),
+      loginId: loginId,
+      orgCode: orgCode,
+      initials: initials,
+      name: fullName.split(' ')[0],
+      fullName: fullName,
+      email: email,
+      role: 'Employee',
+      isCoAdmin: false,
+      status: 'pending',
+      defaultPin: pin,
+      canAdmin: false,
+      avatarBg: '#93c5fd',
+      assignedProjects: [],
+      specialty: specialty || 'E-Commerce Specialist'
+    });
+    saveState();
+
+    e.target.reset();
+    showGatewayLanding();
+    populateGatewayOrgDropdowns();
+    document.getElementById('fullOrgSelect').value = orgCode;
+    renderLoginCards(orgCode);
+    setAccessDeniedMessage(`Sign-Up Submitted! Login ID "${loginId}" is now PENDING Admin approval under ${orgCode}.`);
+    showToast('Employee Sign-Up submitted for Admin approval');
+  }
+
+  // =========================================================================
+  // 4. SRTC ACCESS KEY & ORG CODE GENERATOR HELPERS
+  // =========================================================================
+  function autoSuggestOrgCode(orgName) {
+    const codeInput = document.getElementById('orgRegCode');
+    if (!codeInput) return;
+    const prefix = (orgName || '')
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, '')
+      .slice(0, 4);
+    if (prefix.length >= 2) {
+      const suffix = String(Math.floor(10 + Math.random() * 89));
+      codeInput.value = `${prefix}-${suffix}`;
+    }
+  }
+
+  function generateRandomOrgCode() {
+    const codeInput = document.getElementById('orgRegCode');
+    if (!codeInput) return;
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    let prefix = '';
+    for (let i = 0; i < 4; i++) prefix += chars[Math.floor(Math.random() * chars.length)];
+    const num = Math.floor(100 + Math.random() * 899);
+    codeInput.value = `${prefix}-${num}`;
+  }
+
+  function handleGenerateSrtcAccessKey(e) {
+    e.preventDefault();
+    if (!isSrtcSuperAdmin()) {
+      showToast('Only SRTC Master Admin can issue new Organization Access Keys.');
+      return;
+    }
+    const targetOrgName = document.getElementById('genKeyOrgName').value.trim();
+    if (!targetOrgName) return;
+
+    const cleanPrefix = targetOrgName.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4).padEnd(4, 'X');
+    const randChars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let token = '';
+    for (let i = 0; i < 4; i++) token += randChars[Math.floor(Math.random() * randChars.length)];
+
+    const newKey = `SRTC-${cleanPrefix}-${token}`;
+    const suggestedCode = `${cleanPrefix}-${Math.floor(100 + Math.random() * 899)}`;
+
+    if (!Array.isArray(state.issuedLicenseKeys)) state.issuedLicenseKeys = [];
+    state.issuedLicenseKeys.unshift({
+      key: newKey,
+      issuedToOrg: targetOrgName,
+      suggestedOrgCode: suggestedCode,
+      status: 'active',
+      createdAt: new Date().toISOString().slice(0, 10)
+    });
+    saveState();
+    document.getElementById('genKeyOrgName').value = '';
+    renderAll();
+    showToast(`Generated SRTC Access Key: ${newKey}`);
+  }
+
+  function toggleSrtcKeyStatus(keyStr) {
+    if (!isSrtcSuperAdmin()) return;
+    const item = (state.issuedLicenseKeys || []).find(k => k.key === keyStr);
+    if (!item || item.key === SRTC_MASTER_KEY) return;
+    item.status = item.status === 'active' ? 'revoked' : 'active';
+    saveState();
+    renderAll();
+    showToast(`Access Key ${keyStr} is now ${item.status.toUpperCase()}`);
+  }
+
+  function copyTextToClipboard(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(`Copied ${label}: ${text}`));
+    } else {
+      const tmp = document.createElement('input');
+      tmp.value = text;
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand('copy');
+      document.body.removeChild(tmp);
+      showToast(`Copied ${label}: ${text}`);
+    }
+  }
+
+  // =========================================================================
+  // 5. ADMIN TEAM APPROVAL & BRAND ASSIGNMENT HANDLERS
+  // =========================================================================
+  function setEmployeeLoginStatus(empId, newStatus) {
+    if (!hasAdminOrCoAdminAccess()) {
+      showToast('Access Denied: Only Admins or Co-Admins can approve or revoke logins.');
+      return;
+    }
+    const emp = state.employees.find(e => e.id === empId);
+    if (!emp || emp.role === 'Admin') return;
+    emp.status = newStatus;
+    saveState();
+    renderAll();
+    showToast(`Login ID "${emp.loginId}" updated to ${newStatus.toUpperCase()}`);
+  }
+
+  function toggleEmployeeProjectAccess(empId, projectId) {
+    if (!hasAdminOrCoAdminAccess()) return;
+    const emp = state.employees.find(e => e.id === empId);
+    if (!emp || emp.role === 'Admin') return;
+    if (!Array.isArray(emp.assignedProjects)) emp.assignedProjects = [];
+    const idx = emp.assignedProjects.indexOf(projectId);
+    if (idx >= 0) emp.assignedProjects.splice(idx, 1);
+    else emp.assignedProjects.push(projectId);
+    saveState();
+    renderAll();
+    showToast(`Updated brand access for ${emp.name}`);
+  }
+
+  function handleAdminCreateEmployee(e) {
+    e.preventDefault();
+    if (!hasAdminOrCoAdminAccess()) {
+      showToast('Only Admins or Co-Admins can add team logins.');
+      return;
+    }
+    const fullName = document.getElementById('admEmpName').value.trim();
+    const loginId = document.getElementById('admEmpLoginId').value.trim().toLowerCase();
+    const email = document.getElementById('admEmpEmail').value.trim();
+    const pin = document.getElementById('admEmpPin').value.trim();
+    const specialty = document.getElementById('admEmpSpec').value.trim();
+
+    if (getEmployees().some(u => u.orgCode === state.orgCode && u.loginId.toLowerCase() === loginId)) {
+      showToast(`Login ID "${loginId}" already exists.`);
+      return;
+    }
+    const initials = fullName.split(' ').map(p => p[0]).join('').slice(0, 2).toLowerCase() || 'em';
+    state.employees.push({
+      id: 'emp_' + Date.now(),
+      loginId,
+      orgCode: state.orgCode,
+      initials,
+      name: fullName.split(' ')[0],
+      fullName,
+      email,
+      role: 'Employee',
+      isCoAdmin: false,
+      status: 'approved',
+      defaultPin: pin,
+      canAdmin: false,
+      avatarBg: '#93c5fd',
+      assignedProjects: getOrgProjects().map(p => p.id),
+      specialty: specialty || 'Marketplace Specialist'
+    });
+    saveState();
+    e.target.reset();
+    renderAll();
+    showToast(`Created & approved login "${loginId}"`);
+  }
+
+  // =========================================================================
+  // 6. BRAND PROJECTS, TASKS, METHODOLOGIES & SOP HANDLERS
+  // =========================================================================
+  function openNewProjectModal() {
+    if (!hasAdminOrCoAdminAccess()) {
+      showToast('Only Organization Admins or Co-Admins can create new client brand projects.');
+      return;
+    }
+    document.getElementById('newProjectModal').classList.remove('hidden');
+    document.getElementById('newProjName').focus();
+  }
+  function closeNewProjectModal() {
+    document.getElementById('newProjectModal').classList.add('hidden');
+  }
+
+  function handleCreateProject(e) {
+    e.preventDefault();
+    if (!hasAdminOrCoAdminAccess()) {
+      showToast('Access Denied: Only Admins or Co-Admins can create brand projects.');
+      return;
+    }
+    const name = document.getElementById('newProjName').value.trim();
+    const channel = document.getElementById('newProjChannel').value;
+    const methodology = document.getElementById('newProjMethod').value;
+    const color = document.getElementById('newProjColor').value;
+    const newId = 'proj_' + Date.now();
+
+    state.projects.push({
+      id: newId,
+      orgCode: state.orgCode,
+      name,
+      channel,
+      methodology,
+      color,
+      status: 'On Track'
+    });
+    saveState();
+    closeNewProjectModal();
+    e.target.reset();
+    openProject(newId);
+    showToast(`Added client brand "${name}" (${methodology})`);
+  }
+
+  function openQuickTaskModal(defaultProjectId = null) {
+    const projs = getAccessibleProjects();
+    if (projs.length === 0) {
+      showToast('Please create a Client Brand Project first before adding tasks.');
+      if (hasAdminOrCoAdminAccess()) openNewProjectModal();
+      return;
+    }
+    const projSel = document.getElementById('qtProject');
+    projSel.innerHTML = projs.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+    if (defaultProjectId && projs.some(p => p.id === defaultProjectId)) {
+      projSel.value = defaultProjectId;
+    }
+
+    const approvedEmps = getEmployees().filter(e => e.orgCode === state.orgCode && e.status === 'approved');
+    const empSel = document.getElementById('qtAssignee');
+    empSel.innerHTML = approvedEmps.map(u => `<option value="${u.id}">${u.fullName} (${u.loginId})</option>`).join('');
+    empSel.value = state.currentUserId;
+
+    document.getElementById('quickTaskModal').classList.remove('hidden');
+    document.getElementById('qtTitle').focus();
+  }
+  function closeQuickTaskModal() {
+    document.getElementById('quickTaskModal').classList.add('hidden');
+  }
+
+  function handleCreateTask(e) {
+    e.preventDefault();
+    const title = document.getElementById('qtTitle').value.trim();
+    const projectId = document.getElementById('qtProject').value;
+    const section = document.getElementById('qtSection').value.trim() || 'General';
+    const assigneeId = document.getElementById('qtAssignee').value;
+    const priority = document.getElementById('qtPriority').value;
+    const due = document.getElementById('qtDue').value || 'This Week';
+    const methodology = document.getElementById('qtMethod').value;
+
+    state.tasks.unshift({
+      id: 'tsk_' + Date.now(),
+      orgCode: state.orgCode,
+      projectId,
+      section,
+      title,
+      assigneeId,
+      priority,
+      due,
+      methodology,
+      status: 'In Progress',
+      completed: false,
+      notes: ''
+    });
+    saveState();
+    closeQuickTaskModal();
+    e.target.reset();
+    renderAll();
+    showToast(`Added task "${title}"`);
+  }
+
+  function deployMethodologyPlaybook(methodId) {
+    const projs = getAccessibleProjects();
+    if (projs.length === 0) {
+      showToast('Create a Client Brand Project first to deploy this playbook.');
+      if (hasAdminOrCoAdminAccess()) openNewProjectModal();
+      return;
+    }
+    const targetProj = (state.activeProjectId && projs.find(p => p.id === state.activeProjectId)) || projs[0];
+    const m = METHODOLOGIES.find(x => x.id === methodId);
+    if (!m) return;
+
+    m.sopPlaybook.forEach((item, idx) => {
+      state.tasks.unshift({
+        id: 'tsk_' + Date.now() + '_' + idx,
+        orgCode: state.orgCode,
+        projectId: targetProj.id,
+        section: item.section,
+        title: item.title,
+        assigneeId: state.currentUserId,
+        priority: item.priority,
+        due: item.due,
+        methodology: m.id,
+        status: 'To Do',
+        completed: false,
+        notes: `Deployed from ${m.name} SOP Playbook`
+      });
+    });
+    saveState();
+    openProject(targetProj.id);
+    showToast(`Deployed ${m.sopPlaybook.length} SOP tasks to "${targetProj.name}"`);
+  }
+
+  function toggleTaskComplete(taskId, ev) {
+    if (ev) ev.stopPropagation();
+    const t = state.tasks.find(x => x.id === taskId);
+    if (!t) return;
+    t.completed = !t.completed;
+    t.status = t.completed ? 'Done' : 'In Progress';
+    saveState();
+    renderAll();
+  }
+
+  function openTaskDrawer(taskId) {
+    const t = state.tasks.find(x => x.id === taskId);
+    if (!t) return;
+    const proj = state.projects.find(p => p.id === t.projectId);
+    const approvedEmps = getEmployees().filter(e => e.orgCode === state.orgCode && e.status === 'approved');
+
+    document.getElementById('taskDrawerPane').innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <button class="btn-outline" style="padding:6px 12px" onclick="toggleTaskComplete('${t.id}');openTaskDrawer('${t.id}')">
+          ${t.completed ? '✓ Completed' : '○ Mark Complete'}
+        </button>
+        <button class="btn-outline" style="padding:5px 10px" onclick="closeTaskDrawer()">✕</button>
+      </div>
+
+      <label class="field-label" style="margin-top:0">Task Title</label>
+      <input class="field-input" style="font-weight:700;font-size:15px" value="${t.title.replace(/"/g, '&quot;')}" onchange="updateTaskField('${t.id}','title',this.value)" />
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
+        <div>
+          <label class="field-label">Brand Project</label>
+          <input class="field-input" disabled value="${proj ? proj.name : ''}" />
+        </div>
+        <div>
+          <label class="field-label">Assignee</label>
+          <select class="field-input" onchange="updateTaskField('${t.id}','assigneeId',this.value)">
+            ${approvedEmps.map(u => `<option value="${u.id}" ${u.id === t.assigneeId ? 'selected' : ''}>${u.fullName}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label class="field-label">Workflow Stage</label>
+          <select class="field-input" onchange="updateTaskField('${t.id}','status',this.value)">
+            <option value="To Do" ${t.status === 'To Do' ? 'selected' : ''}>To Do</option>
+            <option value="In Progress" ${t.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+            <option value="In Review" ${t.status === 'In Review' ? 'selected' : ''}>In Review</option>
+            <option value="Done" ${t.status === 'Done' ? 'selected' : ''}>Done</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Priority</label>
+          <select class="field-input" onchange="updateTaskField('${t.id}','priority',this.value)">
+            <option value="High" ${t.priority === 'High' ? 'selected' : ''}>High</option>
+            <option value="Medium" ${t.priority === 'Medium' ? 'selected' : ''}>Medium</option>
+            <option value="Low" ${t.priority === 'Low' ? 'selected' : ''}>Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label class="field-label">Due Date</label>
+          <input class="field-input" value="${t.due}" onchange="updateTaskField('${t.id}','due',this.value)" />
+        </div>
+        <div>
+          <label class="field-label">Methodology</label>
+          <select class="field-input" onchange="updateTaskField('${t.id}','methodology',this.value)">
+            ${METHODOLOGIES.map(m => `<option value="${m.id}" ${m.id === t.methodology ? 'selected' : ''}>${m.id}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <label class="field-label">Notes & Marketplace Specs (ASIN / SKU / Links)</label>
+      <textarea class="field-input" style="min-height:110px;resize:vertical" onchange="updateTaskField('${t.id}','notes',this.value)">${t.notes || ''}</textarea>
+
+      <div style="margin-top:18px;display:flex;justify-content:space-between">
+        <button class="btn-outline" style="color:var(--red);border-color:#fecaca" onclick="deleteTask('${t.id}')">Delete Task</button>
+        <button class="btn-blue" onclick="closeTaskDrawer()">Done</button>
+      </div>
+    `;
+    document.getElementById('taskDrawerBackdrop').classList.remove('hidden');
+  }
+
+  function closeTaskDrawer() {
+    document.getElementById('taskDrawerBackdrop').classList.add('hidden');
+  }
+
+  function updateTaskField(taskId, field, value) {
+    const t = state.tasks.find(x => x.id === taskId);
+    if (!t) return;
+    t[field] = value;
+    if (field === 'status') t.completed = (value === 'Done');
+    saveState();
+    renderAll();
+  }
+
+  function deleteTask(taskId) {
+    state.tasks = state.tasks.filter(t => t.id !== taskId);
+    saveState();
+    closeTaskDrawer();
+    renderAll();
+    showToast('Task deleted');
+  }
+
+  // =========================================================================
+  // 7. BACKUP & SETTINGS MODAL
+  // =========================================================================
+  function openDataSyncModal() {
+    const user = getCurrentUser();
+    document.getElementById('cfgVerifiedKey').textContent = state.verifiedSrtcKey || SRTC_MASTER_KEY;
+    document.getElementById('cfgAgencyName').value = state.agencyName;
+    document.getElementById('cfgPinUser').textContent = user.name;
+    document.getElementById('cfgUserPin').value = user.defaultPin || '1111';
+    document.getElementById('dataSyncModal').classList.remove('hidden');
+  }
+  function closeDataSyncModal() {
+    document.getElementById('dataSyncModal').classList.add('hidden');
+  }
+
+  function saveAgencyAndPinSettings() {
+    const newOrgName = document.getElementById('cfgAgencyName').value.trim();
+    const newPin = document.getElementById('cfgUserPin').value.trim();
+    if (newOrgName) {
+      state.agencyName = newOrgName;
+      const orgObj = state.organizations.find(o => o.code === state.orgCode);
+      if (orgObj) orgObj.name = newOrgName;
+    }
+    const user = getCurrentUser();
+    if (user && newPin.length >= 4) {
+      user.defaultPin = newPin;
+    }
+    saveState();
+    closeDataSyncModal();
+    renderAll();
+    showToast('Workspace settings & PIN updated');
+  }
+
+  function exportWorkspaceJson() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `srtc-workspace-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Downloaded JSON backup');
+  }
+
+  function resetWorkspaceClean() {
+    localStorage.removeItem(STORAGE_KEY);
+    state = loadInitialState();
+    state.isAuthenticated = true;
+    saveState();
+    closeDataSyncModal();
+    renderAll();
+    showToast('Workspace reset to clean state');
+  }
+
+  // =========================================================================
+  // 8. NAVIGATION & VIEW RENDERING
+  // =========================================================================
+  function navigateTo(viewName) {
+    if (viewName === 'access' && !hasAdminOrCoAdminAccess()) {
+      showToast('Access Restricted: Team Logins & Keys is visible only to Admins and Co-Admins.');
+      state.activeView = 'home';
+      saveState();
+      renderAll();
+      return;
+    }
+    state.activeView = viewName;
+    saveState();
+    renderAll();
+  }
+
+  function openProject(projectId) {
+    state.activeView = 'project_detail';
+    state.activeProjectId = projectId;
+    saveState();
+    renderAll();
+  }
+
+  function handleGlobalSearch(q) {
+    state.searchQuery = (q || '').trim().toLowerCase();
+    renderActiveView();
+  }
+
   function renderChrome() {
     const user = getCurrentUser();
     const realUser = getEmployee(state.currentUserId) || getEmployees()[0];
@@ -1335,6 +2291,8 @@
 
     const newProjTopBtn = document.querySelector('.create-pill');
     if (newProjTopBtn) newProjTopBtn.classList.toggle('hidden', !isPrivilegedAdmin);
+    const sidePlusBtn = document.getElementById('sidePlusProjBtn');
+    if (sidePlusBtn) sidePlusBtn.classList.toggle('hidden', !isPrivilegedAdmin);
 
     const railAccess = document.getElementById('railAccessItem');
     if (railAccess) railAccess.classList.toggle('hidden', !isPrivilegedAdmin);
@@ -1360,7 +2318,7 @@
       listEl.innerHTML = accessibleBrands.map(p => `
         <div class="proj-link ${state.activeView === 'project_detail' && state.activeProjectId === p.id ? 'active' : ''}" onclick="openProject('${p.id}')">
           <span style="width:10px;height:10px;border-radius:3px;background:${p.color};flex:none"></span>
-          <span style="truncate;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.name}</span>
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.name}</span>
         </div>
       `).join('');
     }
@@ -1368,7 +2326,54 @@
     const addProjSideBtn = document.getElementById('sideAddProjWrap');
     if (addProjSideBtn) addProjSideBtn.classList.toggle('hidden', !isPrivilegedAdmin);
   }
-// ... existing code ... -->
+
+  function renderActiveView() {
+    const pane = document.getElementById('mainContentPane');
+    const user = getCurrentUser();
+    const accessibleBrands = getAccessibleProjects();
+    let accessibleTasks = getAccessibleTasks();
+
+    if (state.searchQuery) {
+      accessibleTasks = accessibleTasks.filter(t =>
+        t.title.toLowerCase().includes(state.searchQuery) ||
+        (t.notes || '').toLowerCase().includes(state.searchQuery) ||
+        t.section.toLowerCase().includes(state.searchQuery)
+      );
+    }
+
+    // -----------------------------------------------------------------------
+    // VIEW: HOME
+    // -----------------------------------------------------------------------
+    if (state.activeView === 'home') {
+      const pendingApprovals = getEmployees().filter(u => u.orgCode === state.orgCode && u.status === 'pending');
+      const myTasks = accessibleTasks.filter(t => t.assigneeId === user.id);
+      const shownTasks = state.homeTaskTab === 'completed'
+        ? myTasks.filter(t => t.completed)
+        : myTasks.filter(t => !t.completed);
+
+      const orgTeam = getEmployees().filter(u => u.orgCode === state.orgCode);
+
+      pane.innerHTML = `
+        <div class="home-wrap">
+          <div class="home-date">Tuesday, December 8 · ${state.agencyName}</div>
+          <div class="home-greet-row">
+            <h1>Good morning, ${user.name} 👋</h1>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              ${hasAdminOrCoAdminAccess(user) ? `<button class="btn-orange" onclick="openNewProjectModal()">+ Add New Brand Project</button>` : ''}
+              <button class="btn-blue" onclick="openQuickTaskModal()">+ Add Task</button>
+            </div>
+          </div>
+
+          ${hasAdminOrCoAdminAccess(user) && pendingApprovals.length > 0 ? `
+            <div class="onboarding-banner" style="background:#fff4ed;border-color:#fed7aa;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+              <div>
+                <strong style="color:#9a3412;font-size:14px">⏳ ${pendingApprovals.length} Employee Sign-Up Request(s) Awaiting Approval</strong>
+                <div style="font-size:12px;color:#7c2d12;margin-top:2px">New employees cannot log in until you approve their Login ID and assign client brands.</div>
+              </div>
+              <button class="btn-orange" onclick="navigateTo('access')">Review &amp; Approve Logins →</button>
+            </div>
+          ` : ''}
+
           ${accessibleBrands.length === 0 ? `
             ${hasAdminOrCoAdminAccess(user) ? `
               <div class="onboarding-banner">
@@ -1424,4 +2429,499 @@
               </div>
             `}
           ` : ''}
-// ... existing code ... -->
+
+          <div class="home-card">
+            <div class="home-card-head">
+              <strong style="font-size:15px;color:#0f2547">✓ My Assigned Tasks</strong>
+              <button class="btn-outline" style="padding:5px 11px;font-size:12px" onclick="openQuickTaskModal()">+ Add Task</button>
+            </div>
+            <div class="home-subtabs">
+              <button class="home-subtab ${state.homeTaskTab === 'upcoming' ? 'active' : ''}" onclick="state.homeTaskTab='upcoming';renderActiveView()">
+                Active (${myTasks.filter(t => !t.completed).length})
+              </button>
+              <button class="home-subtab ${state.homeTaskTab === 'completed' ? 'active' : ''}" onclick="state.homeTaskTab='completed';renderActiveView()">
+                Completed (${myTasks.filter(t => t.completed).length})
+              </button>
+            </div>
+            ${shownTasks.length === 0 ? `
+              <div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">
+                No tasks in this tab yet. Click <strong>+ Add Task</strong> or deploy a methodology playbook.
+              </div>
+            ` : shownTasks.map(t => {
+              const p = state.projects.find(x => x.id === t.projectId);
+              return `
+                <div class="home-task-row" onclick="openTaskDrawer('${t.id}')">
+                  <div class="home-task-left">
+                    <span class="check-circle ${t.completed ? 'done' : ''}" onclick="toggleTaskComplete('${t.id}', event)">✓</span>
+                    <span style="font-weight:600;${t.completed ? 'text-decoration:line-through;color:var(--muted)' : ''}">${t.title}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex:none">
+                    ${p ? `<span class="project-chip"><span style="width:8px;height:8px;border-radius:2px;background:${p.color}"></span>${p.name}</span>` : ''}
+                    <span style="font-size:12px;color:var(--muted)">${t.due}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="home-grid-2">
+            <div class="home-card">
+              <div class="home-card-head">
+                <strong style="font-size:15px;color:#0f2547">Client Brand Portfolios (${accessibleBrands.length})</strong>
+                ${hasAdminOrCoAdminAccess(user) ? `<button class="btn-outline" style="padding:5px 10px;font-size:12px" onclick="openNewProjectModal()">+ New Brand</button>` : ''}
+              </div>
+              <div class="proj-tiles">
+                ${hasAdminOrCoAdminAccess(user) ? `
+                  <div class="proj-tile" onclick="openNewProjectModal()" style="border:1.5px dashed #bfd1ee;border-radius:10px;padding:10px;background:#f8fbff">
+                    <div class="proj-tile-icon" style="background:var(--orange)">+</div>
+                    <div>
+                      <strong style="font-size:13px;color:#0f2547;display:block">Add Client Brand</strong>
+                      <span style="font-size:11px;color:var(--muted)">Amazon · TikTok · Temu · MELI</span>
+                    </div>
+                  </div>
+                ` : ''}
+                ${accessibleBrands.map(p => {
+                  const openCount = accessibleTasks.filter(t => t.projectId === p.id && !t.completed).length;
+                  return `
+                    <div class="proj-tile" onclick="openProject('${p.id}')" style="border:1px solid var(--line);border-radius:10px;padding:10px">
+                      <div class="proj-tile-icon" style="background:${p.color}">${p.name.slice(0, 2).toUpperCase()}</div>
+                      <div style="min-width:0">
+                        <strong style="font-size:13px;color:#0f2547;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</strong>
+                        <span style="font-size:11px;color:var(--muted)">${p.channel} · ${openCount} open</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="home-card">
+              <div class="home-card-head">
+                <strong style="font-size:15px;color:#0f2547">Team Access &amp; Approvals</strong>
+                ${hasAdminOrCoAdminAccess(user) ? `<button class="btn-outline" style="padding:5px 10px;font-size:12px" onclick="navigateTo('access')">Manage →</button>` : ''}
+              </div>
+              ${orgTeam.map(emp => `
+                <div class="collab-row">
+                  <div style="display:flex;align-items:center;gap:9px">
+                    <span class="avatar" style="background:${emp.avatarBg}">${emp.initials}</span>
+                    <div>
+                      <strong style="font-size:12.5px;color:#0f2547;display:block">${emp.fullName}</strong>
+                      <span style="font-size:11px;color:var(--muted)">ID: ${emp.loginId} · ${emp.role === 'Admin' ? 'Admin' : (emp.isCoAdmin ? 'Co-Admin' : 'Employee')}</span>
+                    </div>
+                  </div>
+                  ${emp.status === 'approved'
+                    ? `<span class="pill-tag stat-OnTrack">Approved</span>`
+                    : `<span class="stat-pill-red">Pending</span>`}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // -----------------------------------------------------------------------
+    // VIEW: ALL BRAND PROJECTS
+    // -----------------------------------------------------------------------
+    if (state.activeView === 'projects') {
+      pane.innerHTML = `
+        <div class="home-wrap">
+          <div class="home-greet-row">
+            <h1>Client Brand Projects (${accessibleBrands.length})</h1>
+            ${hasAdminOrCoAdminAccess(user) ? `<button class="btn-orange" onclick="openNewProjectModal()">+ Add New Brand Project</button>` : ''}
+          </div>
+          ${accessibleBrands.length === 0 ? `
+            <div class="generic-card" style="text-align:center;padding:34px">
+              <strong style="font-size:16px;color:#0f2547;display:block;margin-bottom:6px">No Client Brand Projects Yet</strong>
+              <p style="color:var(--muted);margin:0 0 16px">${hasAdminOrCoAdminAccess(user) ? 'Add your first brand to start managing Amazon, TikTok Shop, Temu, or Mercado Libre deliverables.' : 'No client brands have been assigned to your login yet.'}</p>
+              ${hasAdminOrCoAdminAccess(user) ? `<button class="btn-orange" onclick="openNewProjectModal()">+ Create First Brand Project</button>` : ''}
+            </div>
+          ` : `
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px">
+              ${accessibleBrands.map(p => {
+                const pTasks = accessibleTasks.filter(t => t.projectId === p.id);
+                const openCount = pTasks.filter(t => !t.completed).length;
+                return `
+                  <div class="generic-card" style="cursor:pointer;margin:0" onclick="openProject('${p.id}')">
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+                      <div class="proj-tile-icon" style="background:${p.color}">${p.name.slice(0, 2).toUpperCase()}</div>
+                      <div>
+                        <strong style="font-size:15px;color:#0f2547;display:block">${p.name}</strong>
+                        <span style="font-size:12px;color:var(--muted)">${p.channel}</span>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+                      <span class="pill-tag stat-AtRisk">${p.methodology}</span>
+                      <strong>${openCount} open / ${pTasks.length} total</strong>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+      return;
+    }
+
+    // -----------------------------------------------------------------------
+    // VIEW: PROJECT DETAIL (SECTIONED LIST + KANBAN BOARD)
+    // -----------------------------------------------------------------------
+    if (state.activeView === 'project_detail') {
+      const proj = accessibleBrands.find(p => p.id === state.activeProjectId) || accessibleBrands[0];
+      if (!proj) {
+        navigateTo('projects');
+        return;
+      }
+      const pTasks = accessibleTasks.filter(t => t.projectId === proj.id);
+      const sections = [...new Set(['General', proj.channel, ...pTasks.map(t => t.section)])];
+
+      pane.innerHTML = `
+        <div class="proj-header">
+          <div class="proj-title-row">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="proj-tile-icon" style="background:${proj.color}">${proj.name.slice(0, 2).toUpperCase()}</div>
+              <div>
+                <h2 style="margin:0;font-size:20px;color:#0f2547">${proj.name}</h2>
+                <span style="font-size:12px;color:var(--muted)">${proj.channel} · Methodology: <strong>${proj.methodology}</strong></span>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn-outline" onclick="deployMethodologyPlaybook('${proj.methodology}')">⚡ Deploy ${proj.methodology} SOP</button>
+              <button class="btn-blue" onclick="openQuickTaskModal('${proj.id}')">+ Add Task</button>
+            </div>
+          </div>
+
+          <div class="proj-tabs">
+            <button class="proj-tab ${state.projectSubTab === 'list' ? 'active' : ''}" onclick="state.projectSubTab='list';renderActiveView()">List View</button>
+            <button class="proj-tab ${state.projectSubTab === 'board' ? 'active' : ''}" onclick="state.projectSubTab='board';renderActiveView()">Kanban Board</button>
+          </div>
+        </div>
+
+        ${state.projectSubTab === 'board' ? `
+          <div class="kanban-grid">
+            ${['To Do', 'In Progress', 'In Review', 'Done'].map(col => {
+              const colTasks = pTasks.filter(t => t.status === col);
+              return `
+                <div class="kanban-col">
+                  <div style="font-weight:700;font-size:13px;color:#0f2547;margin-bottom:10px;display:flex;justify-content:space-between">
+                    <span>${col}</span>
+                    <span style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:1px 8px;font-size:11px">${colTasks.length}</span>
+                  </div>
+                  ${colTasks.map(t => {
+                    const emp = getEmployee(t.assigneeId);
+                    return `
+                      <div class="kanban-card" onclick="openTaskDrawer('${t.id}')">
+                        <div style="font-size:11px;color:var(--orange);font-weight:700;margin-bottom:4px">${t.section}</div>
+                        <strong style="font-size:13px;color:#0f2547;display:block;margin-bottom:8px">${t.title}</strong>
+                        <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted)">
+                          <span>${t.due}</span>
+                          <span>${emp ? emp.name : ''}</span>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : `
+          ${sections.map(sec => {
+            const secTasks = pTasks.filter(t => t.section === sec);
+            return `
+              <div class="task-section-box">
+                <div class="task-section-head">
+                  <span>▾ ${sec} (${secTasks.length})</span>
+                  <button class="btn-outline" style="padding:3px 9px;font-size:11.5px" onclick="openQuickTaskModal('${proj.id}')">+ Add Task</button>
+                </div>
+                <table class="asana-table">
+                  <thead>
+                    <tr>
+                      <th>Task Name</th>
+                      <th>Assignee</th>
+                      <th>Due Date</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${secTasks.length === 0 ? `
+                      <tr><td colspan="5" style="color:var(--muted);font-size:12px;text-align:center">No tasks in ${sec} yet.</td></tr>
+                    ` : secTasks.map(t => {
+                      const emp = getEmployee(t.assigneeId);
+                      return `
+                        <tr onclick="openTaskDrawer('${t.id}')">
+                          <td>
+                            <div style="display:flex;align-items:center;gap:8px">
+                              <span class="check-circle ${t.completed ? 'done' : ''}" onclick="toggleTaskComplete('${t.id}', event)">✓</span>
+                              <strong style="${t.completed ? 'text-decoration:line-through;color:var(--muted)' : ''}">${t.title}</strong>
+                            </div>
+                          </td>
+                          <td>${emp ? emp.fullName : 'Unassigned'}</td>
+                          <td>${t.due}</td>
+                          <td><span class="pill-tag ${t.priority === 'High' ? 'stat-Blocked' : 'stat-AtRisk'}">${t.priority}</span></td>
+                          <td><span class="pill-tag ${t.completed ? 'stat-OnTrack' : 'stat-AtRisk'}">${t.status}</span></td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          }).join('')}
+        `}
+      `;
+      return;
+    }
+
+    // -----------------------------------------------------------------------
+    // VIEW: MY TASKS
+    // -----------------------------------------------------------------------
+    if (state.activeView === 'mytasks') {
+      const myTasks = accessibleTasks.filter(t => t.assigneeId === user.id);
+      pane.innerHTML = `
+        <div class="home-wrap">
+          <div class="home-greet-row">
+            <h1>My Tasks — ${user.fullName} (${myTasks.length})</h1>
+            <button class="btn-blue" onclick="openQuickTaskModal()">+ Add Task</button>
+          </div>
+          <div class="generic-card">
+            ${myTasks.length === 0 ? `
+              <div style="text-align:center;padding:26px;color:var(--muted)">You have no assigned tasks yet.</div>
+            ` : myTasks.map(t => {
+              const p = state.projects.find(x => x.id === t.projectId);
+              return `
+                <div class="home-task-row" onclick="openTaskDrawer('${t.id}')">
+                  <div class="home-task-left">
+                    <span class="check-circle ${t.completed ? 'done' : ''}" onclick="toggleTaskComplete('${t.id}', event)">✓</span>
+                    <strong>${t.title}</strong>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px">
+                    ${p ? `<span class="project-chip">${p.name}</span>` : ''}
+                    <span class="pill-tag stat-AtRisk">${t.status}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // -----------------------------------------------------------------------
+    // VIEW: PROJECT MANAGEMENT METHODOLOGIES & SOP PLAYBOOKS
+    // -----------------------------------------------------------------------
+    if (state.activeView === 'methodologies') {
+      pane.innerHTML = `
+        <div class="home-wrap">
+          <div class="home-greet-row">
+            <div>
+              <h1>Project Management Methodologies &amp; Marketplace SOPs</h1>
+              <span style="color:var(--muted);font-size:13px">Deploy standardized workflows across Amazon, TikTok Shop, Temu, and Mercado Libre.</span>
+            </div>
+            ${hasAdminOrCoAdminAccess(user) ? `<button class="btn-orange" onclick="openNewProjectModal()">+ New Brand with Methodology</button>` : ''}
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px">
+            ${METHODOLOGIES.map(m => `
+              <div class="generic-card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between">
+                <div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                    <strong style="font-size:16px;color:#0f2547">${m.name}</strong>
+                    <span class="pill-tag stat-AtRisk">${m.badge}</span>
+                  </div>
+                  <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px">${m.summary}</p>
+                  <div style="background:var(--bg-soft);border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:12px">
+                    <strong style="font-size:11.5px;color:#0f2547;display:block;margin-bottom:6px">Included SOP Checklist:</strong>
+                    ${m.sopPlaybook.map(s => `<div style="font-size:12px;margin-bottom:4px">• ${s.title} <span style="color:var(--muted)">(${s.section})</span></div>`).join('')}
+                  </div>
+                </div>
+                <button class="btn-blue" style="width:100%" onclick="deployMethodologyPlaybook('${m.id}')">⚡ Deploy Playbook to Brand</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // -----------------------------------------------------------------------
+    // VIEW: TEAM LOGINS, APPROVALS & SRTC ACCESS KEY GENERATOR
+    // -----------------------------------------------------------------------
+    if (state.activeView === 'access') {
+      if (!hasAdminOrCoAdminAccess(user)) {
+        navigateTo('home');
+        return;
+      }
+      const orgUsers = getEmployees().filter(u => u.orgCode === state.orgCode);
+      const orgProjs = getOrgProjects();
+      const superAdmin = isSrtcSuperAdmin();
+      const issuedKeys = state.issuedLicenseKeys || [];
+      const registeredOrgs = state.organizations || [];
+
+      pane.innerHTML = `
+        <div class="home-wrap">
+          <div class="home-greet-row">
+            <div>
+              <h1>Team Logins, Access Keys &amp; Approval Gate (${state.agencyName})</h1>
+              <span style="color:var(--muted);font-size:13px">Only approved Login IDs can access this organization. Assign specific client brands per employee.</span>
+            </div>
+          </div>
+
+          ${superAdmin ? `
+            <div class="generic-card" style="border:2px solid var(--orange);background:linear-gradient(135deg,#fffaf5 0%,#f5f8ff 100%)">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+                <div>
+                  <strong style="font-size:16px;color:#0f2547;display:block">🔑 SRTC Access Key &amp; Organization Code Generator</strong>
+                  <span style="font-size:12.5px;color:var(--muted)">Generate unique SRTC Company Access Keys so external agencies/organizations can sign up and create their own workspace.</span>
+                </div>
+                <span class="pill-tag stat-AtRisk">SRTC HQ Only</span>
+              </div>
+
+              <form onsubmit="handleGenerateSrtcAccessKey(event)" style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin-bottom:14px">
+                <div>
+                  <label class="field-label" style="margin-top:0">Client / Partner Organization Name *</label>
+                  <input id="genKeyOrgName" class="field-input" required placeholder="e.g., Nova Retail Group" />
+                </div>
+                <button type="submit" class="btn-orange" style="height:38px">+ Generate Access Key &amp; Org Code</button>
+              </form>
+
+              <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:14px">
+                <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px">
+                  <strong style="font-size:12.5px;color:#0f2547;display:block;margin-bottom:8px">Issued SRTC Access Keys (${issuedKeys.length})</strong>
+                  ${issuedKeys.map(k => `
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9;flex-wrap:wrap">
+                      <div>
+                        <strong style="font-family:monospace;font-size:13px;color:var(--blue)">${k.key}</strong>
+                        <div style="font-size:11px;color:var(--muted)">For: ${k.issuedToOrg} · Suggested Code: <strong>${k.suggestedOrgCode || 'CUSTOM'}</strong></div>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:6px">
+                        <button type="button" class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="copyTextToClipboard('${k.key}','Access Key')">Copy Key</button>
+                        ${k.suggestedOrgCode ? `<button type="button" class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="copyTextToClipboard('${k.suggestedOrgCode}','Org Code')">Copy Code</button>` : ''}
+                        ${k.key !== SRTC_MASTER_KEY ? `
+                          <button type="button" class="btn-outline" style="padding:3px 8px;font-size:11px;color:${k.status === 'active' ? 'var(--red)' : 'var(--green)'}" onclick="toggleSrtcKeyStatus('${k.key}')">
+                            ${k.status === 'active' ? 'Revoke' : 'Activate'}
+                          </button>
+                        ` : `<span class="pill-tag stat-OnTrack">Master</span>`}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px">
+                  <strong style="font-size:12.5px;color:#0f2547;display:block;margin-bottom:8px">Registered Organizations (${registeredOrgs.length})</strong>
+                  ${registeredOrgs.map(o => `
+                    <div style="padding:8px 0;border-bottom:1px solid #f1f5f9">
+                      <strong style="font-size:12.5px;color:#0f2547;display:block">${o.name}</strong>
+                      <div style="font-size:11px;color:var(--muted)">Org Code: <strong style="color:var(--orange-dark)">${o.code}</strong> · Key: <span style="font-family:monospace">${o.licenseKeyUsed}</span></div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="generic-card">
+            <strong style="font-size:14px;color:#0f2547;display:block;margin-bottom:10px">+ Directly Create &amp; Approve Employee Login</strong>
+            <form onsubmit="handleAdminCreateEmployee(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end">
+              <div>
+                <label class="field-label" style="margin-top:0">Full Name *</label>
+                <input id="admEmpName" class="field-input" required placeholder="Priya Sharma" />
+              </div>
+              <div>
+                <label class="field-label" style="margin-top:0">Login ID *</label>
+                <input id="admEmpLoginId" class="field-input" required placeholder="emp.priya" />
+              </div>
+              <div>
+                <label class="field-label" style="margin-top:0">Work Email *</label>
+                <input id="admEmpEmail" type="email" class="field-input" required placeholder="priya@org.com" />
+              </div>
+              <div>
+                <label class="field-label" style="margin-top:0">PIN / Password *</label>
+                <input id="admEmpPin" class="field-input" required placeholder="2222" />
+              </div>
+              <div>
+                <label class="field-label" style="margin-top:0">Role / Channel</label>
+                <input id="admEmpSpec" class="field-input" placeholder="TikTok / Amazon" />
+              </div>
+              <button type="submit" class="btn-blue" style="height:38px">+ Create &amp; Approve</button>
+            </form>
+          </div>
+
+          <div class="generic-card">
+            <strong style="font-size:15px;color:#0f2547;display:block;margin-bottom:12px">Registered Organization Accounts (${orgUsers.length})</strong>
+            ${orgUsers.map(emp => {
+              const isApproved = emp.status === 'approved';
+              return `
+                <div style="border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;background:${isApproved ? '#fff' : '#fffaf5'}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+                    <div style="display:flex;align-items:center;gap:10px">
+                      <span class="avatar" style="background:${emp.avatarBg}">${emp.initials}</span>
+                      <div>
+                        <strong style="font-size:14px;color:#0f2547">${emp.fullName}</strong>
+                        <span class="pill-tag ${emp.role === 'Admin' ? 'stat-OnTrack' : (emp.isCoAdmin ? 'stat-OnTrack' : 'stat-AtRisk')}" style="margin-left:6px">${emp.role === 'Admin' ? 'Admin' : (emp.isCoAdmin ? 'Co-Admin' : 'Employee')}</span>
+                        <div style="font-size:12px;color:var(--muted)">Login ID: <strong>${emp.loginId}</strong> · PIN: <strong>${emp.defaultPin}</strong> · ${emp.email}</div>
+                      </div>
+                    </div>
+
+                    ${emp.role !== 'Admin' ? `
+                      <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        ${emp.status !== 'approved' ? `<button class="btn-blue" style="padding:6px 12px;font-size:12px" onclick="setEmployeeLoginStatus('${emp.id}','approved')">✓ Approve Login</button>` : ''}
+                        ${emp.status === 'approved' ? `
+                          <button class="btn-outline" style="padding:6px 12px;font-size:12px;border-color:${emp.isCoAdmin ? '#0f766e' : '#cbd8ef'};color:${emp.isCoAdmin ? '#0f766e' : 'var(--blue)'}" onclick="toggleCoAdminAccess('${emp.id}')">
+                            ${emp.isCoAdmin ? '★ Co-Admin (Revoke)' : '☆ Grant Co-Admin'}
+                          </button>
+                        ` : ''}
+                        ${emp.status !== 'revoked' ? `<button class="btn-outline" style="padding:6px 12px;font-size:12px;color:var(--red);border-color:#fecaca" onclick="setEmployeeLoginStatus('${emp.id}','revoked')">Revoke Access</button>` : ''}
+                      </div>
+                    ` : `<span style="font-size:12px;color:var(--blue);font-weight:700">Organization Owner (Full Access)</span>`}
+                  </div>
+
+                  ${emp.role !== 'Admin' && isApproved ? `
+                    <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
+                      <span style="font-size:11.5px;font-weight:700;color:#0f2547;display:block;margin-bottom:6px">Assigned Client Brands (Check to grant access):</span>
+                      ${orgProjs.length === 0 ? `<span style="font-size:12px;color:var(--muted)">No client brands created yet.</span>` : `
+                        <div style="display:flex;flex-wrap:wrap;gap:10px">
+                          ${orgProjs.map(p => {
+                            const checked = Array.isArray(emp.assignedProjects) && emp.assignedProjects.includes(p.id);
+                            return `
+                              <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;background:var(--bg-soft);padding:5px 10px;border-radius:7px;border:1px solid var(--line);cursor:pointer">
+                                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleEmployeeProjectAccess('${emp.id}','${p.id}')" />
+                                <span>${p.name}</span>
+                              </label>
+                            `;
+                          }).join('')}
+                        </div>
+                      `}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      return;
+    }
+  }
+
+  function renderAll() {
+    renderChrome();
+    renderActiveView();
+  }
+
+  // Boot Application cleanly after DOM is ready
+  window.addEventListener('DOMContentLoaded', () => {
+    populateGatewayOrgDropdowns();
+    if (!state.isAuthenticated) {
+      openFullLoginScreen('signin');
+    } else {
+      document.getElementById('fullLoginScreen').classList.add('hidden');
+    }
+    renderAll();
+  });
+</script>
+</body>
+</html>
