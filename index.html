@@ -1,839 +1,787 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SRTC Project Management — E-Commerce Agency Workspace</title>
-<style>
-  :root {
-    --blue-950: #0a1931;
-    --blue-900: #0f2547;
-    --blue-800: #16376b;
-    --blue-600: #1d5fd6;
-    --blue-500: #2563eb;
-    --blue-100: #e8f0fe;
-    --blue-50: #f4f8ff;
-    --orange-600: #ea580c;
-    --orange-500: #f97316;
-    --orange-400: #fb923c;
-    --orange-100: #ffedd5;
-    --orange-50: #fff7ed;
-    --white: #ffffff;
-    --ink: #0f172a;
-    --muted: #64748b;
-    --line: #e2e8f0;
-    --bg: #f8fafc;
-    --green: #15803d;
-    --green-bg: #dcfce7;
-    --red: #b91c1c;
-    --red-bg: #fee2e2;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRTC Project Management — Agency Workspace</title>
+  <style>
+    :root {
+      --blue-950: #091833;
+      --blue-900: #0f2547;
+      --blue-800: #16376b;
+      --blue-600: #1d5fd6;
+      --blue-500: #2b74f5;
+      --blue-100: #e8f1ff;
+      --blue-50:  #f4f8ff;
 
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-  }
-  button, input, select, textarea { font: inherit; }
-  .hidden { display: none !important; }
+      --orange-600: #ea580c;
+      --orange-500: #f97316;
+      --orange-100: #ffedd5;
+      --orange-50:  #fff7ed;
 
-  /* =========================================================================
-     BLUE, ORANGE & WHITE AUTHENTICATION GATEWAY (PAGE 1 & PAGE 2)
-     ========================================================================= */
-  .gateway-shell {
-    min-height: 100vh;
-    background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-800) 58%, #c2410c 140%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .gateway-card {
-    width: 100%;
-    max-width: 470px;
-    background: var(--white);
-    border-radius: 20px;
-    padding: 32px 30px;
-    box-shadow: 0 24px 64px rgba(10, 25, 49, 0.38);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-  }
-  .gateway-card.wide { max-width: 540px; }
-  .brand-header {
-    text-align: center;
-    margin-bottom: 24px;
-  }
-  .srtc-logo-badge {
-    width: 58px;
-    height: 58px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, var(--blue-600) 0%, var(--blue-900) 65%, var(--orange-500) 100%);
-    color: var(--white);
-    font-weight: 900;
-    font-size: 18px;
-    letter-spacing: 0.5px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 10px 24px rgba(29, 95, 214, 0.32);
-    margin-bottom: 12px;
-  }
-  .brand-header h1 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--blue-950);
-  }
-  .brand-header p {
-    margin: 4px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
-  .field-group { margin-bottom: 14px; }
-  .field-label {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--blue-900);
-    margin-bottom: 5px;
-  }
-  .field-input {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid var(--line);
-    border-radius: 10px;
-    background: var(--white);
-    color: var(--ink);
-    font-size: 13px;
-    transition: border-color 0.15s;
-  }
-  .field-input:focus {
-    outline: none;
-    border-color: var(--blue-600);
-    box-shadow: 0 0 0 3px rgba(29, 95, 214, 0.12);
-  }
-  .btn-blue {
-    width: 100%;
-    padding: 11px 16px;
-    border: none;
-    border-radius: 10px;
-    background: var(--blue-600);
-    color: var(--white);
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .btn-blue:hover { background: var(--blue-800); }
-  .btn-orange {
-    width: 100%;
-    padding: 11px 16px;
-    border: none;
-    border-radius: 10px;
-    background: var(--orange-500);
-    color: var(--white);
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-  .btn-orange:hover { background: var(--orange-600); }
-  .btn-outline {
-    padding: 7px 12px;
-    border: 1.5px solid var(--line);
-    border-radius: 9px;
-    background: var(--white);
-    color: var(--blue-900);
-    font-weight: 600;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .btn-outline:hover {
-    border-color: var(--blue-600);
-    background: var(--blue-50);
-  }
-  .divider-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 18px 0;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-  }
-  .divider-row::before, .divider-row::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-  }
-  .alert-box {
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 14px;
-    background: var(--red-bg);
-    color: var(--red);
-    border: 1px solid #fecaca;
-  }
-  .alert-box.success {
-    background: var(--green-bg);
-    color: var(--green);
-    border-color: #bbf7d0;
-  }
-  .srtc-key-box {
-    background: var(--orange-50);
-    border: 1.5px dashed var(--orange-400);
-    border-radius: 12px;
-    padding: 12px;
-  }
-  .seg-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    background: var(--blue-50);
-    padding: 5px;
-    border-radius: 12px;
-    border: 1px solid var(--blue-100);
-    margin-bottom: 16px;
-  }
-  .seg-tab {
-    padding: 8px 10px;
-    border: none;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--muted);
-    font-weight: 700;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .seg-tab.active {
-    background: var(--white);
-    color: var(--blue-600);
-    box-shadow: 0 2px 6px rgba(15, 37, 71, 0.08);
-  }
+      --white: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #f8fafc;
 
-  /* =========================================================================
-     AUTHENTICATED WORKSPACE SHELL (BLUE, ORANGE & WHITE)
-     ========================================================================= */
-  .app-shell {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  .topbar {
-    height: 58px;
-    background: var(--blue-950);
-    color: var(--white);
-    padding: 0 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    border-bottom: 2px solid var(--orange-500);
-    position: sticky;
-    top: 0;
-    z-index: 30;
-  }
-  .topbar-left, .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .top-logo {
-    background: var(--orange-500);
-    color: var(--white);
-    font-weight: 900;
-    font-size: 12px;
-    padding: 5px 9px;
-    border-radius: 7px;
-    letter-spacing: 0.5px;
-  }
-  .top-title {
-    font-weight: 800;
-    font-size: 14px;
-    color: var(--white);
-    white-space: nowrap;
-  }
-  .btn-top-orange {
-    background: var(--orange-500);
-    color: var(--white);
-    border: none;
-    border-radius: 20px;
-    padding: 7px 14px;
-    font-weight: 700;
-    font-size: 12px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .btn-top-orange:hover { background: var(--orange-600); }
-  .search-bar {
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 20px;
-    padding: 7px 14px;
-    color: var(--white);
-    width: 260px;
-    font-size: 12px;
-  }
-  .search-bar::placeholder { color: #cbd5e1; }
-  .search-bar:focus {
-    outline: none;
-    background: rgba(255, 255, 255, 0.18);
-    border-color: var(--orange-400);
-  }
-  .chip-btn {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: var(--white);
-    border-radius: 20px;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .chip-btn:hover { background: rgba(255, 255, 255, 0.18); }
-  .chip-btn.preview-on {
-    background: var(--orange-500);
-    border-color: var(--orange-400);
-    color: var(--white);
-  }
-  .avatar-circle {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: var(--blue-600);
-    color: var(--white);
-    font-weight: 800;
-    font-size: 11px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px solid var(--orange-400);
-  }
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+    }
 
-  .workspace-body {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 58px 236px 1fr;
-    min-height: 0;
-  }
-  .icon-rail {
-    background: var(--blue-950);
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 12px 4px;
-    gap: 8px;
-  }
-  .rail-item {
-    width: 46px;
-    padding: 8px 2px;
-    border-radius: 10px;
-    color: #94a3b8;
-    font-size: 10px;
-    font-weight: 700;
-    text-align: center;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-  }
-  .rail-item:hover, .rail-item.active {
-    background: var(--blue-800);
-    color: var(--white);
-  }
-  .rail-item.active {
-    box-shadow: inset 3px 0 0 var(--orange-500);
-  }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .hidden { display: none !important; }
 
-  .side-nav {
-    background: var(--blue-900);
-    color: #e2e8f0;
-    padding: 14px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    border-right: 1px solid var(--line);
-  }
-  .org-box {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 10px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-  }
-  .org-box small {
-    display: block;
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--orange-400);
-    letter-spacing: 0.5px;
-  }
-  .org-box strong {
-    font-size: 13px;
-    color: var(--white);
-  }
-  .nav-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 9px 11px;
-    border-radius: 9px;
-    color: #cbd5e1;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .nav-link:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--white);
-  }
-  .nav-link.active {
-    background: var(--blue-600);
-    color: var(--white);
-  }
-  .nav-section-head {
-    margin-top: 14px;
-    padding: 6px 10px;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    color: #94a3b8;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .brand-pill-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    color: #e2e8f0;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .brand-pill-item:hover, .brand-pill-item.active {
-    background: rgba(249, 115, 22, 0.2);
-    color: var(--white);
-  }
-  .brand-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 3px;
-    flex-shrink: 0;
-  }
+    /* =========================================================================
+       1. INITIAL GATEWAY (BLUE, ORANGE & WHITE)
+       ========================================================================= */
+    .auth-shell {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--blue-950) 0%, var(--blue-800) 58%, var(--orange-600) 145%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .gateway-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px 30px;
+      box-shadow: 0 24px 60px rgba(9, 24, 51, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .brand-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .srtc-logo-badge {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--blue-600) 55%, var(--orange-500) 100%);
+      color: var(--white);
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.6px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(29, 95, 214, 0.28);
+    }
+    .brand-header h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--blue-950);
+    }
+    .brand-header p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .field-group { margin-bottom: 13px; }
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue-900);
+      margin-bottom: 5px;
+    }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--white);
+      outline: none;
+    }
+    .field-input:focus, .field-select:focus {
+      border-color: var(--blue-600);
+      box-shadow: 0 0 0 3px rgba(29, 95, 214, 0.14);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn-orange {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 16px;
+      background: var(--orange-500);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.28);
+    }
+    .btn-orange:hover { background: var(--orange-600); }
+    .btn-blue {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 15px;
+      background: var(--blue-600);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-blue:hover { background: var(--blue-800); }
+    .btn-outline {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      background: var(--white);
+      color: var(--blue-900);
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--blue-50); border-color: var(--blue-500); }
+    .gateway-divider {
+      margin: 18px 0 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .mode-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--blue-50);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--blue-100);
+      margin-bottom: 16px;
+    }
+    .mode-pill {
+      border: 0;
+      background: transparent;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-pill.active {
+      background: var(--white);
+      color: var(--blue-600);
+      box-shadow: 0 2px 6px rgba(15, 37, 71, 0.08);
+    }
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 14px;
+      border: 1px solid #fed7aa;
+      background: var(--orange-50);
+      color: #9a3412;
+      line-height: 1.45;
+    }
+    .alert-box.error {
+      border-color: #fecaca;
+      background: var(--red-bg);
+      color: #991b1b;
+    }
+    .alert-box.success {
+      border-color: #bbf7d0;
+      background: var(--green-bg);
+      color: #166534;
+    }
+    .key-highlight-box {
+      background: var(--orange-50);
+      border: 1px solid #fdba74;
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 14px;
+    }
 
-  .main-canvas {
-    background: var(--white);
-    padding: 24px 28px 48px;
-    min-width: 0;
-    overflow-x: auto;
-  }
-  .page-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-bottom: 18px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line);
-  }
-  .page-header h2 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--blue-950);
-  }
-  .page-header p {
-    margin: 4px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
+    /* =========================================================================
+       2. MAIN WORKSPACE CHROME (BLUE, ORANGE & WHITE ASANA-STYLE LAYOUT)
+       ========================================================================= */
+    .workspace-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      height: 54px;
+      background: var(--blue-950);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .top-brand-mark {
+      background: linear-gradient(135deg, var(--blue-500), var(--orange-500));
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .create-btn {
+      background: var(--orange-500);
+      color: var(--white);
+      border: 0;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .create-btn:hover { background: var(--orange-600); }
+    .search-bar {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 6px 14px;
+      color: var(--white);
+      width: 240px;
+      font-size: 12px;
+      outline: none;
+    }
+    .search-bar::placeholder { color: #94a3b8; }
+    .chip-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .chip-btn.preview-on {
+      background: var(--orange-500);
+      border-color: var(--orange-500);
+    }
+    .avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--orange-500);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+    }
 
-  .view-tabs {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 18px;
-    border-bottom: 1px solid var(--line);
-  }
-  .v-tab {
-    padding: 9px 14px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--muted);
-    border-bottom: 2.5px solid transparent;
-    cursor: pointer;
-  }
-  .v-tab.active {
-    color: var(--blue-600);
-    border-bottom-color: var(--orange-500);
-  }
+    .body-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 58px 236px 1fr;
+      min-height: 0;
+    }
+    .icon-rail {
+      background: var(--blue-950);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+      gap: 10px;
+    }
+    .rail-item {
+      width: 44px;
+      padding: 7px 2px;
+      border-radius: 10px;
+      color: #94a3b8;
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .rail-item:hover, .rail-item.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+    }
+    .rail-item.active { box-shadow: inset 3px 0 var(--orange-500); }
 
-  .card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px;
-    margin-bottom: 18px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
-  }
-  .card.orange-accent {
-    border: 1.5px solid var(--orange-400);
-    background: linear-gradient(180deg, var(--orange-50) 0%, var(--white) 24%);
-  }
-  .card.blue-accent {
-    border: 1.5px solid #bfdbfe;
-    background: linear-gradient(180deg, var(--blue-50) 0%, var(--white) 35%);
-  }
+    .side-panel {
+      background: var(--blue-900);
+      color: #e2e8f0;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .org-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 14px;
+    }
+    .org-pill small {
+      display: block;
+      font-size: 10px;
+      color: #fdba74;
+      font-weight: 700;
+    }
+    .org-pill strong {
+      font-size: 12px;
+      color: var(--white);
+    }
+    .side-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 2px;
+    }
+    .side-link:hover, .side-link.active {
+      background: var(--blue-600);
+      color: var(--white);
+    }
+    .side-section-head {
+      margin: 16px 8px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: #93c5fd;
+      text-transform: uppercase;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-right: 7px;
+    }
 
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    margin-bottom: 18px;
-  }
-  .kpi-box {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px 16px;
-    background: var(--white);
-  }
-  .kpi-box small {
-    display: block;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .kpi-box strong {
-    display: block;
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--blue-950);
-    margin: 4px 0;
-  }
+    .main-canvas {
+      background: var(--white);
+      padding: 22px 28px 48px;
+      min-width: 0;
+      overflow-x: auto;
+    }
+    .preview-banner {
+      background: var(--orange-50);
+      border: 1px solid #fdba74;
+      color: #9a3412;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
 
-  .data-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-  }
-  .data-table th {
-    text-align: left;
-    padding: 10px 10px;
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    color: var(--muted);
-    background: var(--blue-50);
-    border-bottom: 1px solid var(--line);
-  }
-  .data-table td {
-    padding: 11px 10px;
-    border-bottom: 1px solid var(--line);
-    vertical-align: middle;
-  }
-  .data-table tr:hover td { background: #f8fafc; }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .card-head h2, .card-head h3 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--blue-950);
+    }
 
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 9px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .badge-blue { background: var(--blue-100); color: var(--blue-800); }
-  .badge-orange { background: var(--orange-100); color: var(--orange-600); }
-  .badge-green { background: var(--green-bg); color: var(--green); }
-  .badge-red { background: var(--red-bg); color: var(--red); }
-  .badge-gray { background: #f1f5f9; color: #475569; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: var(--blue-50);
+    }
+    .kpi-box small { color: var(--muted); font-weight: 600; font-size: 11px; }
+    .kpi-box strong { display: block; font-size: 24px; color: var(--blue-950); margin-top: 4px; }
 
-  .kanban-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(220px, 1fr));
-    gap: 14px;
-    overflow-x: auto;
-  }
-  .kanban-col {
-    background: var(--blue-50);
-    border: 1px solid var(--blue-100);
-    border-radius: 12px;
-    padding: 12px;
-    min-height: 340px;
-  }
-  .kanban-col-head {
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--blue-950);
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-  }
-  .task-card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 10px;
-    cursor: pointer;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  }
-  .task-card:hover { border-color: var(--blue-600); }
+    /* Asana-style Sectioned Task Table */
+    .project-tabs {
+      display: flex;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .proj-tab {
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .proj-tab.active {
+      color: var(--blue-600);
+      border-bottom-color: var(--orange-500);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .data-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      background: #f8fafc;
+    }
+    .data-table td {
+      padding: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+    .data-table tr:hover td { background: var(--blue-50); }
+    .section-divider-row td {
+      background: #f8fafc !important;
+      font-weight: 800;
+      color: var(--blue-900);
+      font-size: 12px;
+      padding: 11px 10px;
+    }
 
-  /* Modals & Drawers */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(10, 25, 49, 0.58);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 50;
-  }
-  .modal-box {
-    width: 100%;
-    max-width: 500px;
-    background: var(--white);
-    border-radius: 16px;
-    padding: 24px;
-    box-shadow: 0 24px 60px rgba(10, 25, 49, 0.35);
-    max-height: 90vh;
-    overflow-y: auto;
-  }
-  .drawer-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(10, 25, 49, 0.45);
-    display: flex;
-    justify-content: flex-end;
-    z-index: 50;
-  }
-  .drawer-panel {
-    width: 100%;
-    max-width: 480px;
-    background: var(--white);
-    height: 100%;
-    padding: 24px;
-    overflow-y: auto;
-    box-shadow: -12px 0 40px rgba(10, 25, 49, 0.25);
-  }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .b-blue { background: var(--blue-100); color: var(--blue-600); }
+    .b-orange { background: var(--orange-100); color: var(--orange-600); }
+    .b-green { background: var(--green-bg); color: var(--green); }
+    .b-red { background: var(--red-bg); color: var(--red); }
+    .b-gray { background: #f1f5f9; color: #475569; }
 
-  .toast {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: var(--blue-950);
-    color: var(--white);
-    border-left: 4px solid var(--orange-500);
-    padding: 12px 16px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    box-shadow: 0 10px 30px rgba(10, 25, 49, 0.3);
-    opacity: 0;
-    transform: translateY(10px);
-    pointer-events: none;
-    transition: all 0.2s;
-    z-index: 80;
-  }
-  .toast.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(210px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+    }
+    .kanban-col {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      min-height: 280px;
+    }
+    .kanban-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .kanban-card:hover { border-color: var(--blue-500); }
 
-  @media (max-width: 960px) {
-    .workspace-body { grid-template-columns: 1fr; }
-    .icon-rail { display: none; }
-    .side-nav { border-right: none; border-bottom: 1px solid var(--line); }
-    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-    .search-bar { width: 150px; }
-  }
-</style>
+    /* Slide-over Task Detail Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 24, 51, 0.45);
+      z-index: 40;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-panel {
+      width: min(460px, 100%);
+      background: var(--white);
+      height: 100%;
+      padding: 22px;
+      overflow-y: auto;
+      box-shadow: -10px 0 35px rgba(9, 24, 51, 0.2);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 24, 51, 0.55);
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: var(--white);
+      border-radius: 16px;
+      width: min(500px, 100%);
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(9, 24, 51, 0.35);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--blue-950);
+      color: var(--white);
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-left: 4px solid var(--orange-500);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 0.2s;
+      pointer-events: none;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .body-grid { grid-template-columns: 1fr; }
+      .icon-rail, .side-panel { display: none; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .search-bar { width: 140px; }
+    }
+  </style>
 </head>
 <body>
 
 <!-- =========================================================================
-     PAGE 1 & PAGE 2: SRTC SIGN IN & SIGN UP GATEWAY (BLUE, ORANGE & WHITE)
+     STEP 1: INITIAL SIGN IN PAGE (ONLY SIGN IN & SIGN UP)
      ========================================================================= -->
-<div id="authGateway" class="gateway-shell">
-  <!-- PAGE 1: SIMPLE SIGN IN & SIGN UP ENTRY -->
+<div id="authGateway" class="auth-shell">
+  <!-- PAGE A: SIGN IN -->
   <div id="authPageSignIn" class="gateway-card">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:8px">
+      <button type="button" id="gatewayCloudStatusBtn" class="btn-outline" style="font-size:11px;padding:4px 10px" onclick="openCloudConfigModal()">☁️ Cloud Sync: Connecting…</button>
+    </div>
     <div class="brand-header">
       <div class="srtc-logo-badge">SRTC</div>
       <h1>SRTC Project Management</h1>
-      <p>E-Commerce Agency Workspace &amp; Brand Operations</p>
+      <p>E-Commerce Agency Workspace</p>
     </div>
 
-    <div id="signInError" class="alert-box hidden"></div>
-    <div id="signInSuccess" class="alert-box success hidden"></div>
+    <div id="signInAlert" class="alert-box error hidden"></div>
 
-    <form id="signInForm" onsubmit="handleSignInSubmit(event)">
+    <form onsubmit="handleSignInSubmit(event)">
       <div class="field-group">
         <label class="field-label">Organization</label>
-        <select id="loginOrgSelect" class="field-input"></select>
+        <select id="loginOrgSelect" class="field-select"></select>
       </div>
-
       <div class="field-group">
         <label class="field-label">Login ID</label>
-        <input id="loginUserIdInput" class="field-input" required placeholder="e.g., safi.admin" value="safi.admin" />
+        <input id="loginIdInput" class="field-input" value="safi.admin" placeholder="e.g., safi.admin" required />
       </div>
-
       <div class="field-group">
         <label class="field-label">PIN / Password</label>
-        <input id="loginPinInput" type="password" class="field-input" required placeholder="Enter PIN" value="1111" />
+        <input id="loginPinInput" type="password" class="field-input" value="1111" placeholder="••••" required />
       </div>
-
-      <button type="submit" class="btn-blue">Sign In →</button>
+      <button type="submit" class="btn-orange">Sign In →</button>
     </form>
 
-    <div class="divider-row">New organization or team member?</div>
-
-    <button type="button" class="btn-orange" onclick="showSignUpPage()">Sign Up →</button>
-
-    <p style="margin:14px 0 0;text-align:center;font-size:11px;color:var(--muted)">
-      Master Demo Login: <strong>safi.admin</strong> • PIN: <strong>1111</strong>
-    </p>
+    <div class="gateway-divider">
+      <span>New organization or team member?</span>
+      <button type="button" class="btn-outline" onclick="showSignUpPage()">Sign Up →</button>
+    </div>
   </div>
 
-  <!-- PAGE 2: SIGN UP DETAILS (ORGANIZATION REGISTRATION OR EMPLOYEE SIGN-UP) -->
-  <div id="authPageSignUp" class="gateway-card wide hidden">
+  <!-- PAGE B: SIGN UP DETAILS (NEXT PAGE) -->
+  <div id="authPageSignUp" class="gateway-card hidden" style="max-width:520px">
     <div class="brand-header" style="margin-bottom:16px">
-      <div class="srtc-logo-badge" style="width:46px;height:46px;font-size:15px">SRTC</div>
-      <h1>SRTC Project Management</h1>
-      <p>Complete your registration details below</p>
+      <div class="srtc-logo-badge" style="width:48px;height:48px;font-size:15px">SRTC</div>
+      <h1 style="font-size:19px">SRTC Project Management</h1>
+      <p>Register your Organization or Employee Login ID</p>
     </div>
 
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       <button type="button" class="btn-outline" onclick="showSignInPage()">← Back to Sign In</button>
-      <span style="font-size:12px;font-weight:800;color:var(--orange-600)">Create Account</span>
+      <span style="font-size:11px;color:var(--orange-600);font-weight:700">Create Account</span>
     </div>
 
-    <div class="seg-tabs">
-      <button type="button" id="tabOrgReg" class="seg-tab active" onclick="switchSignUpMode('org')">1. Register Organization</button>
-      <button type="button" id="tabEmpReg" class="seg-tab" onclick="switchSignUpMode('emp')">2. Employee Sign-Up</button>
+    <div class="mode-pills">
+      <button type="button" id="pillOrgMode" class="mode-pill active" onclick="switchSignUpMode('org')">1. Register Organization</button>
+      <button type="button" id="pillEmpMode" class="mode-pill" onclick="switchSignUpMode('emp')">2. Employee Sign-Up</button>
     </div>
 
-    <div id="signUpFeedback" class="alert-box hidden"></div>
+    <div id="signUpAlert" class="alert-box hidden"></div>
 
-    <!-- MODE A: REGISTER NEW ORGANIZATION (WITH SRTC ACCESS KEY) -->
-    <form id="orgRegisterForm" onsubmit="handleOrgRegisterSubmit(event)">
-      <div class="srtc-key-box" style="margin-bottom:12px">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-          <strong style="font-size:12px;color:var(--orange-600)">🔑 SRTC Company Access Key *</strong>
-          <button type="button" class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="fillMasterDemoKey()">Fill Master Key</button>
+    <!-- FORM 1: REGISTER NEW ORGANIZATION (REQUIRES SRTC KEY) -->
+    <form id="formRegisterOrg" onsubmit="handleOrgRegisterSubmit(event)">
+      <div class="key-highlight-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <label class="field-label" style="margin:0;color:var(--orange-600)">🔑 SRTC Company Access Key *</label>
+          <button type="button" class="btn-outline" style="padding:3px 8px;font-size:11px;color:var(--blue-600)" onclick="fillMasterDemoKey()">Fill SRTC Key</button>
         </div>
-        <input id="orgSrtcKey" class="field-input" style="margin-top:6px;font-family:monospace;font-weight:700" required placeholder="Paste SRTC Key (e.g., SRTC-MAGN-923-XXXX)" oninput="onSrtcKeyInputChange(this.value)" />
+        <input id="regSrtcKey" class="field-input" style="font-family:monospace;font-weight:700" placeholder="Enter SRTC-issued key (e.g., SRTC-CORP-2026)" oninput="onSrtcKeyInputChange()" required />
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 145px;gap:10px">
+      <div class="grid-2">
         <div class="field-group">
           <label class="field-label">Organization Name *</label>
-          <input id="orgRegName" class="field-input" required placeholder="e.g., Magnify Global" oninput="suggestOrgCodeFromName(this.value)" />
+          <input id="regOrgName" class="field-input" placeholder="e.g., Apex Commerce" oninput="suggestOrgCodeFromName()" required />
         </div>
         <div class="field-group">
-          <label class="field-label" style="display:flex;justify-content:space-between">
-            <span>Org Code *</span>
-            <span style="color:var(--blue-600);cursor:pointer" onclick="autoGenerateOrgCode()">Auto</span>
-          </label>
-          <input id="orgRegCode" class="field-input" style="font-family:monospace;font-weight:700;text-transform:uppercase" required placeholder="MAGN-923" />
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <label class="field-label">Org Code *</label>
+            <button type="button" style="border:0;background:none;color:var(--blue-600);font-size:10px;font-weight:700;cursor:pointer;padding:0 0 5px" onclick="autoGenerateOrgCode()">Auto</button>
+          </div>
+          <input id="regOrgCode" class="field-input" style="font-family:monospace;font-weight:700" placeholder="e.g., APEX-01" required />
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="grid-2">
         <div class="field-group">
           <label class="field-label">Admin Full Name *</label>
-          <input id="orgAdminName" class="field-input" required placeholder="Full Name" />
+          <input id="regAdminName" class="field-input" placeholder="Your Full Name" required />
         </div>
         <div class="field-group">
           <label class="field-label">Admin Email *</label>
-          <input id="orgAdminEmail" type="email" class="field-input" required placeholder="admin@company.com" />
+          <input id="regAdminEmail" type="email" class="field-input" placeholder="admin@company.com" required />
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="grid-2">
         <div class="field-group">
           <label class="field-label">Admin Login ID *</label>
-          <input id="orgAdminLoginId" class="field-input" required placeholder="e.g., safi.magnify" />
+          <input id="regAdminLoginId" class="field-input" placeholder="e.g., alex.admin" required />
         </div>
         <div class="field-group">
           <label class="field-label">Create PIN / Password *</label>
-          <input id="orgAdminPin" type="password" class="field-input" required placeholder="4+ characters" />
+          <input id="regAdminPin" type="password" class="field-input" placeholder="Min 4 characters" required />
         </div>
       </div>
 
       <button type="submit" class="btn-orange">Complete Sign Up &amp; Enter →</button>
     </form>
 
-    <!-- MODE B: EMPLOYEE SIGN-UP (QUEUED FOR ADMIN APPROVAL) -->
-    <form id="empRegisterForm" class="hidden" onsubmit="handleEmpRegisterSubmit(event)">
+    <!-- FORM 2: EMPLOYEE SIGN-UP (REQUIRES ADMIN APPROVAL) -->
+    <form id="formRegisterEmp" class="hidden" onsubmit="handleEmpRegisterSubmit(event)">
+      <div class="alert-box">
+        Employee accounts require <strong>Organization Admin approval</strong> and brand assignment before Sign In is unlocked.
+      </div>
+
       <div class="field-group">
         <label class="field-label">Select Organization *</label>
-        <select id="empRegOrgSelect" class="field-input"></select>
+        <select id="empOrgSelect" class="field-select"></select>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="grid-2">
         <div class="field-group">
-          <label class="field-label">Your Full Name *</label>
-          <input id="empRegName" class="field-input" required placeholder="e.g., Priya Sharma" />
+          <label class="field-label">Full Name *</label>
+          <input id="empFullName" class="field-input" placeholder="e.g., Priya Sharma" required />
         </div>
-        <div class="field-group">
-          <label class="field-label">Work Email *</label>
-          <input id="empRegEmail" type="email" class="field-input" required placeholder="priya@agency.com" />
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <div class="field-group">
           <label class="field-label">Requested Login ID *</label>
-          <input id="empRegLoginId" class="field-input" required placeholder="e.g., priya.ops" />
+          <input id="empLoginId" class="field-input" placeholder="e.g., priya.ops" required />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="field-label">Work Email *</label>
+          <input id="empEmail" type="email" class="field-input" placeholder="priya@agency.com" required />
         </div>
         <div class="field-group">
           <label class="field-label">Create PIN / Password *</label>
-          <input id="empRegPin" type="password" class="field-input" required placeholder="4+ characters" />
+          <input id="empPin" type="password" class="field-input" placeholder="Min 4 characters" required />
         </div>
       </div>
 
       <div class="field-group">
-        <label class="field-label">Primary Marketplace Specialty</label>
-        <input id="empRegRole" class="field-input" placeholder="e.g., Amazon PPC, TikTok Shop, Temu, Mercado Libre" />
+        <label class="field-label">Primary Marketplace Role</label>
+        <select id="empSpecialty" class="field-select">
+          <option value="Amazon & PPC Specialist">Amazon &amp; PPC Specialist</option>
+          <option value="TikTok Shop & Creator Lead">TikTok Shop &amp; Creator Lead</option>
+          <option value="Temu & Pricing Operations">Temu &amp; Pricing Operations</option>
+          <option value="Mercado Libre LATAM Ops">Mercado Libre LATAM Ops</option>
+          <option value="Creative & Catalog Designer">Creative &amp; Catalog Designer</option>
+        </select>
       </div>
 
-      <button type="submit" class="btn-blue">Submit Employee Login Request →</button>
-      <p style="margin:10px 0 0;font-size:11px;color:var(--muted);text-align:center">
-        Note: Your Organization Admin must approve your Login ID before you can enter the board.
-      </p>
+      <button type="submit" class="btn-orange">Submit Employee Sign-Up Request</button>
     </form>
   </div>
 </div>
 
 <!-- =========================================================================
-     AUTHENTICATED SRTC PROJECT MANAGEMENT WORKSPACE
+     STEP 2: AUTHENTICATED SRTC WORKSPACE SHELL
      ========================================================================= -->
-<div id="workspaceApp" class="app-shell hidden">
-  <!-- TOP NAVIGATION CHROME -->
+<div id="workspaceShell" class="workspace-shell hidden">
   <header class="topbar">
     <div class="topbar-left">
-      <span class="top-logo">SRTC</span>
-      <span class="top-title" id="topbarOrgTitle">SRTC Project Management</span>
-      <button type="button" id="topNewProjectBtn" class="btn-top-orange" onclick="openNewProjectModal()">+ New Project</button>
+      <div class="top-brand">
+        <span class="top-brand-mark">SRTC</span>
+        <span id="topbarOrgName">SRTC Project Management</span>
+      </div>
+      <button type="button" id="topNewProjectBtn" class="create-btn" onclick="openNewProjectModal()">+ New Project</button>
     </div>
 
     <div class="topbar-right">
       <input id="globalSearchInput" class="search-bar" placeholder="Search tasks, brands, ASINs..." oninput="renderMainContent()" />
+      <button type="button" id="workspaceCloudStatusBtn" class="chip-btn" onclick="openCloudConfigModal()">☁️ Cloud Live</button>
       <button type="button" id="empPreviewToggleBtn" class="chip-btn" onclick="toggleEmployeePreview()">👁 Employee View Preview</button>
       <span class="chip-btn" id="activeRoleChip" style="cursor:default">Admin</span>
       <span class="avatar-circle" id="activeUserAvatar">SA</span>
@@ -841,54 +789,53 @@
     </div>
   </header>
 
-  <!-- EMPLOYEE PREVIEW BANNER -->
-  <div id="empPreviewBanner" class="hidden" style="background:var(--orange-500);color:var(--white);padding:8px 18px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px">
-    <span>👁 EMPLOYEE VIEW PREVIEW ACTIVE — Showing exactly how a standard employee sees this workspace (Team Logins &amp; Keys hidden, scoped strictly to assigned brands).</span>
-    <button type="button" style="background:var(--white);color:var(--orange-600);border:none;border-radius:6px;padding:4px 10px;font-weight:800;cursor:pointer" onclick="toggleEmployeePreview()">Exit Preview</button>
-  </div>
-
-  <div class="workspace-body">
-    <!-- LEFT ICON RAIL -->
+  <div class="body-grid">
+    <!-- Far-Left Blue Icon Rail -->
     <nav class="icon-rail">
-      <div class="rail-item active" data-nav="home" onclick="navigateTo('home')"><span>🏠</span>Home</div>
-      <div class="rail-item" data-nav="projects" onclick="navigateTo('projects')"><span>📦</span>Brands</div>
+      <div class="rail-item active" data-nav="home" onclick="navigateTo('home')"><span>⌂</span>Home</div>
+      <div class="rail-item" data-nav="projects" onclick="navigateTo('projects')"><span>▦</span>Brands</div>
       <div class="rail-item" data-nav="methodologies" onclick="navigateTo('methodologies')"><span>🧭</span>SOPs</div>
       <div class="rail-item" id="railAccessBtn" data-nav="access" onclick="navigateTo('access')"><span>🔐</span>Logins</div>
       <div style="margin-top:auto"></div>
+      <div class="rail-item" onclick="openCloudConfigModal()"><span>☁️</span>Cloud</div>
       <div class="rail-item" onclick="openBackupModal()"><span>💾</span>Backup</div>
     </nav>
 
-    <!-- SECONDARY BLUE SIDEBAR -->
-    <aside class="side-nav">
-      <div class="org-box">
-        <small id="sidebarOrgCode">ORG: SRTC-ORG</small>
-        <strong id="sidebarOrgName">SRTC Ecommerce Agency</strong>
+    <!-- Secondary Dark Blue Brand & Navigation Sidebar -->
+    <aside class="side-panel">
+      <div class="org-pill">
+        <small id="sideOrgCode">ORG: SRTC-ORG</small>
+        <strong id="sideOrgTitle">SRTC Ecommerce Agency</strong>
       </div>
 
-      <div class="nav-link active" data-nav="home" onclick="navigateTo('home')"><span>🏠 Home</span></div>
-      <div class="nav-link" data-nav="tasks" onclick="navigateTo('tasks')"><span>✓ My Tasks</span><span class="badge badge-orange" id="myTasksCountBadge">0</span></div>
-      <div class="nav-link" data-nav="projects" onclick="navigateTo('projects')"><span>▦ All Brand Projects</span></div>
-      <div class="nav-link" data-nav="methodologies" onclick="navigateTo('methodologies')"><span>❖ Methodologies &amp; SOPs</span></div>
-      <div class="nav-link" id="sidebarAccessLink" data-nav="access" onclick="navigateTo('access')"><span>☺ Team Logins &amp; Keys</span><span class="badge badge-orange hidden" id="pendingLoginsBadge">0</span></div>
+      <div class="side-link active" data-nav="home" onclick="navigateTo('home')"><span>⌂ Home</span></div>
+      <div class="side-link" data-nav="mytasks" onclick="navigateTo('mytasks')"><span>✓ My Tasks</span><span id="myTasksCounter" class="badge b-orange">0</span></div>
+      <div class="side-link" data-nav="projects" onclick="navigateTo('projects')"><span>▦ All Brand Projects</span></div>
+      <div class="side-link" data-nav="methodologies" onclick="navigateTo('methodologies')"><span>❖ Methodologies &amp; SOPs</span></div>
+      <div class="side-link" id="sideAccessLink" data-nav="access" onclick="navigateTo('access')"><span>☺ Team Logins &amp; Keys</span><span id="pendingUsersBadge" class="badge b-red hidden">0</span></div>
 
-      <div class="nav-section-head">
+      <div class="side-section-head">
         <span>Client Brands</span>
-        <span id="sidebarAddBrandPlus" style="cursor:pointer;color:var(--orange-400);font-size:15px" title="Add Brand Project" onclick="openNewProjectModal()">+</span>
+        <span id="sideAddBrandPlus" style="cursor:pointer;font-size:14px;color:var(--orange-500)" onclick="openNewProjectModal()" title="Add Brand Project">+</span>
       </div>
-      <div id="sidebarBrandList"></div>
+      <div id="sidebarBrandsList" style="overflow-y:auto;flex:1"></div>
 
-      <div style="margin-top:auto;padding-top:12px">
-        <button type="button" id="sidebarNewBrandBtn" class="btn-orange" style="font-size:12px;padding:9px 12px" onclick="openNewProjectModal()">+ Add New Brand Project</button>
-      </div>
+      <button type="button" id="sideNewBrandBtn" class="btn-orange" style="margin-top:10px;padding:9px" onclick="openNewProjectModal()">+ Add New Brand Project</button>
     </aside>
 
-    <!-- MAIN WORKSPACE CANVAS -->
-    <main class="main-canvas" id="mainCanvas"></main>
+    <!-- Main White Content Area -->
+    <main class="main-canvas">
+      <div id="employeePreviewBanner" class="preview-banner hidden">
+        <span>👁 <strong>Employee View Preview Active:</strong> You are viewing how standard employees see this workspace (Admin Key/Login controls hidden, scoped strictly to assigned brands).</span>
+        <button type="button" class="btn-blue" onclick="toggleEmployeePreview()">Exit Employee Preview</button>
+      </div>
+      <div id="mainContentArea"></div>
+    </main>
   </div>
 </div>
 
 <!-- =========================================================================
-     MODAL: NEW BRAND PROJECT
+     MODAL 1: CREATE NEW CLIENT BRAND PROJECT
      ========================================================================= -->
 <div id="newProjectModal" class="modal-backdrop hidden">
   <div class="modal-box">
@@ -896,162 +843,164 @@
       <h3 style="margin:0;font-size:17px;color:var(--blue-950)">+ Add New Client Brand Project</h3>
       <button type="button" class="btn-outline" onclick="closeModal('newProjectModal')">✕</button>
     </div>
-
     <form onsubmit="handleCreateProjectSubmit(event)">
       <div class="field-group">
         <label class="field-label">Client Brand Name *</label>
-        <input id="projNameInput" class="field-input" required placeholder="e.g., Paris Corner, Aura Botanics" />
+        <input id="projBrandName" class="field-input" placeholder="e.g., Solara Home <> SRTC" required />
       </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="grid-2">
         <div class="field-group">
           <label class="field-label">Primary Marketplace</label>
-          <select id="projChannelSelect" class="field-input">
+          <select id="projPlatform" class="field-select">
             <option value="Amazon">Amazon</option>
             <option value="TikTok Shop">TikTok Shop</option>
             <option value="Temu">Temu</option>
             <option value="Mercado Libre">Mercado Libre</option>
             <option value="Walmart">Walmart</option>
-            <option value="Omnichannel">Omnichannel (Multi-Platform)</option>
           </select>
         </div>
-
         <div class="field-group">
           <label class="field-label">Project Methodology</label>
-          <select id="projMethodSelect" class="field-input">
-            <option value="Agile Sprint">Agile / Scrum Sprints</option>
-            <option value="Kanban Flow">Kanban Flow (WIP Limits)</option>
+          <select id="projMethodology" class="field-select">
+            <option value="Agile Sprint">Agile / Scrum Sprint</option>
+            <option value="Kanban Flow">Kanban Flow (WIP)</option>
             <option value="Waterfall Gate">Waterfall / Stage-Gate</option>
             <option value="Hybrid OKR">Hybrid / OKR-Driven</option>
           </select>
         </div>
       </div>
-
       <div class="field-group">
-        <label class="field-label">Account / Retainer Notes</label>
-        <input id="projNotesInput" class="field-input" placeholder="e.g., Q4 Storefront Refresh & PPC Scaling" />
+        <label class="field-label">Brand Color Tag</label>
+        <select id="projColor" class="field-select">
+          <option value="#1d5fd6">Royal Blue</option>
+          <option value="#f97316">SRTC Orange</option>
+          <option value="#16a34a">Emerald Green</option>
+          <option value="#0f2547">Navy Blue</option>
+        </select>
       </div>
-
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
         <button type="button" class="btn-outline" onclick="closeModal('newProjectModal')">Cancel</button>
-        <button type="submit" class="btn-orange" style="width:auto;padding:9px 18px">Create Brand Project</button>
+        <button type="submit" class="btn-orange" style="width:auto;padding:10px 20px">Create Brand Project</button>
       </div>
     </form>
   </div>
 </div>
 
 <!-- =========================================================================
-     MODAL: NEW DELIVERABLE TASK
+     MODAL 2: CREATE NEW TASK
      ========================================================================= -->
 <div id="newTaskModal" class="modal-backdrop hidden">
   <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <h3 style="margin:0;font-size:17px;color:var(--blue-950)">+ Create Marketplace Task</h3>
+      <h3 style="margin:0;font-size:17px;color:var(--blue-950)">+ Add Marketplace Task</h3>
       <button type="button" class="btn-outline" onclick="closeModal('newTaskModal')">✕</button>
     </div>
-
     <form onsubmit="handleCreateTaskSubmit(event)">
       <div class="field-group">
-        <label class="field-label">Task Title *</label>
-        <input id="taskTitleInput" class="field-input" required placeholder="e.g., Optimize Parent ASIN Images & A+ Content" />
+        <label class="field-label">Task Deliverable Title *</label>
+        <input id="taskTitleInput" class="field-input" placeholder="e.g., A+ Content Refresh & Main Image CTR Test" required />
       </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="grid-2">
         <div class="field-group">
-          <label class="field-label">Client Brand *</label>
-          <select id="taskBrandSelect" class="field-input"></select>
+          <label class="field-label">Client Brand Project *</label>
+          <select id="taskProjectSelect" class="field-select" required></select>
         </div>
-
         <div class="field-group">
-          <label class="field-label">Marketplace</label>
-          <select id="taskPlatformSelect" class="field-input">
-            <option value="Amazon">Amazon</option>
-            <option value="TikTok Shop">TikTok Shop</option>
-            <option value="Temu">Temu</option>
-            <option value="Mercado Libre">Mercado Libre</option>
-            <option value="Walmart">Walmart</option>
-          </select>
-        </div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <div class="field-group">
-          <label class="field-label">Section / Workstream</label>
-          <select id="taskSectionSelect" class="field-input">
+          <label class="field-label">Workflow Section</label>
+          <select id="taskSectionSelect" class="field-select">
             <option value="Catalog & Listings">Catalog &amp; Listings</option>
             <option value="Ads & Growth">Ads &amp; Growth</option>
             <option value="Creative & UGC">Creative &amp; UGC</option>
             <option value="Inventory & Compliance">Inventory &amp; Compliance</option>
           </select>
         </div>
-
-        <div class="field-group">
-          <label class="field-label">Methodology</label>
-          <select id="taskMethodSelect" class="field-input">
-            <option value="Agile Sprint">Agile Sprint</option>
-            <option value="Kanban Flow">Kanban Flow</option>
-            <option value="Waterfall Gate">Waterfall Gate</option>
-            <option value="Hybrid OKR">Hybrid OKR</option>
-          </select>
-        </div>
       </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+      <div class="grid-2">
         <div class="field-group">
-          <label class="field-label">Assignee</label>
-          <select id="taskAssigneeSelect" class="field-input"></select>
+          <label class="field-label">Assign To</label>
+          <select id="taskAssigneeSelect" class="field-select"></select>
         </div>
-
-        <div class="field-group">
-          <label class="field-label">Priority</label>
-          <select id="taskPrioritySelect" class="field-input">
-            <option value="High">High</option>
-            <option value="Urgent">Urgent</option>
-            <option value="Medium">Medium</option>
-            <option value="Low">Low</option>
-          </select>
-        </div>
-
         <div class="field-group">
           <label class="field-label">Due Date</label>
           <input id="taskDueInput" type="date" class="field-input" />
         </div>
       </div>
-
-      <div class="field-group">
-        <label class="field-label">ASIN / SKU / Product ID (Optional)</label>
-        <input id="taskSkuInput" class="field-input" placeholder="e.g., B0D9X84K2L" />
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="field-label">Priority</label>
+          <select id="taskPrioritySelect" class="field-select">
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+            <option value="Client">Client Gate</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">SKU / ASIN Reference</label>
+          <input id="taskSkuInput" class="field-input" placeholder="e.g., B0D9X84K2L" />
+        </div>
       </div>
-
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
         <button type="button" class="btn-outline" onclick="closeModal('newTaskModal')">Cancel</button>
-        <button type="submit" class="btn-blue" style="width:auto;padding:9px 18px">Save Task</button>
+        <button type="submit" class="btn-orange" style="width:auto;padding:10px 20px">Save Task</button>
       </div>
     </form>
   </div>
 </div>
 
 <!-- =========================================================================
-     MODAL: BACKUP, RESTORE & CSV EXPORT
+     MODAL 3: BACKUP & CSV EXPORT
      ========================================================================= -->
 <div id="backupModal" class="modal-backdrop hidden">
   <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <h3 style="margin:0;font-size:17px;color:var(--blue-950)">💾 Workspace Backup &amp; Data Export</h3>
+      <h3 style="margin:0;font-size:17px;color:var(--blue-950)">Workspace Backup &amp; Export</h3>
       <button type="button" class="btn-outline" onclick="closeModal('backupModal')">✕</button>
     </div>
-
     <p style="font-size:12px;color:var(--muted);margin-top:0">
-      All data is saved locally in your browser. Download a JSON backup to transfer your workspace across devices or export tasks to CSV.
+      Your workspace syncs live across browsers and computers via Cloud Firestore. You can also download a JSON snapshot or export tasks to CSV anytime.
     </p>
 
     <div style="display:grid;gap:10px;margin:16px 0">
       <button type="button" class="btn-blue" onclick="downloadJsonBackup()">⬇ Download Full Workspace Backup (.json)</button>
-      <button type="button" class="btn-orange" onclick="exportTasksCsv()">📊 Export Accessible Tasks to CSV (.csv)</button>
+      <button type="button" class="btn-outline" onclick="exportTasksCsv()">📊 Export Tasks to Spreadsheet (.csv)</button>
       <label class="btn-outline" style="text-align:center;padding:10px;display:block">
         ⬆ Restore Workspace from Backup (.json)
         <input type="file" accept=".json" style="display:none" onchange="restoreJsonBackup(event)" />
       </label>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================================
+     MODAL 4: CLOUD DATABASE CONNECTION (FOR GITHUB PAGES / EXTERNAL HOSTING)
+     ========================================================================= -->
+<div id="cloudConfigModal" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:540px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="margin:0;font-size:17px;color:var(--blue-950)">☁️ Cross-Browser Cloud Database Setup</h3>
+      <button type="button" class="btn-outline" onclick="closeModal('cloudConfigModal')">✕</button>
+    </div>
+
+    <div id="cloudConfigStatusBanner" class="alert-box success" style="margin-bottom:12px">
+      Checking cloud connection...
+    </div>
+
+    <p style="font-size:12px;color:var(--muted);margin:0 0 10px">
+      To sync Organizations, SRTC Access Keys, Employee Sign-Ups, and Tasks across <strong>different computers, phones, and GitHub Pages</strong>, paste your Firebase Web App config JSON below:
+    </p>
+
+    <div class="field-group">
+      <label class="field-label">Firebase Config JSON (from Firebase Console → Project Settings → Your Apps)</label>
+      <textarea id="firebaseConfigTextarea" class="field-input" style="min-height:130px;font-family:monospace;font-size:11px" placeholder='{"apiKey":"AIza...","authDomain":"srtc-project-management.firebaseapp.com","projectId":"srtc-project-management","storageBucket":"srtc-project-management.firebasestorage.app","messagingSenderId":"123456","appId":"1:123456:web:abcdef"}'></textarea>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn-outline" style="color:var(--red)" onclick="clearCustomFirebaseConfig()">Reset Config</button>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn-outline" onclick="closeModal('cloudConfigModal')">Close</button>
+        <button type="button" class="btn-orange" style="width:auto;padding:9px 16px" onclick="saveCustomFirebaseConfig()">Save &amp; Connect Cloud</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1065,13 +1014,27 @@
 
 <div id="toast" class="toast"></div>
 
-<script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
   // =========================================================================
-  // 1. SRTC SELF-VALIDATING ACCESS KEYS & MULTI-ORG / EMPLOYEE DATA MODEL
+  // 1. CLOUD FIRESTORE SYNC ENGINE + SELF-VALIDATING ACCESS KEYS
   // =========================================================================
-  const STORAGE_KEY = 'srtc_pm_workspace_v6';
+  // PASTE YOUR FULL FIREBASE CONFIG OBJECT BELOW FOR GITHUB PAGES:
+  const EMBEDDED_FIREBASE_CONFIG = {
+    apiKey: "AIzaSyAEIHfVFsXH_gSfakBJloIZp9Cq2ELoWVE",
+    authDomain: "srtc-project-management.firebaseapp.com",
+    projectId: "srtc-project-management",
+    storageBucket: "srtc-project-management.firebasestorage.app",
+    messagingSenderId: "",
+    appId: ""
+  };
+
   const SRTC_MASTER_KEY = 'SRTC-CORP-2026';
   const SRTC_KEY_SECRET = 'SRTC_HQ_SIGN_2026_SECURE';
+  const appId = typeof __app_id !== 'undefined' ? __app_id : 'srtc-pm-production';
 
   function computeSrtcKeySignature(prefix, codeNum) {
     const raw = `${SRTC_KEY_SECRET}:${prefix}:${codeNum}`;
@@ -1085,7 +1048,6 @@
 
   function decodeSelfVerifyingSrtcKey(rawKey) {
     const cleaned = (rawKey || '').trim().toUpperCase();
-    // Self-verifying format: SRTC-XXXX-NNN-HHHH (works across ANY browser or device!)
     const match = cleaned.match(/^SRTC-([A-Z0-9]{4})-(\d{3})-([0-9A-F]{4})$/);
     if (!match) return null;
     const [, prefix, codeNum, sig] = match;
@@ -1180,258 +1142,415 @@
     }
   ];
 
-  function loadState() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (saved && Array.isArray(saved.orgs) && Array.isArray(saved.users)) {
-        return {
-          orgs: saved.orgs,
-          users: saved.users,
-          projects: Array.isArray(saved.projects) ? saved.projects : [],
-          tasks: Array.isArray(saved.tasks) ? saved.tasks : [],
-          issuedLicenseKeys: Array.isArray(saved.issuedLicenseKeys)
-            ? saved.issuedLicenseKeys
-            : [
-                {
-                  key: SRTC_MASTER_KEY,
-                  issuedToOrg: 'SRTC Ecommerce Agency (Master)',
-                  suggestedOrgCode: 'SRTC-ORG',
-                  status: 'active',
-                  createdAt: '2026-01-01'
-                }
-              ],
-          activeUserId: saved.activeUserId || null,
-          activeNav: saved.activeNav || 'home',
-          selectedProjectId: saved.selectedProjectId || null,
-          projectViewTab: saved.projectViewTab || 'list',
-          employeePreviewMode: false
-        };
+  let state = {
+    orgs: [...DEFAULT_ORGS],
+    users: [...DEFAULT_USERS],
+    projects: [],
+    tasks: [],
+    issuedLicenseKeys: [
+      {
+        key: SRTC_MASTER_KEY,
+        issuedToOrg: 'SRTC Ecommerce Agency (Master)',
+        suggestedOrgCode: 'SRTC-ORG',
+        status: 'active',
+        createdAt: '2026-01-01'
       }
-    } catch (err) {
-      console.warn('Resetting corrupted state', err);
+    ],
+    activeUserId: null,
+    activeNav: 'home',
+    selectedProjectId: null,
+    projectViewTab: 'list',
+    employeePreviewMode: false
+  };
+
+  let activeDrawerTaskId = null;
+  let db = null;
+  let auth = null;
+  let currentFirebaseUser = null;
+  let cloudConnected = false;
+  let unsubscribeWorkspace = null;
+
+  function resolveFirebaseConfig() {
+    if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+      try {
+        return JSON.parse(__firebase_config);
+      } catch (e) {
+        console.warn('Invalid environment firebase config', e);
+      }
     }
-    return {
-      orgs: DEFAULT_ORGS,
-      users: DEFAULT_USERS,
-      projects: [],
-      tasks: [],
-      issuedLicenseKeys: [
-        {
-          key: SRTC_MASTER_KEY,
-          issuedToOrg: 'SRTC Ecommerce Agency (Master)',
-          suggestedOrgCode: 'SRTC-ORG',
-          status: 'active',
-          createdAt: '2026-01-01'
-        }
-      ],
-      activeUserId: null,
-      activeNav: 'home',
-      selectedProjectId: null,
-      projectViewTab: 'list',
-      employeePreviewMode: false
-    };
+    if (window.name && window.name.startsWith('SRTC_FB_CFG:')) {
+      try {
+        return JSON.parse(window.name.slice('SRTC_FB_CFG:'.length));
+      } catch (e) {
+        console.warn('Invalid window.name firebase config', e);
+      }
+    }
+    if (
+      EMBEDDED_FIREBASE_CONFIG &&
+      EMBEDDED_FIREBASE_CONFIG.apiKey &&
+      EMBEDDED_FIREBASE_CONFIG.projectId &&
+      EMBEDDED_FIREBASE_CONFIG.appId
+    ) {
+      return EMBEDDED_FIREBASE_CONFIG;
+    }
+    return null;
   }
 
-  let state = loadState();
-  let activeDrawerTaskId = null;
+  function updateCloudBadges() {
+    const gwBtn = document.getElementById('gatewayCloudStatusBtn');
+    const wsBtn = document.getElementById('workspaceCloudStatusBtn');
+    const banner = document.getElementById('cloudConfigStatusBanner');
+    if (cloudConnected) {
+      if (gwBtn) {
+        gwBtn.textContent = '☁️ Cloud Live (Synced)';
+        gwBtn.style.color = '#15803d';
+        gwBtn.style.borderColor = '#bbf7d0';
+      }
+      if (wsBtn) wsBtn.textContent = '☁️ Cloud Live';
+      if (banner) {
+        banner.className = 'alert-box success';
+        banner.textContent = '✓ Connected to Cloud Firestore! All organizations, access keys, employee logins, and tasks sync across browsers & devices.';
+      }
+    } else {
+      if (gwBtn) {
+        gwBtn.textContent = '⚠️ Connect Cloud DB';
+        gwBtn.style.color = '#ea580c';
+        gwBtn.style.borderColor = '#fed7aa';
+      }
+      if (wsBtn) wsBtn.textContent = '⚠️ Setup Cloud DB';
+      if (banner) {
+        banner.className = 'alert-box';
+        banner.textContent = 'Cloud Database needs your full Firebase Config JSON (including messagingSenderId & appId) to sync across computers & browsers.';
+      }
+    }
+  }
 
-  function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  async function initCloudDatabase() {
+    const cfg = resolveFirebaseConfig();
+    if (!cfg) {
+      cloudConnected = false;
+      updateCloudBadges();
+      renderAll();
+      return;
+    }
+
+    try {
+      const app = initializeApp(cfg, 'srtc-workspace-' + Date.now());
+      auth = getAuth(app);
+      db = getFirestore(app);
+
+      if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+        await signInWithCustomToken(auth, __initial_auth_token);
+      } else {
+        await signInAnonymously(auth);
+      }
+      currentFirebaseUser = auth.currentUser;
+      if (!currentFirebaseUser) return;
+
+      const workspaceDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'srtc_pm_workspace', 'shared_state');
+
+      const snap = await getDoc(workspaceDocRef);
+      if (!snap.exists()) {
+        await setDoc(workspaceDocRef, {
+          orgs: state.orgs,
+          users: state.users,
+          projects: state.projects,
+          tasks: state.tasks,
+          issuedLicenseKeys: state.issuedLicenseKeys,
+          updatedAt: new Date().toISOString()
+        });
+      }
+
+      if (unsubscribeWorkspace) unsubscribeWorkspace();
+      unsubscribeWorkspace = onSnapshot(
+        workspaceDocRef,
+        (docSnap) => {
+          cloudConnected = true;
+          updateCloudBadges();
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            state.orgs = Array.isArray(data.orgs) && data.orgs.length ? data.orgs : [...DEFAULT_ORGS];
+            state.users = Array.isArray(data.users) && data.users.length ? data.users : [...DEFAULT_USERS];
+            state.projects = Array.isArray(data.projects) ? data.projects : [];
+            state.tasks = Array.isArray(data.tasks) ? data.tasks : [];
+            state.issuedLicenseKeys = Array.isArray(data.issuedLicenseKeys)
+              ? data.issuedLicenseKeys
+              : state.issuedLicenseKeys;
+            renderAll();
+            if (activeDrawerTaskId) openTaskDrawer(activeDrawerTaskId);
+          }
+        },
+        (err) => {
+          console.error('Firestore listener error:', err);
+          cloudConnected = false;
+          updateCloudBadges();
+          showToast('Cloud sync warning: check Firestore security rules.');
+        }
+      );
+    } catch (err) {
+      console.error('Firebase initialization failed:', err);
+      cloudConnected = false;
+      updateCloudBadges();
+      renderAll();
+    }
+  }
+
+  async function saveState() {
+    if (!db || !currentFirebaseUser) {
+      renderAll();
+      return;
+    }
+    try {
+      const workspaceDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'srtc_pm_workspace', 'shared_state');
+      await setDoc(workspaceDocRef, {
+        orgs: state.orgs,
+        users: state.users,
+        projects: state.projects,
+        tasks: state.tasks,
+        issuedLicenseKeys: state.issuedLicenseKeys,
+        updatedAt: new Date().toISOString()
+      });
+    } catch (err) {
+      console.error('Cloud save error:', err);
+      showToast('Failed to sync changes to cloud.');
+    }
+  }
+
+  function openCloudConfigModal() {
+    updateCloudBadges();
+    const existing = resolveFirebaseConfig() || EMBEDDED_FIREBASE_CONFIG;
+    if (existing) {
+      document.getElementById('firebaseConfigTextarea').value = JSON.stringify(existing, null, 2);
+    }
+    document.getElementById('cloudConfigModal').classList.remove('hidden');
+  }
+
+  function saveCustomFirebaseConfig() {
+    const raw = document.getElementById('firebaseConfigTextarea').value.trim();
+    try {
+      const parsed = JSON.parse(raw);
+      if (!parsed.apiKey || !parsed.projectId || !parsed.appId) {
+        showToast('Config must include apiKey, projectId, and appId.');
+        return;
+      }
+      window.name = 'SRTC_FB_CFG:' + JSON.stringify(parsed);
+      closeModal('cloudConfigModal');
+      showToast('Connecting to Cloud Firestore...');
+      initCloudDatabase();
+    } catch (e) {
+      showToast('Invalid JSON format. Paste valid Firebase config JSON.');
+    }
+  }
+
+  function clearCustomFirebaseConfig() {
+    window.name = '';
+    cloudConnected = false;
+    updateCloudBadges();
+    showToast('Cleared custom cloud config');
   }
 
   function showToast(msg) {
     const el = document.getElementById('toast');
     el.textContent = msg;
     el.classList.add('show');
-    clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    clearTimeout(window._srtcToastTimer);
+    window._srtcToastTimer = setTimeout(() => el.classList.remove('show'), 2600);
   }
 
-  // =========================================================================
-  // 2. ACCESS CONTROL & ROLE HELPERS
-  // =========================================================================
-  function getCurrentUser() {
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function getActiveUser() {
     return state.users.find(u => u.id === state.activeUserId) || null;
   }
 
-  function getCurrentOrg() {
-    const user = getCurrentUser();
-    if (!user) return state.orgs[0];
-    return state.orgs.find(o => o.id === user.orgId) || state.orgs[0];
+  function getActiveOrg() {
+    const u = getActiveUser();
+    if (!u) return state.orgs[0];
+    return state.orgs.find(o => o.id === u.orgId) || state.orgs[0];
   }
 
-  function isRealAdminOrCoAdmin() {
-    const user = getCurrentUser();
-    if (!user) return false;
-    return user.role === 'admin' || Boolean(user.isCoAdmin);
-  }
-
-  function canManageAdminArea() {
+  function isEffectiveAdmin() {
+    const u = getActiveUser();
+    if (!u) return false;
     if (state.employeePreviewMode) return false;
-    return isRealAdminOrCoAdmin();
+    return u.role === 'admin' || u.isCoAdmin === true;
   }
 
-  function isSrtcSuperAdmin() {
-    const user = getCurrentUser();
-    return Boolean(user && user.orgId === 'org-srtc' && user.role === 'admin' && !state.employeePreviewMode);
-  }
-
-  function getAccessibleProjects() {
-    const user = getCurrentUser();
-    if (!user) return [];
-    const orgProjects = state.projects.filter(p => p.orgId === user.orgId);
-    if (canManageAdminArea()) return orgProjects;
-    // Standard employee (or Employee Preview): only assigned brands
-    const assigned = Array.isArray(user.assignedBrandIds) ? user.assignedBrandIds : [];
-    if (assigned.includes('ALL') && !state.employeePreviewMode) return orgProjects;
-    if (state.employeePreviewMode) {
-      // In preview mode, show up to first 2 org projects so admin sees scoped employee view
-      return orgProjects.slice(0, Math.max(1, orgProjects.length - 1));
-    }
+  function getVisibleProjects() {
+    const u = getActiveUser();
+    if (!u) return [];
+    const orgProjects = state.projects.filter(p => p.orgId === u.orgId);
+    if (isEffectiveAdmin()) return orgProjects;
+    const assigned = Array.isArray(u.assignedBrandIds) ? u.assignedBrandIds : [];
     return orgProjects.filter(p => assigned.includes(p.id));
   }
 
-  function getAccessibleTasks() {
-    const allowedIds = new Set(getAccessibleProjects().map(p => p.id));
-    return state.tasks.filter(t => allowedIds.has(t.projectId));
-  }
-
-  function isValidSrtcKey(rawKey) {
-    const cleaned = (rawKey || '').trim().toUpperCase();
-    if (!cleaned) return false;
-    if (cleaned === SRTC_MASTER_KEY) return true;
-    const localRec = (state.issuedLicenseKeys || []).find(k => k.key === cleaned);
-    if (localRec) return localRec.status === 'active';
-    return Boolean(decodeSelfVerifyingSrtcKey(cleaned));
+  function getVisibleTasks() {
+    const visibleProjIds = new Set(getVisibleProjects().map(p => p.id));
+    const u = getActiveUser();
+    if (!u) return [];
+    return state.tasks.filter(t => t.orgId === u.orgId && visibleProjIds.has(t.projectId));
   }
 
   // =========================================================================
-  // 3. GATEWAY NAVIGATION (PAGE 1: SIGN IN -> PAGE 2: SIGN UP DETAILS)
+  // 2. INITIAL SIGN IN & NEXT PAGE SIGN UP FLOW
   // =========================================================================
   function populateOrgDropdowns() {
-    const loginSel = document.getElementById('loginOrgSelect');
-    const empSel = document.getElementById('empRegOrgSelect');
     const opts = state.orgs
-      .map(o => `<option value="${o.id}">${o.name} (${o.code})</option>`)
+      .map(o => `<option value="${esc(o.id)}">${esc(o.name)} (${esc(o.code)})</option>`)
       .join('');
-    if (loginSel) loginSel.innerHTML = opts;
-    if (empSel) empSel.innerHTML = opts;
+    document.getElementById('loginOrgSelect').innerHTML = opts;
+    document.getElementById('empOrgSelect').innerHTML = opts;
   }
 
   function showSignInPage() {
     populateOrgDropdowns();
     document.getElementById('authPageSignUp').classList.add('hidden');
     document.getElementById('authPageSignIn').classList.remove('hidden');
-    document.getElementById('signInError').classList.add('hidden');
+    document.getElementById('signInAlert').classList.add('hidden');
   }
 
   function showSignUpPage() {
     populateOrgDropdowns();
     document.getElementById('authPageSignIn').classList.add('hidden');
     document.getElementById('authPageSignUp').classList.remove('hidden');
-    document.getElementById('signUpFeedback').classList.add('hidden');
+    document.getElementById('signUpAlert').classList.add('hidden');
+    switchSignUpMode('org');
   }
 
   function switchSignUpMode(mode) {
-    const isOrg = mode === 'org';
-    document.getElementById('tabOrgReg').classList.toggle('active', isOrg);
-    document.getElementById('tabEmpReg').classList.toggle('active', !isOrg);
-    document.getElementById('orgRegisterForm').classList.toggle('hidden', !isOrg);
-    document.getElementById('empRegisterForm').classList.toggle('hidden', isOrg);
-    document.getElementById('signUpFeedback').classList.add('hidden');
+    document.getElementById('signUpAlert').classList.add('hidden');
+    document.getElementById('pillOrgMode').classList.toggle('active', mode === 'org');
+    document.getElementById('pillEmpMode').classList.toggle('active', mode === 'emp');
+    document.getElementById('formRegisterOrg').classList.toggle('hidden', mode !== 'org');
+    document.getElementById('formRegisterEmp').classList.toggle('hidden', mode !== 'emp');
   }
 
   function fillMasterDemoKey() {
-    document.getElementById('orgSrtcKey').value = SRTC_MASTER_KEY;
-    showToast('Filled SRTC Master Key');
+    document.getElementById('regSrtcKey').value = SRTC_MASTER_KEY;
+    showToast('Filled SRTC Company Key');
   }
 
-  function onSrtcKeyInputChange(rawKey) {
-    const decoded = decodeSelfVerifyingSrtcKey(rawKey);
-    const codeInput = document.getElementById('orgRegCode');
-    if (decoded && codeInput && !codeInput.value.trim()) {
-      codeInput.value = decoded.suggestedOrgCode;
+  function onSrtcKeyInputChange() {
+    const raw = document.getElementById('regSrtcKey').value.trim().toUpperCase();
+    const issued = state.issuedLicenseKeys.find(k => k.key === raw && k.status === 'active');
+    if (issued) {
+      if (issued.suggestedOrgCode && !document.getElementById('regOrgCode').value) {
+        document.getElementById('regOrgCode').value = issued.suggestedOrgCode;
+      }
+      return;
+    }
+    const decoded = decodeSelfVerifyingSrtcKey(raw);
+    if (decoded && !document.getElementById('regOrgCode').value) {
+      document.getElementById('regOrgCode').value = decoded.suggestedOrgCode;
     }
   }
 
-  function suggestOrgCodeFromName(name) {
-    const codeInput = document.getElementById('orgRegCode');
-    if (!codeInput || codeInput.dataset.manual === '1') return;
-    const prefix = (name || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
-    if (prefix.length >= 2) {
-      const num = Math.floor(100 + Math.random() * 899);
-      codeInput.value = `${prefix.padEnd(4, 'X')}-${num}`;
+  function suggestOrgCodeFromName() {
+    const name = document.getElementById('regOrgName').value.trim();
+    const codeInput = document.getElementById('regOrgCode');
+    if (!name) return;
+    const prefix = name.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 4) || 'ORG';
+    if (!codeInput.dataset.manual) {
+      codeInput.value = `${prefix}-${Math.floor(10 + Math.random() * 89)}`;
     }
   }
 
   function autoGenerateOrgCode() {
-    const name = document.getElementById('orgRegName').value || 'ORG';
-    const prefix = name.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4).padEnd(4, 'X');
-    const num = Math.floor(100 + Math.random() * 899);
-    const codeInput = document.getElementById('orgRegCode');
-    codeInput.value = `${prefix}-${num}`;
+    const name = document.getElementById('regOrgName').value.trim() || 'SRTC';
+    const prefix = name.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 4) || 'ORG';
+    const code = `${prefix}-${Math.floor(100 + Math.random() * 899)}`;
+    const codeInput = document.getElementById('regOrgCode');
+    codeInput.value = code;
     codeInput.dataset.manual = '1';
+    showToast(`Generated Org Code: ${code}`);
+  }
+
+  function setGatewayAlert(elId, msg, type = 'error') {
+    const el = document.getElementById(elId);
+    el.textContent = msg;
+    el.className = `alert-box ${type}`;
+    el.classList.remove('hidden');
   }
 
   function handleSignInSubmit(e) {
     e.preventDefault();
     const orgId = document.getElementById('loginOrgSelect').value;
-    const loginId = document.getElementById('loginUserIdInput').value.trim().toLowerCase();
+    const loginId = document.getElementById('loginIdInput').value.trim().toLowerCase();
     const pin = document.getElementById('loginPinInput').value.trim();
-    const errBox = document.getElementById('signInError');
 
     const user = state.users.find(
       u => u.orgId === orgId && u.loginId.toLowerCase() === loginId
     );
-
     if (!user) {
-      errBox.textContent = 'Login ID not found in the selected organization. Check your Login ID or Sign Up first.';
-      errBox.classList.remove('hidden');
-      return;
-    }
-    if (user.status !== 'approved') {
-      errBox.textContent = `Access Blocked: Your Login ID is currently "${user.status.toUpperCase()}". An Organization Admin must approve your login before you can enter.`;
-      errBox.classList.remove('hidden');
+      setGatewayAlert('signInAlert', 'Login ID not found in the selected organization.');
       return;
     }
     if (user.pin !== pin) {
-      errBox.textContent = 'Incorrect PIN / Password. Please try again.';
-      errBox.classList.remove('hidden');
+      setGatewayAlert('signInAlert', 'Incorrect PIN / Password.');
+      return;
+    }
+    if (user.status === 'pending') {
+      setGatewayAlert('signInAlert', 'Access Blocked: Your Employee Login ID is pending Organization Admin approval.');
+      return;
+    }
+    if (user.status === 'revoked') {
+      setGatewayAlert('signInAlert', 'Access Denied: This Login ID has been revoked by your Admin.');
       return;
     }
 
-    errBox.classList.add('hidden');
     state.activeUserId = user.id;
     state.employeePreviewMode = false;
     state.activeNav = 'home';
-    saveState();
     renderAll();
-    showToast(`Welcome back, ${user.name}!`);
+    showToast(`Welcome, ${user.name}`);
   }
 
-  function handleOrgRegisterSubmit(e) {
+  async function handleOrgRegisterSubmit(e) {
     e.preventDefault();
-    const keyVal = document.getElementById('orgSrtcKey').value.trim().toUpperCase();
-    const orgName = document.getElementById('orgRegName').value.trim();
-    const orgCode = document.getElementById('orgRegCode').value.trim().toUpperCase();
-    const adminName = document.getElementById('orgAdminName').value.trim();
-    const adminEmail = document.getElementById('orgAdminEmail').value.trim();
-    const adminLoginId = document.getElementById('orgAdminLoginId').value.trim().toLowerCase();
-    const adminPin = document.getElementById('orgAdminPin').value.trim();
-    const fb = document.getElementById('signUpFeedback');
+    const srtcKey = document.getElementById('regSrtcKey').value.trim().toUpperCase();
+    const orgName = document.getElementById('regOrgName').value.trim();
+    const orgCode = document.getElementById('regOrgCode').value.trim().toUpperCase();
+    const adminName = document.getElementById('regAdminName').value.trim();
+    const adminEmail = document.getElementById('regAdminEmail').value.trim();
+    const adminLoginId = document.getElementById('regAdminLoginId').value.trim().toLowerCase();
+    const adminPin = document.getElementById('regAdminPin').value.trim();
 
-    if (!isValidSrtcKey(keyVal)) {
-      fb.className = 'alert-box';
-      fb.textContent = 'Invalid SRTC Company Access Key. Only active keys issued by SRTC can register a new organization.';
-      fb.classList.remove('hidden');
+    const keyRecord = state.issuedLicenseKeys.find(
+      k => k.key === srtcKey && k.status === 'active'
+    );
+    const decodedSignedKey = decodeSelfVerifyingSrtcKey(srtcKey);
+    const isRevoked = state.issuedLicenseKeys.some(
+      k => k.key === srtcKey && k.status === 'revoked'
+    );
+
+    if (isRevoked || (!keyRecord && !decodedSignedKey)) {
+      setGatewayAlert('signUpAlert', 'Invalid or revoked SRTC Company Access Key. Only active keys issued by SRTC can register a new organization.');
+      return;
+    }
+    if (state.orgs.some(o => o.code === orgCode)) {
+      setGatewayAlert('signUpAlert', 'That Organization Code already exists. Click Auto to generate a unique code.');
+      return;
+    }
+    if (adminPin.length < 4) {
+      setGatewayAlert('signUpAlert', 'Please choose a PIN / Password with at least 4 characters.');
       return;
     }
 
-    if (state.orgs.some(o => o.code.toUpperCase() === orgCode)) {
-      fb.className = 'alert-box';
-      fb.textContent = `Organization Code "${orgCode}" is already taken. Click Auto to generate a unique code.`;
-      fb.classList.remove('hidden');
-      return;
+    if (!keyRecord && decodedSignedKey) {
+      state.issuedLicenseKeys.unshift({
+        key: decodedSignedKey.key,
+        issuedToOrg: orgName,
+        suggestedOrgCode: orgCode,
+        status: 'active',
+        createdAt: new Date().toISOString().slice(0, 10)
+      });
     }
 
     const newOrgId = 'org-' + Date.now();
@@ -1441,7 +1560,7 @@
       id: newOrgId,
       name: orgName,
       code: orgCode,
-      srtcKey: keyVal,
+      srtcKey,
       isMaster: false
     });
 
@@ -1462,25 +1581,26 @@
     state.activeUserId = newAdminId;
     state.employeePreviewMode = false;
     state.activeNav = 'home';
-    saveState();
+    await saveState();
     renderAll();
-    showToast(`Organization "${orgName}" registered & signed in!`);
+    showToast(`Organization "${orgName}" registered & synced to cloud!`);
   }
 
-  function handleEmpRegisterSubmit(e) {
+  async function handleEmpRegisterSubmit(e) {
     e.preventDefault();
-    const orgId = document.getElementById('empRegOrgSelect').value;
-    const name = document.getElementById('empRegName').value.trim();
-    const email = document.getElementById('empRegEmail').value.trim();
-    const loginId = document.getElementById('empRegLoginId').value.trim().toLowerCase();
-    const pin = document.getElementById('empRegPin').value.trim();
-    const specialty = document.getElementById('empRegRole').value.trim() || 'Marketplace Specialist';
-    const fb = document.getElementById('signUpFeedback');
+    const orgId = document.getElementById('empOrgSelect').value;
+    const name = document.getElementById('empFullName').value.trim();
+    const loginId = document.getElementById('empLoginId').value.trim().toLowerCase();
+    const email = document.getElementById('empEmail').value.trim();
+    const pin = document.getElementById('empPin').value.trim();
+    const specialty = document.getElementById('empSpecialty').value;
 
     if (state.users.some(u => u.orgId === orgId && u.loginId.toLowerCase() === loginId)) {
-      fb.className = 'alert-box';
-      fb.textContent = 'That Login ID is already registered in this organization.';
-      fb.classList.remove('hidden');
+      setGatewayAlert('signUpAlert', 'That Login ID is already taken in this organization.');
+      return;
+    }
+    if (pin.length < 4) {
+      setGatewayAlert('signUpAlert', 'PIN / Password must be at least 4 characters.');
       return;
     }
 
@@ -1498,253 +1618,646 @@
       assignedBrandIds: []
     });
 
-    saveState();
-    document.getElementById('empRegisterForm').reset();
-    showSignInPage();
-    const okBox = document.getElementById('signInSuccess');
-    okBox.textContent = `Request submitted for "${loginId}". Ask your Organization Admin to approve your Login ID before signing in.`;
-    okBox.classList.remove('hidden');
+    await saveState();
+    e.target.reset();
+    setGatewayAlert(
+      'signUpAlert',
+      `Sign-Up submitted for "${loginId}"! Your Organization Admin can now approve your Login ID from any browser and assign your client brands.`,
+      'success'
+    );
   }
 
   function signOutToGateway() {
     state.activeUserId = null;
     state.employeePreviewMode = false;
-    saveState();
     renderAll();
+    showSignInPage();
     showToast('Signed out');
   }
 
   function toggleEmployeePreview() {
-    if (!isRealAdminOrCoAdmin()) return;
+    const u = getActiveUser();
+    if (!u || (u.role !== 'admin' && !u.isCoAdmin)) return;
     state.employeePreviewMode = !state.employeePreviewMode;
     if (state.employeePreviewMode && state.activeNav === 'access') {
       state.activeNav = 'home';
     }
-    saveState();
     renderAll();
-    showToast(state.employeePreviewMode ? 'Switched to Employee View Preview' : 'Exited Employee View Preview');
+    showToast(state.employeePreviewMode ? 'Switched to Employee View Preview' : 'Returned to Admin View');
   }
 
   // =========================================================================
-  // 4. WORKSPACE NAVIGATION & CRUD ACTIONS
+  // 3. NAVIGATION & WORKSPACE RENDERING
   // =========================================================================
   function navigateTo(nav, projectId = null) {
-    if (nav === 'access' && !canManageAdminArea()) {
-      showToast('Access Restricted: Team Logins & Keys is visible only to Admins & Co-Admins.');
+    if (nav === 'access' && !isEffectiveAdmin()) {
+      showToast('Restricted: Team Logins & Keys is visible only to Admins or Co-Admins.');
       state.activeNav = 'home';
       renderAll();
       return;
     }
     state.activeNav = nav;
     if (projectId) state.selectedProjectId = projectId;
-    saveState();
     renderAll();
   }
 
-  function openNewProjectModal() {
-    if (!canManageAdminArea()) {
-      showToast('Only Admins or Co-Admins can create new client brand projects.');
+  function renderAll() {
+    const user = getActiveUser();
+    const gateway = document.getElementById('authGateway');
+    const shell = document.getElementById('workspaceShell');
+
+    if (!user) {
+      gateway.classList.remove('hidden');
+      shell.classList.add('hidden');
+      populateOrgDropdowns();
       return;
     }
-    document.getElementById('newProjectModal').classList.remove('hidden');
+
+    gateway.classList.add('hidden');
+    shell.classList.remove('hidden');
+
+    const org = getActiveOrg();
+    const adminMode = isEffectiveAdmin();
+
+    document.getElementById('topbarOrgName').textContent = `${org.name} — SRTC`;
+    document.getElementById('sideOrgCode').textContent = `ORG: ${org.code}`;
+    document.getElementById('sideOrgTitle').textContent = org.name;
+    document.getElementById('activeUserAvatar').textContent = user.name.slice(0, 2).toUpperCase();
+
+    const roleChip = document.getElementById('activeRoleChip');
+    if (state.employeePreviewMode) {
+      roleChip.textContent = `${user.name} (Employee Preview)`;
+    } else if (user.role === 'admin') {
+      roleChip.textContent = `${user.name} (Admin)`;
+    } else if (user.isCoAdmin) {
+      roleChip.textContent = `${user.name} (Co-Admin)`;
+    } else {
+      roleChip.textContent = `${user.name} (Employee)`;
+    }
+
+    const realAdminCapable = user.role === 'admin' || user.isCoAdmin === true;
+    const previewBtn = document.getElementById('empPreviewToggleBtn');
+    previewBtn.classList.toggle('hidden', !realAdminCapable);
+    previewBtn.classList.toggle('preview-on', state.employeePreviewMode);
+    previewBtn.textContent = state.employeePreviewMode ? '✕ Exit Employee Preview' : '👁 Employee View Preview';
+    document.getElementById('employeePreviewBanner').classList.toggle('hidden', !state.employeePreviewMode);
+
+    document.getElementById('topNewProjectBtn').classList.toggle('hidden', !adminMode);
+    document.getElementById('sideAddBrandPlus').classList.toggle('hidden', !adminMode);
+    document.getElementById('sideNewBrandBtn').classList.toggle('hidden', !adminMode);
+    document.getElementById('railAccessBtn').classList.toggle('hidden', !adminMode);
+    document.getElementById('sideAccessLink').classList.toggle('hidden', !adminMode);
+
+    const pendingCount = state.users.filter(u => u.orgId === org.id && u.status === 'pending').length;
+    const badge = document.getElementById('pendingUsersBadge');
+    badge.textContent = pendingCount;
+    badge.classList.toggle('hidden', !adminMode || pendingCount === 0);
+
+    const visibleTasks = getVisibleTasks();
+    const myOpen = visibleTasks.filter(t => t.assigneeId === user.id && t.status !== 'Done').length;
+    document.getElementById('myTasksCounter').textContent = myOpen;
+
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.classList.toggle('active', el.dataset.nav === state.activeNav);
+    });
+
+    const visibleProjects = getVisibleProjects();
+    const sbList = document.getElementById('sidebarBrandsList');
+    if (visibleProjects.length === 0) {
+      sbList.innerHTML = `<div style="padding:8px 10px;font-size:11px;color:#93c5fd">${
+        adminMode ? 'No brands yet. Click + Add New Brand Project.' : 'No client brands assigned yet.'
+      }</div>`;
+    } else {
+      sbList.innerHTML = visibleProjects
+        .map(
+          p => `<div class="side-link ${state.activeNav === 'projectDetail' && state.selectedProjectId === p.id ? 'active' : ''}" onclick="navigateTo('projectDetail', '${p.id}')">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+              <i class="brand-dot" style="background:${esc(p.color)}"></i>${esc(p.name)}
+            </span>
+          </div>`
+        )
+        .join('');
+    }
+
+    renderMainContent();
   }
 
-  function openNewTaskModal(defaultProjectId = null) {
-    const brands = getAccessibleProjects();
-    if (brands.length === 0) {
-      showToast('Create or get assigned a Client Brand Project first.');
-      if (canManageAdminArea()) openNewProjectModal();
+  function renderMainContent() {
+    const area = document.getElementById('mainContentArea');
+    const user = getActiveUser();
+    const org = getActiveOrg();
+    const adminMode = isEffectiveAdmin();
+    const projects = getVisibleProjects();
+    const tasks = getVisibleTasks();
+    const q = (document.getElementById('globalSearchInput')?.value || '').toLowerCase();
+
+    const filteredTasks = q
+      ? tasks.filter(
+          t =>
+            t.title.toLowerCase().includes(q) ||
+            (t.sku || '').toLowerCase().includes(q) ||
+            (projects.find(p => p.id === t.projectId)?.name || '').toLowerCase().includes(q)
+        )
+      : tasks;
+
+    if (state.activeNav === 'access') {
+      if (!adminMode) {
+        state.activeNav = 'home';
+        renderMainContent();
+        return;
+      }
+      renderAccessAndKeysView(area, org, user);
       return;
     }
-    const org = getCurrentOrg();
-    const orgUsers = state.users.filter(u => u.orgId === org.id && u.status === 'approved');
 
-    document.getElementById('taskBrandSelect').innerHTML = brands
-      .map(b => `<option value="${b.id}" ${b.id === defaultProjectId ? 'selected' : ''}>${b.name} (${b.channel})</option>`)
-      .join('');
+    if (state.activeNav === 'home') {
+      const openTasks = filteredTasks.filter(t => t.status !== 'Done');
+      const reviewTasks = filteredTasks.filter(t => t.status === 'In Review');
+      const doneTasks = filteredTasks.filter(t => t.status === 'Done');
+      const pendingApprovals = state.users.filter(u => u.orgId === org.id && u.status === 'pending').length;
 
-    document.getElementById('taskAssigneeSelect').innerHTML = orgUsers
-      .map(u => `<option value="${u.id}">${u.name} (${u.role === 'admin' ? 'Admin' : u.isCoAdmin ? 'Co-Admin' : 'Employee'})</option>`)
-      .join('');
+      area.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+          <div>
+            <h1 style="margin:0;font-size:22px;color:var(--blue-950)">Good day, ${esc(user.name)}</h1>
+            <p style="margin:4px 0 0;color:var(--muted)">${
+              adminMode
+                ? 'Manage your client brands, project methodologies, and employee access.'
+                : 'Your assigned client brands and marketplace deliverables.'
+            }</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            ${adminMode ? `<button type="button" class="btn-blue" onclick="openNewProjectModal()">+ New Brand Project</button>` : ''}
+            <button type="button" class="btn-orange" style="width:auto;padding:9px 15px" onclick="openNewTaskModal()">+ Add Task</button>
+          </div>
+        </div>
 
-    const d = new Date();
-    d.setDate(d.getDate() + 3);
-    document.getElementById('taskDueInput').value = d.toISOString().slice(0, 10);
-    document.getElementById('newTaskModal').classList.remove('hidden');
-  }
+        ${
+          adminMode && pendingApprovals > 0
+            ? `<div class="alert-box" style="display:flex;justify-content:space-between;align-items:center">
+                <span><strong>${pendingApprovals} Employee Sign-Up request(s)</strong> waiting for your approval before they can log in.</span>
+                <button type="button" class="btn-blue" onclick="navigateTo('access')">Review &amp; Approve →</button>
+              </div>`
+            : ''
+        }
 
-  function closeModal(id) {
-    document.getElementById(id).classList.add('hidden');
-  }
+        <div class="kpi-row">
+          <div class="kpi-box"><small>Accessible Client Brands</small><strong>${projects.length}</strong></div>
+          <div class="kpi-box"><small>Open Tasks</small><strong>${openTasks.length}</strong></div>
+          <div class="kpi-box"><small>In Review</small><strong style="color:var(--orange-600)">${reviewTasks.length}</strong></div>
+          <div class="kpi-box"><small>Completed</small><strong style="color:var(--green)">${doneTasks.length}</strong></div>
+        </div>
 
-  function handleCreateProjectSubmit(e) {
-    e.preventDefault();
-    if (!canManageAdminArea()) return;
-    const org = getCurrentOrg();
-    const colors = ['#1d5fd6', '#f97316', '#0d9488', '#7c3aed', '#e11d48', '#ca8a04'];
-    const proj = {
-      id: 'proj-' + Date.now(),
-      orgId: org.id,
-      name: document.getElementById('projNameInput').value.trim(),
-      channel: document.getElementById('projChannelSelect').value,
-      methodology: document.getElementById('projMethodSelect').value,
-      notes: document.getElementById('projNotesInput').value.trim(),
-      color: colors[state.projects.length % colors.length]
-    };
-    state.projects.push(proj);
-    state.selectedProjectId = proj.id;
-    state.activeNav = 'project_detail';
-    saveState();
-    e.target.reset();
-    closeModal('newProjectModal');
-    renderAll();
-    showToast(`Added Brand Project "${proj.name}"`);
-  }
+        ${
+          projects.length === 0
+            ? `<div class="card" style="text-align:center;padding:34px 20px;border:2px dashed #cbd5e1">
+                <h3 style="margin:0 0 6px;color:var(--blue-950)">${
+                  adminMode ? 'Your workspace is clean and ready!' : 'No client brands assigned to your login yet'
+                }</h3>
+                <p style="color:var(--muted);max-width:460px;margin:0 auto 16px">${
+                  adminMode
+                    ? 'Start by adding your first client brand project (Amazon, TikTok Shop, Temu, Mercado Libre) or deploying a 1-click SOP checklist.'
+                    : 'Ask your Organization Admin or Co-Admin to assign client brands to your account.'
+                }</p>
+                ${
+                  adminMode
+                    ? `<div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+                        <button type="button" class="btn-orange" style="width:auto;padding:10px 18px" onclick="openNewProjectModal()">+ Add First Client Brand</button>
+                        <button type="button" class="btn-outline" onclick="navigateTo('methodologies')">Explore Methodologies &amp; SOPs</button>
+                      </div>`
+                    : ''
+                }
+              </div>`
+            : `<div class="card">
+                <div class="card-head">
+                  <h3>Active Client Brand Projects</h3>
+                  <button type="button" class="btn-outline" onclick="navigateTo('projects')">View All →</button>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px">
+                  ${projects
+                    .map(p => {
+                      const pTasks = tasks.filter(t => t.projectId === p.id && t.status !== 'Done').length;
+                      return `<div style="border:1px solid var(--line);border-radius:12px;padding:13px;cursor:pointer" onclick="navigateTo('projectDetail','${p.id}')">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                          <span class="brand-dot" style="background:${esc(p.color)};width:12px;height:12px"></span>
+                          <strong style="font-size:13px;color:var(--blue-950)">${esc(p.name)}</strong>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)">
+                          <span>${esc(p.platform)} · ${esc(p.methodology)}</span>
+                          <strong style="color:var(--blue-600)">${pTasks} open</strong>
+                        </div>
+                      </div>`;
+                    })
+                    .join('')}
+                </div>
+              </div>`
+        }
 
-  function handleCreateTaskSubmit(e) {
-    e.preventDefault();
-    const task = {
-      id: 'tsk-' + Date.now(),
-      projectId: document.getElementById('taskBrandSelect').value,
-      title: document.getElementById('taskTitleInput').value.trim(),
-      platform: document.getElementById('taskPlatformSelect').value,
-      section: document.getElementById('taskSectionSelect').value,
-      methodology: document.getElementById('taskMethodSelect').value,
-      assigneeId: document.getElementById('taskAssigneeSelect').value,
-      priority: document.getElementById('taskPrioritySelect').value,
-      dueDate: document.getElementById('taskDueInput').value,
-      sku: document.getElementById('taskSkuInput').value.trim(),
-      status: 'In Progress',
-      subtasks: [],
-      comments: []
-    };
-    state.tasks.unshift(task);
-    saveState();
-    e.target.reset();
-    closeModal('newTaskModal');
-    renderAll();
-    showToast('Task added to board');
-  }
-
-  function cycleTaskStatus(taskId) {
-    const order = ['To Do', 'In Progress', 'In Review', 'Done'];
-    const t = state.tasks.find(x => x.id === taskId);
-    if (!t) return;
-    const next = order[(order.indexOf(t.status) + 1) % order.length];
-    t.status = next;
-    saveState();
-    renderAll();
-    showToast(`Status updated to "${next}"`);
-  }
-
-  function deployMethodologyPlaybook(playbookId) {
-    const pb = METHODOLOGY_PLAYBOOKS.find(p => p.id === playbookId);
-    const brands = getAccessibleProjects();
-    if (!pb) return;
-    if (brands.length === 0) {
-      showToast('Add a Client Brand Project first before deploying an SOP.');
-      if (canManageAdminArea()) openNewProjectModal();
+        <div class="card">
+          <div class="card-head">
+            <h3>${adminMode ? 'All Brand Tasks' : 'Your Accessible Tasks'}</h3>
+            <button type="button" class="btn-outline" onclick="openNewTaskModal()">+ Add Task</button>
+          </div>
+          ${renderTasksTableHtml(filteredTasks, projects)}
+        </div>
+      `;
       return;
     }
-    const targetBrand = brands.find(b => b.id === state.selectedProjectId) || brands[0];
-    const user = getCurrentUser();
-    const d = new Date();
-    d.setDate(d.getDate() + 5);
 
-    const newTask = {
-      id: 'tsk-' + Date.now(),
-      projectId: targetBrand.id,
-      title: `[SOP] ${pb.name}`,
-      platform: pb.platform,
-      section: pb.section,
-      methodology: pb.methodology,
-      assigneeId: user.id,
-      priority: 'High',
-      dueDate: d.toISOString().slice(0, 10),
-      sku: '',
-      status: 'In Progress',
-      subtasks: pb.steps.map((s, idx) => ({ id: 'sub-' + idx + '-' + Date.now(), text: s, done: false })),
-      comments: [{ author: user.name, time: 'Just now', text: `Deployed ${pb.methodology} playbook for ${targetBrand.name}.` }]
-    };
+    if (state.activeNav === 'mytasks') {
+      const mine = filteredTasks.filter(t => t.assigneeId === user.id);
+      area.innerHTML = `
+        <div class="card-head">
+          <h2>My Tasks (${mine.length})</h2>
+          <button type="button" class="btn-orange" style="width:auto;padding:9px 15px" onclick="openNewTaskModal()">+ Add Task</button>
+        </div>
+        <div class="card">${renderTasksTableHtml(mine, projects)}</div>
+      `;
+      return;
+    }
 
-    state.tasks.unshift(newTask);
-    state.selectedProjectId = targetBrand.id;
-    state.activeNav = 'project_detail';
-    saveState();
-    renderAll();
-    showToast(`Deployed "${pb.name}" to ${targetBrand.name}`);
+    if (state.activeNav === 'projects') {
+      area.innerHTML = `
+        <div class="card-head">
+          <h2>Client Brand Projects (${projects.length})</h2>
+          ${adminMode ? `<button type="button" class="btn-orange" style="width:auto;padding:9px 15px" onclick="openNewProjectModal()">+ Add Brand Project</button>` : ''}
+        </div>
+        ${
+          projects.length === 0
+            ? `<div class="card"><p style="color:var(--muted)">No brand projects available.</p></div>`
+            : `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px">
+                ${projects
+                  .map(p => {
+                    const count = tasks.filter(t => t.projectId === p.id).length;
+                    return `<div class="card" style="margin:0;cursor:pointer" onclick="navigateTo('projectDetail','${p.id}')">
+                      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                        <strong style="font-size:15px;color:var(--blue-950)">
+                          <i class="brand-dot" style="background:${esc(p.color)}"></i>${esc(p.name)}
+                        </strong>
+                        <span class="badge b-blue">${esc(p.platform)}</span>
+                      </div>
+                      <div style="font-size:12px;color:var(--muted);margin-bottom:10px">Methodology: <strong>${esc(p.methodology)}</strong></div>
+                      <div style="font-size:12px;color:var(--orange-600);font-weight:700">${count} total tasks →</div>
+                    </div>`;
+                  })
+                  .join('')}
+              </div>`
+        }
+      `;
+      return;
+    }
+
+    if (state.activeNav === 'projectDetail') {
+      const proj = projects.find(p => p.id === state.selectedProjectId) || projects[0];
+      if (!proj) {
+        navigateTo('projects');
+        return;
+      }
+      const projTasks = filteredTasks.filter(t => t.projectId === proj.id);
+      const sections = ['Catalog & Listings', 'Ads & Growth', 'Creative & UGC', 'Inventory & Compliance'];
+
+      area.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="brand-dot" style="background:${esc(proj.color)};width:16px;height:16px"></span>
+            <h1 style="margin:0;font-size:20px;color:var(--blue-950)">${esc(proj.name)}</h1>
+            <span class="badge b-blue">${esc(proj.platform)}</span>
+            <span class="badge b-orange">${esc(proj.methodology)}</span>
+          </div>
+          <button type="button" class="btn-orange" style="width:auto;padding:9px 15px" onclick="openNewTaskModal('${proj.id}')">+ Add Task</button>
+        </div>
+
+        <div class="project-tabs">
+          <div class="proj-tab ${state.projectViewTab === 'list' ? 'active' : ''}" onclick="state.projectViewTab='list';renderMainContent()">Sectioned List</div>
+          <div class="proj-tab ${state.projectViewTab === 'board' ? 'active' : ''}" onclick="state.projectViewTab='board';renderMainContent()">Kanban Board</div>
+        </div>
+
+        ${
+          state.projectViewTab === 'list'
+            ? `<div class="card" style="padding:0;overflow:hidden">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Task Name</th>
+                      <th>Assignee</th>
+                      <th>Due Date</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${sections
+                      .map(sec => {
+                        const secTasks = projTasks.filter(t => (t.section || 'Catalog & Listings') === sec);
+                        return `
+                          <tr class="section-divider-row">
+                            <td colspan="5">▾ ${esc(sec)} (${secTasks.length})</td>
+                          </tr>
+                          ${
+                            secTasks.length === 0
+                              ? `<tr><td colspan="5" style="color:var(--muted);padding-left:24px">No tasks in ${esc(sec)}.</td></tr>`
+                              : secTasks.map(t => renderSingleTaskRow(t, proj)).join('')
+                          }
+                        `;
+                      })
+                      .join('')}
+                  </tbody>
+                </table>
+              </div>`
+            : `<div class="kanban-grid">
+                ${['To Do', 'In Progress', 'In Review', 'Done']
+                  .map(st => {
+                    const colTasks = projTasks.filter(t => t.status === st);
+                    return `<div class="kanban-col">
+                      <div style="font-weight:800;font-size:12px;color:var(--blue-950);margin-bottom:10px">${st} (${colTasks.length})</div>
+                      ${colTasks
+                        .map(
+                          t => `<div class="kanban-card" onclick="openTaskDrawer('${t.id}')">
+                            <strong style="display:block;margin-bottom:4px;color:var(--blue-950)">${esc(t.title)}</strong>
+                            <div style="font-size:11px;color:var(--muted);margin-bottom:8px">${esc(t.section || '')} ${t.sku ? '· ' + esc(t.sku) : ''}</div>
+                            <span class="badge ${statusBadgeClass(t.status)}">${esc(t.status)}</span>
+                          </div>`
+                        )
+                        .join('')}
+                    </div>`;
+                  })
+                  .join('')}
+              </div>`
+        }
+      `;
+      return;
+    }
+
+    if (state.activeNav === 'methodologies') {
+      area.innerHTML = `
+        <div class="card-head">
+          <div>
+            <h2>Project Management Methodologies &amp; Marketplace SOPs</h2>
+            <p style="margin:3px 0 0;font-size:12px;color:var(--muted)">Deploy standardized Agile, Kanban, Waterfall Stage-Gate, or Hybrid OKR checklists into any client brand.</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px">
+          ${METHODOLOGY_PLAYBOOKS.map(
+            pb => `<div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between">
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                  <span class="badge b-blue">${esc(pb.methodology)}</span>
+                  <span class="badge b-orange">${esc(pb.platform)}</span>
+                </div>
+                <h3 style="margin:0 0 6px;font-size:15px;color:var(--blue-950)">${esc(pb.name)}</h3>
+                <p style="font-size:12px;color:var(--muted);margin:0 0 12px">${esc(pb.desc)}</p>
+                <ul style="margin:0 0 14px;padding-left:18px;font-size:12px;color:var(--ink)">
+                  ${pb.steps.map(s => `<li style="margin-bottom:4px">${esc(s)}</li>`).join('')}
+                </ul>
+              </div>
+              <button type="button" class="btn-orange" onclick="deployMethodologyPlaybook('${pb.id}')">+ Deploy SOP Checklist</button>
+            </div>`
+          ).join('')}
+        </div>
+      `;
+    }
   }
 
   // =========================================================================
-  // 5. ADMIN & SRTC KEY GENERATOR ACTIONS
+  // 4. ADMIN-ONLY VIEW: ACCESS KEY GENERATOR, CO-ADMIN & LOGIN APPROVAL GATE
   // =========================================================================
-  function handleGenerateSrtcAccessKey(e) {
-    e.preventDefault();
-    if (!isSrtcSuperAdmin()) {
-      showToast('Only SRTC HQ Master Admin can issue Organization Access Keys.');
-      return;
-    }
-    const targetOrgName = document.getElementById('genKeyOrgName').value.trim();
-    if (!targetOrgName) return;
+  function renderAccessAndKeysView(area, org, currentUser) {
+    const orgUsers = state.users.filter(u => u.orgId === org.id);
+    const orgProjects = state.projects.filter(p => p.orgId === org.id);
+    const isMasterAdmin = org.isMaster === true && currentUser.role === 'admin';
 
-    const cleanPrefix = targetOrgName.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4).padEnd(4, 'X');
+    area.innerHTML = `
+      <div class="card-head">
+        <div>
+          <h2>Team Logins, Access Keys &amp; Approval Gate (${esc(org.name)})</h2>
+          <p style="margin:3px 0 0;font-size:12px;color:var(--muted)">Only approved Login IDs can access this organization. Assign specific client brands per employee.</p>
+        </div>
+      </div>
+
+      ${
+        isMasterAdmin
+          ? `<div class="card" style="border:2px solid var(--orange-500);background:var(--orange-50)">
+              <div class="card-head">
+                <div>
+                  <h3 style="color:var(--blue-950)">🔑 SRTC Access Key &amp; Organization Code Generator</h3>
+                  <p style="margin:3px 0 0;font-size:12px;color:#9a3412">Generate SRTC Company Access Keys so external agencies/organizations can sign up from <strong>any computer or browser</strong>.</p>
+                </div>
+                <span class="badge b-orange">SRTC HQ Only</span>
+              </div>
+
+              <form onsubmit="handleGenerateSrtcAccessKey(event)" style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin-bottom:14px">
+                <div>
+                  <label class="field-label">Client / Partner Organization Name *</label>
+                  <input id="genTargetOrgName" class="field-input" placeholder="e.g., Nova Retail Group" required />
+                </div>
+                <button type="submit" class="btn-orange" style="width:auto;padding:10px 18px">+ Generate Access Key &amp; Org Code</button>
+              </form>
+
+              <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:12px">
+                <div style="background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px">
+                  <strong style="font-size:12px;color:var(--blue-950);display:block;margin-bottom:8px">Issued SRTC Access Keys (${state.issuedLicenseKeys.length})</strong>
+                  ${state.issuedLicenseKeys
+                    .map(
+                      k => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f1f5f9;gap:8px;flex-wrap:wrap">
+                        <div>
+                          <strong style="font-family:monospace;color:var(--blue-600)">${esc(k.key)}</strong>
+                          <div style="font-size:11px;color:var(--muted)">For: ${esc(k.issuedToOrg)} · Suggested Code: <strong>${esc(k.suggestedOrgCode)}</strong></div>
+                        </div>
+                        <div style="display:flex;gap:5px">
+                          <button type="button" class="btn-outline" style="padding:4px 8px;font-size:11px" onclick="copyText('${esc(k.key)}')">Copy Key</button>
+                          <button type="button" class="btn-outline" style="padding:4px 8px;font-size:11px" onclick="copyText('${esc(k.suggestedOrgCode)}')">Copy Code</button>
+                          ${
+                            k.key !== SRTC_MASTER_KEY
+                              ? `<button type="button" class="btn-outline" style="padding:4px 8px;font-size:11px;color:${k.status === 'active' ? 'var(--red)' : 'var(--green)'}" onclick="toggleKeyStatus('${esc(k.key)}')">${k.status === 'active' ? 'Revoke' : 'Activate'}</button>`
+                              : `<span class="badge b-green">Master</span>`
+                          }
+                        </div>
+                      </div>`
+                    )
+                    .join('')}
+                </div>
+
+                <div style="background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px">
+                  <strong style="font-size:12px;color:var(--blue-950);display:block;margin-bottom:8px">Registered Organizations (${state.orgs.length})</strong>
+                  ${state.orgs
+                    .map(
+                      o => `<div style="padding:8px 0;border-bottom:1px solid #f1f5f9">
+                        <strong style="font-size:12px;color:var(--blue-950)">${esc(o.name)}</strong>
+                        <div style="font-size:11px;color:var(--muted)">Org Code: <strong style="color:var(--orange-600)">${esc(o.code)}</strong> · Key: <code>${esc(o.srtcKey)}</code></div>
+                      </div>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>`
+          : ''
+      }
+
+      <div class="card">
+        <div class="card-head">
+          <h3>+ Directly Create &amp; Approve Employee Login</h3>
+        </div>
+        <form onsubmit="handleAdminDirectCreateEmployee(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end">
+          <div>
+            <label class="field-label">Full Name *</label>
+            <input id="directEmpName" class="field-input" placeholder="Priya Sharma" required />
+          </div>
+          <div>
+            <label class="field-label">Login ID *</label>
+            <input id="directEmpLoginId" class="field-input" placeholder="emp.priya" required />
+          </div>
+          <div>
+            <label class="field-label">Work Email *</label>
+            <input id="directEmpEmail" type="email" class="field-input" placeholder="priya@org.com" required />
+          </div>
+          <div>
+            <label class="field-label">PIN / Password *</label>
+            <input id="directEmpPin" class="field-input" placeholder="2222" required />
+          </div>
+          <div>
+            <label class="field-label">Role / Channel</label>
+            <input id="directEmpSpecialty" class="field-input" placeholder="TikTok / Amazon" />
+          </div>
+          <button type="submit" class="btn-blue" style="height:38px">+ Create &amp; Approve</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Registered Organization Accounts (${orgUsers.length})</h3>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name &amp; Email</th>
+              <th>Login ID</th>
+              <th>Role &amp; Co-Admin</th>
+              <th>Login Status</th>
+              <th>Assigned Client Brands</th>
+              <th>Approval Gate Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${orgUsers
+              .map(u => {
+                const isPrimaryAdmin = u.role === 'admin';
+                const statusBadge =
+                  u.status === 'approved'
+                    ? '<span class="badge b-green">Approved</span>'
+                    : u.status === 'pending'
+                    ? '<span class="badge b-orange">Pending Approval</span>'
+                    : '<span class="badge b-red">Revoked</span>';
+
+                return `<tr>
+                  <td>
+                    <strong style="color:var(--blue-950)">${esc(u.name)}</strong>
+                    <div style="font-size:11px;color:var(--muted)">${esc(u.email)}</div>
+                  </td>
+                  <td><code>${esc(u.loginId)}</code></td>
+                  <td>
+                    ${
+                      isPrimaryAdmin
+                        ? '<span class="badge b-blue">Primary Admin / Owner</span>'
+                        : `<label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--blue-900);cursor:pointer">
+                            <input type="checkbox" ${u.isCoAdmin ? 'checked' : ''} onchange="toggleCoAdminAccess('${u.id}', this.checked)" />
+                            Co-Admin Access
+                          </label>`
+                    }
+                  </td>
+                  <td>${statusBadge}</td>
+                  <td>
+                    ${
+                      isPrimaryAdmin || u.isCoAdmin
+                        ? '<span style="font-size:11px;color:var(--blue-600);font-weight:700">All Organization Brands</span>'
+                        : orgProjects.length === 0
+                        ? '<span style="font-size:11px;color:var(--muted)">Add a brand project first</span>'
+                        : orgProjects
+                            .map(p => {
+                              const checked = (u.assignedBrandIds || []).includes(p.id);
+                              return `<label style="display:inline-flex;align-items:center;gap:4px;margin-right:8px;font-size:11px">
+                                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleBrandAssignment('${u.id}','${p.id}',this.checked)" />
+                                ${esc(p.name)}
+                              </label>`;
+                            })
+                            .join('')
+                    }
+                  </td>
+                  <td>
+                    ${
+                      isPrimaryAdmin
+                        ? '<span style="font-size:11px;color:var(--muted)">Owner</span>'
+                        : `<div style="display:flex;gap:6px">
+                            ${
+                              u.status !== 'approved'
+                                ? `<button type="button" class="btn-blue" style="padding:5px 10px" onclick="setUserApprovalStatus('${u.id}','approved')">✓ Approve</button>`
+                                : ''
+                            }
+                            ${
+                              u.status !== 'revoked'
+                                ? `<button type="button" class="btn-outline" style="padding:5px 10px;color:var(--red)" onclick="setUserApprovalStatus('${u.id}','revoked')">Revoke</button>`
+                                : ''
+                            }
+                          </div>`
+                    }
+                  </td>
+                </tr>`;
+              })
+              .join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  async function handleGenerateSrtcAccessKey(e) {
+    e.preventDefault();
+    const targetOrg = document.getElementById('genTargetOrgName').value.trim();
+    const prefix = targetOrg.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 4).padEnd(4, 'X');
     const codeNum = String(Math.floor(100 + Math.random() * 899));
-    const sig = computeSrtcKeySignature(cleanPrefix, codeNum);
-
-    const newKey = `SRTC-${cleanPrefix}-${codeNum}-${sig}`;
-    const suggestedCode = `${cleanPrefix}-${codeNum}`;
+    const sig = computeSrtcKeySignature(prefix, codeNum);
+    const key = `SRTC-${prefix}-${codeNum}-${sig}`;
+    const suggestedOrgCode = `${prefix}-${codeNum}`;
 
     state.issuedLicenseKeys.unshift({
-      key: newKey,
-      issuedToOrg: targetOrgName,
-      suggestedOrgCode: suggestedCode,
+      key,
+      issuedToOrg: targetOrg,
+      suggestedOrgCode,
       status: 'active',
       createdAt: new Date().toISOString().slice(0, 10)
     });
-    saveState();
-    document.getElementById('genKeyOrgName').value = '';
+    await saveState();
+    e.target.reset();
     renderAll();
-    showToast(`Generated Cross-Browser Access Key: ${newKey}`);
+    showToast(`Generated Access Key ${key} & Org Code ${suggestedOrgCode}`);
   }
 
-  function toggleKeyStatus(keyStr) {
-    const rec = state.issuedLicenseKeys.find(k => k.key === keyStr);
-    if (!rec || rec.key === SRTC_MASTER_KEY) return;
+  async function toggleKeyStatus(key) {
+    const rec = state.issuedLicenseKeys.find(k => k.key === key);
+    if (!rec) return;
     rec.status = rec.status === 'active' ? 'revoked' : 'active';
-    saveState();
+    await saveState();
     renderAll();
-    showToast(`Key ${rec.key} is now ${rec.status.toUpperCase()}`);
+    showToast(`Key ${key} is now ${rec.status}`);
   }
 
   function copyText(txt) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(() => showToast(`Copied: ${txt}`));
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = txt;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-      showToast(`Copied: ${txt}`);
-    }
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    showToast(`Copied: ${txt}`);
   }
 
-  function handleAdminDirectCreateEmployee(e) {
+  async function handleAdminDirectCreateEmployee(e) {
     e.preventDefault();
-    if (!canManageAdminArea()) return;
-    const org = getCurrentOrg();
+    const org = getActiveOrg();
     const name = document.getElementById('directEmpName').value.trim();
     const loginId = document.getElementById('directEmpLoginId').value.trim().toLowerCase();
     const email = document.getElementById('directEmpEmail').value.trim();
     const pin = document.getElementById('directEmpPin').value.trim();
-    const specialty = document.getElementById('directEmpSpecialty').value.trim() || 'Marketplace Specialist';
+    const specialty = document.getElementById('directEmpSpecialty').value.trim() || 'Marketplace Ops';
 
     if (state.users.some(u => u.orgId === org.id && u.loginId.toLowerCase() === loginId)) {
-      showToast('Login ID already exists in this organization.');
+      showToast('Login ID already exists');
       return;
     }
-
     state.users.push({
       id: 'usr-' + Date.now(),
       orgId: org.id,
@@ -1756,117 +2269,274 @@
       isCoAdmin: false,
       specialty,
       status: 'approved',
-      assignedBrandIds: []
+      assignedBrandIds: state.projects.filter(p => p.orgId === org.id).map(p => p.id)
     });
-    saveState();
+    await saveState();
     e.target.reset();
     renderAll();
-    showToast(`Created & approved employee login: ${loginId}`);
+    showToast(`Employee "${name}" created & approved`);
   }
 
-  function setUserApprovalStatus(userId, status) {
-    if (!canManageAdminArea()) return;
+  async function setUserApprovalStatus(userId, status) {
     const u = state.users.find(x => x.id === userId);
     if (!u) return;
     u.status = status;
-    saveState();
+    await saveState();
     renderAll();
-    showToast(`${u.name} marked as ${status.toUpperCase()}`);
+    showToast(`${u.name}'s login is now ${status}`);
   }
 
-  function toggleCoAdminAccess(userId) {
-    if (!canManageAdminArea()) return;
-    const u = state.users.find(x => x.id === userId);
-    if (!u || u.role === 'admin') return;
-    u.isCoAdmin = !u.isCoAdmin;
-    saveState();
-    renderAll();
-    showToast(u.isCoAdmin ? `Granted Co-Admin Access to ${u.name}` : `Removed Co-Admin Access from ${u.name}`);
-  }
-
-  function toggleBrandAssignment(userId, projectId) {
-    if (!canManageAdminArea()) return;
+  async function toggleCoAdminAccess(userId, enabled) {
     const u = state.users.find(x => x.id === userId);
     if (!u) return;
-    if (!Array.isArray(u.assignedBrandIds)) u.assignedBrandIds = [];
-    if (u.assignedBrandIds.includes(projectId)) {
-      u.assignedBrandIds = u.assignedBrandIds.filter(id => id !== projectId);
-    } else {
-      u.assignedBrandIds.push(projectId);
-    }
-    saveState();
+    u.isCoAdmin = enabled;
+    await saveState();
     renderAll();
+    showToast(enabled ? `Granted Co-Admin Access to ${u.name}` : `Removed Co-Admin Access from ${u.name}`);
+  }
+
+  async function toggleBrandAssignment(userId, projectId, checked) {
+    const u = state.users.find(x => x.id === userId);
+    if (!u) return;
+    const set = new Set(u.assignedBrandIds || []);
+    if (checked) set.add(projectId);
+    else set.delete(projectId);
+    u.assignedBrandIds = [...set];
+    await saveState();
+    showToast('Updated brand access');
   }
 
   // =========================================================================
-  // 6. TASK DRAWER & BACKUP/EXPORT
+  // 5. TASKS, PROJECTS & DRAWER HELPERS
   // =========================================================================
+  function statusBadgeClass(status) {
+    if (status === 'Done') return 'b-green';
+    if (status === 'In Review') return 'b-orange';
+    if (status === 'In Progress') return 'b-blue';
+    return 'b-gray';
+  }
+
+  function renderTasksTableHtml(tasks, projects) {
+    if (tasks.length === 0) {
+      return `<p style="color:var(--muted);margin:6px 0">No tasks yet. Click <strong>+ Add Task</strong> to create your first deliverable.</p>`;
+    }
+    return `<table class="data-table">
+      <thead>
+        <tr>
+          <th>Task Name</th>
+          <th>Brand Project</th>
+          <th>Assignee</th>
+          <th>Due Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${tasks
+          .map(t => {
+            const proj = projects.find(p => p.id === t.projectId);
+            return renderSingleTaskRow(t, proj, true);
+          })
+          .join('')}
+      </tbody>
+    </table>`;
+  }
+
+  function renderSingleTaskRow(t, proj, showBrand = false) {
+    const assignee = state.users.find(u => u.id === t.assigneeId);
+    return `<tr style="cursor:pointer" onclick="openTaskDrawer('${t.id}')">
+      <td>
+        <strong style="color:var(--blue-950)">${esc(t.title)}</strong>
+        ${t.sku ? `<div style="font-size:11px;color:var(--muted)">SKU/ASIN: ${esc(t.sku)}</div>` : ''}
+      </td>
+      ${showBrand ? `<td><span class="badge b-blue">${esc(proj?.name || 'Brand')}</span></td>` : ''}
+      <td>${esc(assignee?.name || 'Unassigned')}</td>
+      <td>${esc(t.dueDate || '—')}</td>
+      ${!showBrand ? `<td><span class="badge b-orange">${esc(t.priority || 'Medium')}</span></td>` : ''}
+      <td onclick="event.stopPropagation()">
+        <span class="badge ${statusBadgeClass(t.status)}" style="cursor:pointer" onclick="cycleTaskStatus('${t.id}')">${esc(t.status)}</span>
+      </td>
+    </tr>`;
+  }
+
+  async function cycleTaskStatus(taskId) {
+    const order = ['To Do', 'In Progress', 'In Review', 'Done'];
+    const t = state.tasks.find(x => x.id === taskId);
+    if (!t) return;
+    t.status = order[(order.indexOf(t.status) + 1) % order.length];
+    await saveState();
+    renderMainContent();
+  }
+
+  function openNewProjectModal() {
+    if (!isEffectiveAdmin()) return;
+    document.getElementById('newProjectModal').classList.remove('hidden');
+  }
+
+  function openNewTaskModal(preselectedProjectId = null) {
+    const projects = getVisibleProjects();
+    if (projects.length === 0) {
+      showToast('Create or get assigned to a Client Brand Project first.');
+      if (isEffectiveAdmin()) openNewProjectModal();
+      return;
+    }
+    document.getElementById('taskProjectSelect').innerHTML = projects
+      .map(p => `<option value="${p.id}" ${p.id === preselectedProjectId ? 'selected' : ''}>${esc(p.name)}</option>`)
+      .join('');
+
+    const org = getActiveOrg();
+    const approvedUsers = state.users.filter(u => u.orgId === org.id && u.status === 'approved');
+    document.getElementById('taskAssigneeSelect').innerHTML = approvedUsers
+      .map(u => `<option value="${u.id}">${esc(u.name)}</option>`)
+      .join('');
+
+    document.getElementById('newTaskModal').classList.remove('hidden');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.add('hidden');
+  }
+
+  async function handleCreateProjectSubmit(e) {
+    e.preventDefault();
+    const org = getActiveOrg();
+    const user = getActiveUser();
+    const newProj = {
+      id: 'proj-' + Date.now(),
+      orgId: org.id,
+      name: document.getElementById('projBrandName').value.trim(),
+      platform: document.getElementById('projPlatform').value,
+      methodology: document.getElementById('projMethodology').value,
+      color: document.getElementById('projColor').value
+    };
+    state.projects.push(newProj);
+    if (user.role !== 'admin') {
+      user.assignedBrandIds = [...new Set([...(user.assignedBrandIds || []), newProj.id])];
+    }
+    await saveState();
+    e.target.reset();
+    closeModal('newProjectModal');
+    navigateTo('projectDetail', newProj.id);
+    showToast(`Added brand "${newProj.name}"`);
+  }
+
+  async function handleCreateTaskSubmit(e) {
+    e.preventDefault();
+    const org = getActiveOrg();
+    state.tasks.unshift({
+      id: 'tsk-' + Date.now(),
+      orgId: org.id,
+      projectId: document.getElementById('taskProjectSelect').value,
+      section: document.getElementById('taskSectionSelect').value,
+      title: document.getElementById('taskTitleInput').value.trim(),
+      assigneeId: document.getElementById('taskAssigneeSelect').value,
+      dueDate: document.getElementById('taskDueInput').value,
+      priority: document.getElementById('taskPrioritySelect').value,
+      sku: document.getElementById('taskSkuInput').value.trim(),
+      status: 'To Do',
+      description: '',
+      subtasks: [],
+      comments: []
+    });
+    await saveState();
+    e.target.reset();
+    closeModal('newTaskModal');
+    renderAll();
+    showToast('Task created');
+  }
+
+  async function deployMethodologyPlaybook(playbookId) {
+    const pb = METHODOLOGY_PLAYBOOKS.find(x => x.id === playbookId);
+    const projects = getVisibleProjects();
+    if (!pb || projects.length === 0) {
+      showToast('Create a Client Brand Project first before deploying an SOP.');
+      if (isEffectiveAdmin()) openNewProjectModal();
+      return;
+    }
+    const targetProj = projects.find(p => p.id === state.selectedProjectId) || projects[0];
+    const org = getActiveOrg();
+    const user = getActiveUser();
+
+    state.tasks.unshift({
+      id: 'tsk-' + Date.now(),
+      orgId: org.id,
+      projectId: targetProj.id,
+      section: pb.section,
+      title: `[${pb.methodology}] ${pb.name}`,
+      assigneeId: user.id,
+      dueDate: new Date(Date.now() + 5 * 86400000).toISOString().slice(0, 10),
+      priority: 'High',
+      sku: '',
+      status: 'To Do',
+      description: pb.desc,
+      subtasks: pb.steps.map((s, i) => ({ id: 'sub-' + Date.now() + i, text: s, done: false })),
+      comments: []
+    });
+    await saveState();
+    navigateTo('projectDetail', targetProj.id);
+    showToast(`Deployed "${pb.name}" into ${targetProj.name}`);
+  }
+
   function openTaskDrawer(taskId) {
+    const t = state.tasks.find(x => x.id === taskId);
+    if (!t) return;
     activeDrawerTaskId = taskId;
-    const task = state.tasks.find(t => t.id === taskId);
-    if (!task) return;
-    const brand = state.projects.find(p => p.id === task.projectId);
-    const assignee = state.users.find(u => u.id === task.assigneeId);
+    const org = getActiveOrg();
+    const orgUsers = state.users.filter(u => u.orgId === org.id && u.status === 'approved');
 
     document.getElementById('taskDrawerContent').innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-        <span class="badge badge-blue">${brand ? brand.name : 'Brand'} • ${task.platform}</span>
+        <span class="badge ${statusBadgeClass(t.status)}">${esc(t.status)}</span>
         <button type="button" class="btn-outline" onclick="closeTaskDrawer()">✕ Close</button>
       </div>
-      <h3 style="margin:0 0 8px;font-size:18px;color:var(--blue-950)">${task.title}</h3>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
-        <span class="badge badge-orange">${task.methodology}</span>
-        <span class="badge badge-gray">${task.section}</span>
-        ${task.sku ? `<span class="badge badge-blue">ID: ${task.sku}</span>` : ''}
+      <div class="field-group">
+        <label class="field-label">Task Title</label>
+        <input class="field-input" value="${esc(t.title)}" onchange="updateDrawerTaskField('${t.id}','title',this.value)" />
       </div>
-
-      <div class="card" style="background:var(--blue-50);padding:12px">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px">
-          <div>
-            <strong>Status</strong><br/>
-            <select class="field-input" style="margin-top:4px;padding:6px" onchange="updateDrawerTaskField('${task.id}','status',this.value)">
-              ${['To Do', 'In Progress', 'In Review', 'Done'].map(s => `<option value="${s}" ${task.status === s ? 'selected' : ''}>${s}</option>`).join('')}
-            </select>
-          </div>
-          <div>
-            <strong>Priority</strong><br/>
-            <select class="field-input" style="margin-top:4px;padding:6px" onchange="updateDrawerTaskField('${task.id}','priority',this.value)">
-              ${['Urgent', 'High', 'Medium', 'Low'].map(p => `<option value="${p}" ${task.priority === p ? 'selected' : ''}>${p}</option>`).join('')}
-            </select>
-          </div>
+      <div class="grid-2">
+        <div class="field-group">
+          <label class="field-label">Status</label>
+          <select class="field-select" onchange="updateDrawerTaskField('${t.id}','status',this.value)">
+            ${['To Do', 'In Progress', 'In Review', 'Done'].map(s => `<option value="${s}" ${t.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
         </div>
-        <div style="margin-top:10px;font-size:12px;color:var(--muted)">
-          Assignee: <strong>${assignee ? assignee.name : 'Unassigned'}</strong> • Due: <strong>${task.dueDate || 'Not set'}</strong>
+        <div class="field-group">
+          <label class="field-label">Assignee</label>
+          <select class="field-select" onchange="updateDrawerTaskField('${t.id}','assigneeId',this.value)">
+            ${orgUsers.map(u => `<option value="${u.id}" ${t.assigneeId === u.id ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}
+          </select>
         </div>
       </div>
-
-      <h4 style="font-size:13px;margin:16px 0 8px;color:var(--blue-950)">Checklist / Subtasks</h4>
-      <div style="display:grid;gap:6px;margin-bottom:10px">
-        ${(task.subtasks || []).map(s => `
-          <label style="display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:12px;cursor:pointer">
-            <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleDrawerSubtask('${task.id}','${s.id}')" />
-            <span style="${s.done ? 'text-decoration:line-through;color:var(--muted)' : ''}">${s.text}</span>
-          </label>
-        `).join('') || '<p style="font-size:12px;color:var(--muted);margin:0">No subtasks yet.</p>'}
+      <div class="field-group">
+        <label class="field-label">Description &amp; Notes</label>
+        <textarea class="field-input" style="min-height:80px" onchange="updateDrawerTaskField('${t.id}','description',this.value)">${esc(t.description || '')}</textarea>
       </div>
-      <form onsubmit="addDrawerSubtask(event,'${task.id}')" style="display:flex;gap:6px;margin-bottom:18px">
-        <input id="newSubtaskInput" class="field-input" style="padding:7px 10px" placeholder="Add checklist step..." required />
-        <button type="submit" class="btn-outline">+ Add</button>
-      </form>
-
-      <h4 style="font-size:13px;margin:16px 0 8px;color:var(--blue-950)">Team Notes</h4>
-      <div style="display:grid;gap:8px;margin-bottom:10px">
-        ${(task.comments || []).map(c => `
-          <div style="padding:9px 11px;border-radius:9px;background:#f8fafc;border:1px solid var(--line);font-size:12px">
-            <strong>${c.author}</strong> <span style="color:var(--muted);font-size:11px">• ${c.time}</span>
-            <div style="margin-top:3px">${c.text}</div>
-          </div>
-        `).join('') || '<p style="font-size:12px;color:var(--muted);margin:0">No notes logged yet.</p>'}
+      <div class="field-group">
+        <label class="field-label">SOP Checklist Subtasks (${(t.subtasks || []).length})</label>
+        ${(t.subtasks || [])
+          .map(
+            s => `<label style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12px">
+              <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleDrawerSubtask('${t.id}','${s.id}')" />
+              <span style="${s.done ? 'text-decoration:line-through;color:var(--muted)' : ''}">${esc(s.text)}</span>
+            </label>`
+          )
+          .join('')}
+        <div style="display:flex;gap:6px;margin-top:6px">
+          <input id="newSubtaskInput" class="field-input" placeholder="Add checklist item..." />
+          <button type="button" class="btn-blue" onclick="addDrawerSubtask('${t.id}')">Add</button>
+        </div>
       </div>
-      <form onsubmit="addDrawerComment(event,'${task.id}')" style="display:flex;gap:6px">
-        <input id="newCommentInput" class="field-input" style="padding:7px 10px" placeholder="Write an update..." required />
-        <button type="submit" class="btn-blue" style="width:auto;padding:7px 14px">Post</button>
-      </form>
+      <div class="field-group">
+        <label class="field-label">Activity Comments</label>
+        ${(t.comments || [])
+          .map(c => `<div style="background:var(--blue-50);padding:8px 10px;border-radius:8px;margin-bottom:6px;font-size:12px">
+            <strong>${esc(c.author)}</strong>: ${esc(c.text)}
+          </div>`)
+          .join('')}
+        <div style="display:flex;gap:6px;margin-top:6px">
+          <input id="newCommentInput" class="field-input" placeholder="Write an update..." />
+          <button type="button" class="btn-orange" style="width:auto;padding:8px 14px" onclick="addDrawerComment('${t.id}')">Post</button>
+        </div>
+      </div>
     `;
     document.getElementById('taskDrawer').classList.remove('hidden');
   }
@@ -1874,46 +2544,51 @@
   function closeTaskDrawer() {
     activeDrawerTaskId = null;
     document.getElementById('taskDrawer').classList.add('hidden');
-  }
-
-  function updateDrawerTaskField(taskId, field, value) {
-    const t = state.tasks.find(x => x.id === taskId);
-    if (!t) return;
-    t[field] = value;
-    saveState();
     renderAll();
   }
 
-  function toggleDrawerSubtask(taskId, subId) {
+  async function updateDrawerTaskField(taskId, field, value) {
     const t = state.tasks.find(x => x.id === taskId);
     if (!t) return;
-    const s = t.subtasks.find(x => x.id === subId);
+    t[field] = value;
+    await saveState();
+    openTaskDrawer(taskId);
+  }
+
+  async function toggleDrawerSubtask(taskId, subId) {
+    const t = state.tasks.find(x => x.id === taskId);
+    const s = t?.subtasks?.find(x => x.id === subId);
     if (s) s.done = !s.done;
-    saveState();
+    await saveState();
     openTaskDrawer(taskId);
   }
 
-  function addDrawerSubtask(e, taskId) {
-    e.preventDefault();
+  async function addDrawerSubtask(taskId) {
+    const input = document.getElementById('newSubtaskInput');
+    const txt = input.value.trim();
+    if (!txt) return;
     const t = state.tasks.find(x => x.id === taskId);
-    const inp = document.getElementById('newSubtaskInput');
-    if (!t || !inp.value.trim()) return;
-    t.subtasks.push({ id: 'sub-' + Date.now(), text: inp.value.trim(), done: false });
-    saveState();
+    t.subtasks = t.subtasks || [];
+    t.subtasks.push({ id: 'sub-' + Date.now(), text: txt, done: false });
+    await saveState();
     openTaskDrawer(taskId);
   }
 
-  function addDrawerComment(e, taskId) {
-    e.preventDefault();
+  async function addDrawerComment(taskId) {
+    const input = document.getElementById('newCommentInput');
+    const txt = input.value.trim();
+    if (!txt) return;
     const t = state.tasks.find(x => x.id === taskId);
-    const inp = document.getElementById('newCommentInput');
-    const user = getCurrentUser();
-    if (!t || !inp.value.trim()) return;
-    t.comments.push({ author: user.name, time: 'Just now', text: inp.value.trim() });
-    saveState();
+    const u = getActiveUser();
+    t.comments = t.comments || [];
+    t.comments.push({ author: u.name, text: txt });
+    await saveState();
     openTaskDrawer(taskId);
   }
 
+  // =========================================================================
+  // 6. BACKUP & CSV EXPORT
+  // =========================================================================
   function openBackupModal() {
     document.getElementById('backupModal').classList.remove('hidden');
   }
@@ -1928,656 +2603,87 @@
   }
 
   function exportTasksCsv() {
-    const tasks = getAccessibleTasks();
-    const rows = [['Task ID', 'Title', 'Brand', 'Marketplace', 'Methodology', 'Section', 'Status', 'Priority', 'Due Date', 'ASIN/SKU']];
-    tasks.forEach(t => {
-      const b = state.projects.find(p => p.id === t.projectId);
-      rows.push([t.id, t.title, b ? b.name : '', t.platform, t.methodology, t.section, t.status, t.priority, t.dueDate, t.sku || '']);
+    const rows = [['Task', 'Section', 'Status', 'Priority', 'Due Date', 'SKU']];
+    getVisibleTasks().forEach(t => {
+      rows.push([t.title, t.section || '', t.status, t.priority || '', t.dueDate || '', t.sku || '']);
     });
     const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `srtc-tasks-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = 'srtc-tasks.csv';
     a.click();
-    showToast('Exported CSV report');
+    showToast('Exported CSV');
   }
 
   function restoreJsonBackup(e) {
-    const file = e.target.files[0];
+    const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = ev => {
+    reader.onload = async () => {
       try {
-        const parsed = JSON.parse(ev.target.result);
-        if (parsed && parsed.orgs && parsed.users) {
-          state = parsed;
-          saveState();
+        const parsed = JSON.parse(reader.result);
+        if (parsed.orgs && parsed.users) {
+          state = { ...state, ...parsed };
+          await saveState();
           closeModal('backupModal');
           renderAll();
-          showToast('Workspace restored from backup!');
+          showToast('Workspace restored & synced to cloud');
         }
-      } catch (err) {
+      } catch {
         showToast('Invalid backup file');
       }
     };
     reader.readAsText(file);
   }
 
-  // =========================================================================
-  // 7. MAIN RENDERING ENGINE
-  // =========================================================================
-  function renderAll() {
-    const user = getCurrentUser();
-    const gateway = document.getElementById('authGateway');
-    const app = document.getElementById('workspaceApp');
+  Object.assign(window, {
+    showSignInPage,
+    showSignUpPage,
+    switchSignUpMode,
+    fillMasterDemoKey,
+    onSrtcKeyInputChange,
+    suggestOrgCodeFromName,
+    autoGenerateOrgCode,
+    handleSignInSubmit,
+    handleOrgRegisterSubmit,
+    handleEmpRegisterSubmit,
+    signOutToGateway,
+    toggleEmployeePreview,
+    navigateTo,
+    openNewProjectModal,
+    openNewTaskModal,
+    closeModal,
+    handleCreateProjectSubmit,
+    handleCreateTaskSubmit,
+    cycleTaskStatus,
+    deployMethodologyPlaybook,
+    handleGenerateSrtcAccessKey,
+    toggleKeyStatus,
+    copyText,
+    handleAdminDirectCreateEmployee,
+    setUserApprovalStatus,
+    toggleCoAdminAccess,
+    toggleBrandAssignment,
+    openTaskDrawer,
+    closeTaskDrawer,
+    updateDrawerTaskField,
+    toggleDrawerSubtask,
+    addDrawerSubtask,
+    addDrawerComment,
+    openBackupModal,
+    downloadJsonBackup,
+    exportTasksCsv,
+    restoreJsonBackup,
+    openCloudConfigModal,
+    saveCustomFirebaseConfig,
+    clearCustomFirebaseConfig,
+    renderMainContent,
+    saveState
+  });
 
-    if (!user) {
-      gateway.classList.remove('hidden');
-      app.classList.add('hidden');
-      populateOrgDropdowns();
-      return;
-    }
-
-    gateway.classList.add('hidden');
-    app.classList.remove('hidden');
-
-    const org = getCurrentOrg();
-    const isAdminOrCo = canManageAdminArea();
-    const brands = getAccessibleProjects();
-    const tasks = getAccessibleTasks();
-
-    // Update Topbar & Sidebar Chrome
-    document.getElementById('topbarOrgTitle').textContent = `${org.name} — SRTC`;
-    document.getElementById('sidebarOrgCode').textContent = `ORG: ${org.code}`;
-    document.getElementById('sidebarOrgName').textContent = org.name;
-    document.getElementById('activeUserAvatar').textContent = user.name.slice(0, 2).toUpperCase();
-
-    const roleLabel = state.employeePreviewMode
-      ? 'Employee (Preview)'
-      : user.role === 'admin'
-      ? 'Admin'
-      : user.isCoAdmin
-      ? 'Co-Admin'
-      : 'Employee';
-    document.getElementById('activeRoleChip').textContent = `${user.name} (${roleLabel})`;
-
-    // Employee Preview Toggle Visibility (only real Admins / Co-Admins see the preview switch)
-    const previewBtn = document.getElementById('empPreviewToggleBtn');
-    const previewBanner = document.getElementById('empPreviewBanner');
-    previewBtn.classList.toggle('hidden', !isRealAdminOrCoAdmin());
-    previewBtn.classList.toggle('preview-on', state.employeePreviewMode);
-    previewBanner.classList.toggle('hidden', !state.employeePreviewMode);
-
-    // Hide "+ New Project" buttons for non-admins
-    document.getElementById('topNewProjectBtn').classList.toggle('hidden', !isAdminOrCo);
-    document.getElementById('sidebarAddBrandPlus').classList.toggle('hidden', !isAdminOrCo);
-    document.getElementById('sidebarNewBrandBtn').classList.toggle('hidden', !isAdminOrCo);
-
-    // Hide "Team Logins & Keys" completely unless Admin or Co-Admin
-    document.getElementById('railAccessBtn').classList.toggle('hidden', !isAdminOrCo);
-    document.getElementById('sidebarAccessLink').classList.toggle('hidden', !isAdminOrCo);
-
-    // Pending Login Approvals Badge
-    const pendingCount = state.users.filter(u => u.orgId === org.id && u.status === 'pending').length;
-    const pendBadge = document.getElementById('pendingLoginsBadge');
-    pendBadge.textContent = pendingCount;
-    pendBadge.classList.toggle('hidden', pendingCount === 0);
-
-    // My Tasks Badge
-    const myOpenTasks = tasks.filter(t => t.assigneeId === user.id && t.status !== 'Done').length;
-    document.getElementById('myTasksCountBadge').textContent = myOpenTasks;
-
-    // Active Nav Highlighting
-    document.querySelectorAll('[data-nav]').forEach(el => {
-      el.classList.toggle('active', el.dataset.nav === state.activeNav);
-    });
-
-    // Sidebar Client Brand List
-    document.getElementById('sidebarBrandList').innerHTML =
-      brands
-        .map(
-          b => `
-        <div class="brand-pill-item ${state.activeNav === 'project_detail' && state.selectedProjectId === b.id ? 'active' : ''}" onclick="navigateTo('project_detail','${b.id}')">
-          <span class="brand-dot" style="background:${b.color}"></span>
-          <span style="truncate">${b.name}</span>
-        </div>`
-        )
-        .join('') ||
-      `<div style="padding:8px 10px;font-size:11px;color:#94a3b8">${isAdminOrCo ? 'No brands added yet.' : 'No brands assigned to you yet.'}</div>`;
-
-    renderMainContent();
-  }
-
-  function renderMainContent() {
-    const canvas = document.getElementById('mainCanvas');
-    const user = getCurrentUser();
-    const org = getCurrentOrg();
-    const isAdminOrCo = canManageAdminArea();
-    const brands = getAccessibleProjects();
-    const query = (document.getElementById('globalSearchInput').value || '').trim().toLowerCase();
-    const tasks = getAccessibleTasks().filter(t => {
-      if (!query) return true;
-      const b = brands.find(x => x.id === t.projectId);
-      return (
-        t.title.toLowerCase().includes(query) ||
-        (t.sku || '').toLowerCase().includes(query) ||
-        (b && b.name.toLowerCase().includes(query))
-      );
-    });
-
-    // -----------------------------------------------------------------------
-    // VIEW 1: HOME DASHBOARD
-    // -----------------------------------------------------------------------
-    if (state.activeNav === 'home') {
-      const pendingUsers = state.users.filter(u => u.orgId === org.id && u.status === 'pending');
-
-      canvas.innerHTML = `
-        <div class="page-header">
-          <div>
-            <h2>Good day, ${user.name} 👋</h2>
-            <p>${org.name} • ${isAdminOrCo ? 'Full Organization & Brand Governance' : 'Your Assigned Brand Workstreams'}</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            ${isAdminOrCo ? `<button type="button" class="btn-orange" style="width:auto" onclick="openNewProjectModal()">+ Add New Brand Project</button>` : ''}
-            <button type="button" class="btn-blue" style="width:auto" onclick="openNewTaskModal()">+ Create Task</button>
-          </div>
-        </div>
-
-        ${
-          isAdminOrCo && pendingUsers.length > 0
-            ? `<div class="card orange-accent" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-                <div>
-                  <strong style="color:var(--orange-600)">⚠ ${pendingUsers.length} Employee Login Request(s) Waiting Approval</strong>
-                  <div style="font-size:12px;color:var(--muted);margin-top:2px">New team members cannot access the workspace until you approve their Login ID and assign client brands.</div>
-                </div>
-                <button type="button" class="btn-orange" style="width:auto;padding:8px 14px" onclick="navigateTo('access')">Review &amp; Approve Logins →</button>
-              </div>`
-            : ''
-        }
-
-        <div class="kpi-grid">
-          <div class="kpi-box">
-            <small>${isAdminOrCo ? 'Total Brand Projects' : 'Assigned Client Brands'}</small>
-            <strong>${brands.length}</strong>
-            <span class="badge badge-blue">Active Portfolios</span>
-          </div>
-          <div class="kpi-box">
-            <small>Open Tasks</small>
-            <strong>${tasks.filter(t => t.status !== 'Done').length}</strong>
-            <span class="badge badge-orange">Across Marketplaces</span>
-          </div>
-          <div class="kpi-box">
-            <small>In Review</small>
-            <strong>${tasks.filter(t => t.status === 'In Review').length}</strong>
-            <span class="badge badge-blue">QA &amp; Client Check</span>
-          </div>
-          <div class="kpi-box">
-            <small>Completed</small>
-            <strong>${tasks.filter(t => t.status === 'Done').length}</strong>
-            <span class="badge badge-green">Delivered</span>
-          </div>
-        </div>
-
-        ${
-          brands.length === 0
-            ? `<div class="card blue-accent" style="text-align:center;padding:34px 20px">
-                <h3 style="margin:0 0 8px;color:var(--blue-950)">${isAdminOrCo ? 'Welcome to SRTC Project Management!' : 'No Client Brands Assigned Yet'}</h3>
-                <p style="max-width:480px;margin:0 auto 18px;color:var(--muted);font-size:13px">
-                  ${
-                    isAdminOrCo
-                      ? 'Your workspace starts clean with zero demo clutter. Add your first client brand project (Amazon, TikTok Shop, Temu, Mercado Libre) to begin.'
-                      : 'Your Organization Admin has not assigned any client brand projects to your Login ID yet. Please contact your Admin.'
-                  }
-                </p>
-                ${isAdminOrCo ? `<button type="button" class="btn-orange" style="width:auto;padding:11px 22px" onclick="openNewProjectModal()">+ Add Your First Brand Project</button>` : ''}
-              </div>`
-            : `<div class="card">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-                  <strong style="font-size:15px;color:var(--blue-950)">${isAdminOrCo ? 'Client Brand Portfolios' : 'Your Assigned Client Brands'}</strong>
-                  <span style="font-size:12px;color:var(--blue-600);font-weight:700;cursor:pointer" onclick="navigateTo('projects')">View All →</span>
-                </div>
-                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px">
-                  ${brands
-                    .map(b => {
-                      const bTasks = tasks.filter(t => t.projectId === b.id && t.status !== 'Done').length;
-                      return `
-                        <div style="border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer" onclick="navigateTo('project_detail','${b.id}')">
-                          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-                            <span class="brand-dot" style="background:${b.color};width:11px;height:11px"></span>
-                            <strong style="font-size:14px;color:var(--blue-950)">${b.name}</strong>
-                          </div>
-                          <div style="font-size:12px;color:var(--muted);margin-bottom:10px">${b.channel} • ${b.methodology}</div>
-                          <span class="badge badge-blue">${bTasks} active tasks</span>
-                        </div>`;
-                    })
-                    .join('')}
-                </div>
-              </div>`
-        }
-
-        ${renderTaskTableCard(tasks, 'Recent & Active Deliverables')}
-      `;
-      return;
-    }
-
-    // -----------------------------------------------------------------------
-    // VIEW 2: MY TASKS
-    // -----------------------------------------------------------------------
-    if (state.activeNav === 'tasks') {
-      const myTasks = tasks.filter(t => t.assigneeId === user.id);
-      canvas.innerHTML = `
-        <div class="page-header">
-          <div>
-            <h2>My Assigned Tasks (${user.name})</h2>
-            <p>All marketplace deliverables assigned directly to you.</p>
-          </div>
-          <button type="button" class="btn-blue" style="width:auto" onclick="openNewTaskModal()">+ Create Task</button>
-        </div>
-        ${renderTaskTableCard(myTasks, 'My Queue')}
-      `;
-      return;
-    }
-
-    // -----------------------------------------------------------------------
-    // VIEW 3: ALL BRAND PROJECTS
-    // -----------------------------------------------------------------------
-    if (state.activeNav === 'projects') {
-      canvas.innerHTML = `
-        <div class="page-header">
-          <div>
-            <h2>${isAdminOrCo ? 'All Client Brand Projects' : 'Your Assigned Brand Projects'}</h2>
-            <p>Manage Amazon, TikTok Shop, Temu, Mercado Libre, and Walmart accounts.</p>
-          </div>
-          ${isAdminOrCo ? `<button type="button" class="btn-orange" style="width:auto" onclick="openNewProjectModal()">+ Add New Brand Project</button>` : ''}
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px">
-          ${
-            brands
-              .map(b => {
-                const count = tasks.filter(t => t.projectId === b.id).length;
-                return `
-                  <div class="card" style="cursor:pointer;margin:0" onclick="navigateTo('project_detail','${b.id}')">
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-                      <span class="badge badge-blue">${b.channel}</span>
-                      <span class="badge badge-orange">${b.methodology}</span>
-                    </div>
-                    <h3 style="margin:6px 0;font-size:17px;color:var(--blue-950)">${b.name}</h3>
-                    <p style="font-size:12px;color:var(--muted);margin:0 0 12px">${b.notes || 'Active marketplace operations'}</p>
-                    <div style="font-size:12px;font-weight:700;color:var(--blue-600)">Open Workspace (${count} tasks) →</div>
-                  </div>`;
-              })
-              .join('') ||
-            `<div class="card" style="grid-column:1/-1;text-align:center;padding:30px">
-              <p style="color:var(--muted)">No brand projects available yet.</p>
-            </div>`
-          }
-        </div>
-      `;
-      return;
-    }
-
-    // -----------------------------------------------------------------------
-    // VIEW 4: SINGLE BRAND PROJECT WORKSPACE (LIST / KANBAN BOARD)
-    // -----------------------------------------------------------------------
-    if (state.activeNav === 'project_detail') {
-      const proj = brands.find(b => b.id === state.selectedProjectId) || brands[0];
-      if (!proj) {
-        navigateTo('home');
-        return;
-      }
-      const projTasks = tasks.filter(t => t.projectId === proj.id);
-
-      canvas.innerHTML = `
-        <div class="page-header">
-          <div>
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
-              <span class="brand-dot" style="background:${proj.color};width:12px;height:12px"></span>
-              <h2>${proj.name}</h2>
-              <span class="badge badge-blue">${proj.channel}</span>
-              <span class="badge badge-orange">${proj.methodology}</span>
-            </div>
-            <p>${proj.notes || 'Marketplace execution & deliverable tracker'}</p>
-          </div>
-          <div style="display:flex;gap:8px">
-            <button type="button" class="btn-outline" onclick="navigateTo('methodologies')">🧭 Deploy SOP</button>
-            <button type="button" class="btn-blue" style="width:auto" onclick="openNewTaskModal('${proj.id}')">+ Add Task</button>
-          </div>
-        </div>
-
-        <div class="view-tabs">
-          <div class="v-tab ${state.projectViewTab === 'list' ? 'active' : ''}" onclick="state.projectViewTab='list';saveState();renderMainContent()">List View</div>
-          <div class="v-tab ${state.projectViewTab === 'board' ? 'active' : ''}" onclick="state.projectViewTab='board';saveState();renderMainContent()">Kanban Board</div>
-        </div>
-
-        ${
-          state.projectViewTab === 'list'
-            ? renderTaskTableCard(projTasks, `${proj.name} Tasks`)
-            : renderKanbanBoard(projTasks)
-        }
-      `;
-      return;
-    }
-
-    // -----------------------------------------------------------------------
-    // VIEW 5: PROJECT MANAGEMENT METHODOLOGIES & 1-CLICK SOPS
-    // -----------------------------------------------------------------------
-    if (state.activeNav === 'methodologies') {
-      canvas.innerHTML = `
-        <div class="page-header">
-          <div>
-            <h2>Project Management Methodologies &amp; E-Commerce SOPs</h2>
-            <p>Standardized Agile Sprints, Kanban WIP Flow, Waterfall Stage-Gates, and Hybrid OKR playbooks.</p>
-          </div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px">
-          ${METHODOLOGY_PLAYBOOKS.map(
-            pb => `
-            <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between">
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-                  <span class="badge badge-blue">${pb.platform}</span>
-                  <span class="badge badge-orange">${pb.methodology}</span>
-                </div>
-                <h3 style="margin:0 0 6px;font-size:16px;color:var(--blue-950)">${pb.name}</h3>
-                <p style="font-size:12px;color:var(--muted);margin:0 0 12px">${pb.desc}</p>
-                <div style="background:var(--blue-50);padding:10px 12px;border-radius:10px;font-size:12px">
-                  <strong style="display:block;margin-bottom:6px;color:var(--blue-900)">Included Checklist:</strong>
-                  ${pb.steps.map(st => `<div style="margin-bottom:4px">✓ ${st}</div>`).join('')}
-                </div>
-              </div>
-              <button type="button" class="btn-orange" style="margin-top:14px;font-size:12px;padding:9px" onclick="deployMethodologyPlaybook('${pb.id}')">+ Deploy SOP Playbook</button>
-            </div>`
-          ).join('')}
-        </div>
-      `;
-      return;
-    }
-
-    // -----------------------------------------------------------------------
-    // VIEW 6: TEAM LOGINS, CO-ADMIN ACCESS & SRTC ACCESS KEY GENERATOR (ADMIN ONLY)
-    // -----------------------------------------------------------------------
-    if (state.activeNav === 'access') {
-      if (!isAdminOrCo) {
-        navigateTo('home');
-        return;
-      }
-      const orgUsers = state.users.filter(u => u.orgId === org.id);
-      const orgBrands = state.projects.filter(p => p.orgId === org.id);
-
-      canvas.innerHTML = `
-        <div class="page-header">
-          <div>
-            <h2>Team Logins, Access Keys &amp; Approval Gate (${org.name})</h2>
-            <p>Visible strictly to Organization Admins &amp; Co-Admins. Approve Login IDs and assign specific client brands.</p>
-          </div>
-        </div>
-
-        ${
-          isSrtcSuperAdmin()
-            ? `<div class="card orange-accent">
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-                  <div>
-                    <strong style="font-size:15px;color:var(--blue-950)">🔑 SRTC Access Key &amp; Organization Code Generator</strong>
-                    <div style="font-size:12px;color:var(--muted)">Generate cross-browser self-validating SRTC Company Access Keys so external organizations can register their own workspace.</div>
-                  </div>
-                  <span class="badge badge-orange">SRTC HQ Master Admin Only</span>
-                </div>
-
-                <form onsubmit="handleGenerateSrtcAccessKey(event)" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-                  <input id="genKeyOrgName" class="field-input" style="flex:1;min-width:220px" required placeholder="Client / Partner Organization Name (e.g., Magnify Global)" />
-                  <button type="submit" class="btn-orange" style="width:auto;padding:10px 18px">+ Generate Access Key &amp; Org Code</button>
-                </form>
-
-                <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px">
-                  <div style="border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--white)">
-                    <strong style="font-size:12px;color:var(--blue-950);display:block;margin-bottom:8px">Issued SRTC Access Keys (${state.issuedLicenseKeys.length})</strong>
-                    ${state.issuedLicenseKeys
-                      .map(
-                        k => `
-                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap">
-                        <div>
-                          <div style="font-family:monospace;font-weight:800;color:var(--blue-600);font-size:12px">${k.key}</div>
-                          <div style="font-size:11px;color:var(--muted)">For: <strong>${k.issuedToOrg}</strong> • Code: <strong>${k.suggestedOrgCode}</strong></div>
-                        </div>
-                        <div style="display:flex;gap:5px">
-                          <button type="button" class="btn-outline" style="padding:4px 8px;font-size:11px" onclick="copyText('${k.key}')">Copy Key</button>
-                          <button type="button" class="btn-outline" style="padding:4px 8px;font-size:11px" onclick="copyText('${k.suggestedOrgCode}')">Copy Code</button>
-                          ${
-                            k.key === SRTC_MASTER_KEY
-                              ? `<span class="badge badge-green">Master</span>`
-                              : `<button type="button" class="btn-outline" style="padding:4px 8px;font-size:11px;color:${k.status === 'active' ? 'var(--red)' : 'var(--green)'}" onclick="toggleKeyStatus('${k.key}')">${k.status === 'active' ? 'Revoke' : 'Activate'}</button>`
-                          }
-                        </div>
-                      </div>`
-                      )
-                      .join('')}
-                  </div>
-
-                  <div style="border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--white)">
-                    <strong style="font-size:12px;color:var(--blue-950);display:block;margin-bottom:8px">Registered Organizations (${state.orgs.length})</strong>
-                    ${state.orgs
-                      .map(
-                        o => `
-                      <div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:12px">
-                        <strong>${o.name}</strong>
-                        <div style="font-size:11px;color:var(--muted)">Org Code: <strong style="color:var(--orange-600)">${o.code}</strong> • Key: <span style="font-family:monospace">${o.srtcKey}</span></div>
-                      </div>`
-                      )
-                      .join('')}
-                  </div>
-                </div>
-              </div>`
-            : ''
-        }
-
-        <div class="card blue-accent">
-          <strong style="font-size:14px;color:var(--blue-950);display:block;margin-bottom:10px">+ Directly Create &amp; Approve Employee Login</strong>
-          <form onsubmit="handleAdminDirectCreateEmployee(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end">
-            <div>
-              <label class="field-label">Full Name *</label>
-              <input id="directEmpName" class="field-input" required placeholder="Priya Sharma" />
-            </div>
-            <div>
-              <label class="field-label">Login ID *</label>
-              <input id="directEmpLoginId" class="field-input" required placeholder="priya.ops" />
-            </div>
-            <div>
-              <label class="field-label">Work Email *</label>
-              <input id="directEmpEmail" type="email" class="field-input" required placeholder="priya@org.com" />
-            </div>
-            <div>
-              <label class="field-label">PIN / Password *</label>
-              <input id="directEmpPin" class="field-input" required placeholder="2222" />
-            </div>
-            <div>
-              <label class="field-label">Specialty</label>
-              <input id="directEmpSpecialty" class="field-input" placeholder="Amazon / TikTok" />
-            </div>
-            <button type="submit" class="btn-blue">+ Create &amp; Approve</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <strong style="font-size:15px;color:var(--blue-950);display:block;margin-bottom:12px">Organization Accounts (${orgUsers.length})</strong>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Employee / Admin</th>
-                <th>Login ID &amp; PIN</th>
-                <th>Role &amp; Co-Admin</th>
-                <th>Login Status</th>
-                <th>Assigned Client Brands</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${orgUsers
-                .map(
-                  u => `
-                <tr>
-                  <td>
-                    <strong>${u.name}</strong>
-                    <div style="font-size:11px;color:var(--muted)">${u.email} • ${u.specialty}</div>
-                  </td>
-                  <td>
-                    <span style="font-family:monospace;font-weight:700">${u.loginId}</span>
-                    <div style="font-size:11px;color:var(--muted)">PIN: ${u.pin}</div>
-                  </td>
-                  <td>
-                    ${
-                      u.role === 'admin'
-                        ? `<span class="badge badge-blue">Owner / Admin</span>`
-                        : `<span class="badge ${u.isCoAdmin ? 'badge-orange' : 'badge-gray'}">${u.isCoAdmin ? 'Co-Admin' : 'Employee'}</span>`
-                    }
-                  </td>
-                  <td>
-                    <span class="badge ${u.status === 'approved' ? 'badge-green' : u.status === 'pending' ? 'badge-orange' : 'badge-red'}">${u.status.toUpperCase()}</span>
-                  </td>
-                  <td>
-                    ${
-                      u.role === 'admin' || u.isCoAdmin
-                        ? `<span style="font-size:11px;color:var(--muted)">All Organization Brands</span>`
-                        : orgBrands.length === 0
-                        ? `<span style="font-size:11px;color:var(--muted)">Create a brand first</span>`
-                        : orgBrands
-                            .map(
-                              b => `
-                            <label style="display:inline-flex;align-items:center;gap:4px;margin-right:8px;font-size:11px;cursor:pointer">
-                              <input type="checkbox" ${(u.assignedBrandIds || []).includes(b.id) ? 'checked' : ''} onchange="toggleBrandAssignment('${u.id}','${b.id}')" />
-                              ${b.name}
-                            </label>`
-                            )
-                            .join('')
-                    }
-                  </td>
-                  <td>
-                    ${
-                      u.role === 'admin'
-                        ? `<span style="font-size:11px;color:var(--muted)">Primary Owner</span>`
-                        : `<div style="display:flex;gap:5px;flex-wrap:wrap">
-                            ${
-                              u.status !== 'approved'
-                                ? `<button type="button" class="btn-outline" style="color:var(--green);border-color:#bbf7d0" onclick="setUserApprovalStatus('${u.id}','approved')">Approve</button>`
-                                : `<button type="button" class="btn-outline" style="color:var(--red)" onclick="setUserApprovalStatus('${u.id}','revoked')">Revoke</button>`
-                            }
-                            <button type="button" class="btn-outline" onclick="toggleCoAdminAccess('${u.id}')">${u.isCoAdmin ? 'Remove Co-Admin' : 'Grant Co-Admin'}</button>
-                          </div>`
-                    }
-                  </td>
-                </tr>`
-                )
-                .join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-      return;
-    }
-  }
-
-  function renderTaskTableCard(taskList, headingTitle) {
-    return `
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <strong style="font-size:15px;color:var(--blue-950)">${headingTitle} (${taskList.length})</strong>
-        </div>
-        ${
-          taskList.length === 0
-            ? `<p style="font-size:13px;color:var(--muted);margin:8px 0">No tasks found. Click <strong>+ Create Task</strong> to add a deliverable.</p>`
-            : `<table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Task</th>
-                    <th>Brand &amp; Marketplace</th>
-                    <th>Methodology</th>
-                    <th>Assignee</th>
-                    <th>Due Date</th>
-                    <th>Status (Click to Update)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${taskList
-                    .map(t => {
-                      const b = state.projects.find(p => p.id === t.projectId);
-                      const a = state.users.find(u => u.id === t.assigneeId);
-                      const statusBadge =
-                        t.status === 'Done'
-                          ? 'badge-green'
-                          : t.status === 'In Review'
-                          ? 'badge-orange'
-                          : t.status === 'In Progress'
-                          ? 'badge-blue'
-                          : 'badge-gray';
-                      return `
-                        <tr style="cursor:pointer" onclick="openTaskDrawer('${t.id}')">
-                          <td>
-                            <strong style="color:var(--blue-950)">${t.title}</strong>
-                            <div style="font-size:11px;color:var(--muted)">${t.section}${t.sku ? ` • ID: ${t.sku}` : ''}</div>
-                          </td>
-                          <td>
-                            <strong>${b ? b.name : ''}</strong>
-                            <div style="font-size:11px;color:var(--blue-600);font-weight:700">${t.platform}</div>
-                          </td>
-                          <td><span class="badge badge-orange">${t.methodology}</span></td>
-                          <td>${a ? a.name : 'Unassigned'}</td>
-                          <td>${t.dueDate || '—'}</td>
-                          <td onclick="event.stopPropagation()">
-                            <button type="button" class="badge ${statusBadge}" style="border:none;cursor:pointer" onclick="cycleTaskStatus('${t.id}')">${t.status}</button>
-                          </td>
-                        </tr>`;
-                    })
-                    .join('')}
-                </tbody>
-              </table>`
-        }
-      </div>
-    `;
-  }
-
-  function renderKanbanBoard(taskList) {
-    const cols = ['To Do', 'In Progress', 'In Review', 'Done'];
-    return `
-      <div class="kanban-grid">
-        ${cols
-          .map(col => {
-            const items = taskList.filter(t => t.status === col);
-            return `
-              <div class="kanban-col">
-                <div class="kanban-col-head">
-                  <span>${col}</span>
-                  <span class="badge badge-blue">${items.length}</span>
-                </div>
-                ${
-                  items
-                    .map(t => {
-                      const a = state.users.find(u => u.id === t.assigneeId);
-                      return `
-                        <div class="task-card" onclick="openTaskDrawer('${t.id}')">
-                          <div style="display:flex;justify-content:space-between;margin-bottom:6px">
-                            <span class="badge badge-blue">${t.platform}</span>
-                            <span class="badge badge-orange">${t.priority}</span>
-                          </div>
-                          <strong style="font-size:13px;color:var(--blue-950);display:block;margin-bottom:6px">${t.title}</strong>
-                          <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between">
-                            <span>${a ? a.name : ''}</span>
-                            <span>${t.dueDate || ''}</span>
-                          </div>
-                        </div>`;
-                    })
-                    .join('') || `<div style="font-size:12px;color:var(--muted);text-align:center;padding:20px 0">Empty</div>`
-                }
-              </div>`;
-          })
-          .join('')}
-      </div>
-    `;
-  }
-
-  // Boot Application
   renderAll();
+  initCloudDatabase();
 </script>
 </body>
 </html>
