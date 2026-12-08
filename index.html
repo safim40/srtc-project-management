@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SRTC Project Management — Agency Workspace</title>
+  <script>
+    // =========================================================================
+    // PASTE YOUR 2 REMAINING FIREBASE VALUES BELOW (messagingSenderId & appId):
+    // =========================================================================
+    window.SRTC_EMBEDDED_FIREBASE = {
+      apiKey: "AIzaSyAEIHfVFsXH_gSfakBJloIZp9Cq2ELoWVE",
+      authDomain: "srtc-project-management.firebaseapp.com",
+      projectId: "srtc-project-management",
+      storageBucket: "srtc-project-management.firebasestorage.app",
+      messagingSenderId: "411571296224",
+      appId: "1:411571296224:web:41a4137905fb493edb7d85"
+    };
+  </script>
   <style>
     :root {
       --blue-950: #091833;
@@ -1022,15 +1035,7 @@
   // =========================================================================
   // 1. CLOUD FIRESTORE SYNC ENGINE + SELF-VALIDATING ACCESS KEYS
   // =========================================================================
-  // PASTE YOUR FULL FIREBASE CONFIG OBJECT BELOW FOR GITHUB PAGES:
-  const EMBEDDED_FIREBASE_CONFIG = {
-    apiKey: "AIzaSyAEIHfVFsXH_gSfakBJloIZp9Cq2ELoWVE",
-    authDomain: "srtc-project-management.firebaseapp.com",
-    projectId: "srtc-project-management",
-    storageBucket: "srtc-project-management.firebasestorage.app",
-    messagingSenderId: "",
-    appId: ""
-  };
+  const EMBEDDED_FIREBASE_CONFIG = window.SRTC_EMBEDDED_FIREBASE || null;
 
   const SRTC_MASTER_KEY = 'SRTC-CORP-2026';
   const SRTC_KEY_SECRET = 'SRTC_HQ_SIGN_2026_SECURE';
@@ -1189,7 +1194,8 @@
       EMBEDDED_FIREBASE_CONFIG &&
       EMBEDDED_FIREBASE_CONFIG.apiKey &&
       EMBEDDED_FIREBASE_CONFIG.projectId &&
-      EMBEDDED_FIREBASE_CONFIG.appId
+      EMBEDDED_FIREBASE_CONFIG.appId &&
+      !String(EMBEDDED_FIREBASE_CONFIG.appId).includes('PASTE_')
     ) {
       return EMBEDDED_FIREBASE_CONFIG;
     }
